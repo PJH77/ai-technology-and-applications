@@ -15,7 +15,7 @@ h2{font-size:24px;letter-spacing:-.025em;margin:0 0 18px}
 .week-number{font-size:14px;font-weight:650;color:var(--accent);letter-spacing:.025em}
 .week h3{font-size:18px;line-height:1.4;margin:0;color:var(--text);font-weight:650}
 .week p{font-size:14px;color:var(--muted);margin:auto 0 0}
-.week.review{border-color:#416a85;background:linear-gradient(135deg,#142a43,#121d2e)}
+.week.review,.week.published{border-color:#416a85;background:linear-gradient(135deg,#142a43,#121d2e)}
 .week a{color:var(--accent);font-weight:650;font-size:15px;margin-top:auto;text-underline-offset:4px}
 .week a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 footer{border-top:1px solid var(--line);margin-top:32px;padding-top:20px;color:var(--muted);font-size:13px}

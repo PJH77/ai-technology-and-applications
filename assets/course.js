@@ -9,7 +9,7 @@ const courseWeeks = Array.from({length:15}, (_, i) => ({
 courseWeeks[0] = {
   week: 1,
   title: "인공지능의 원리와 기술, 그리고 미래",
-  state: "review",
+  state: "published",
   href: "week-01/"
 };
 const list = document.getElementById("weeks");
