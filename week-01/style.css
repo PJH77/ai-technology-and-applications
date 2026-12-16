@@ -50,3 +50,5 @@ dialog{color:#e7effd;background:#15233a;border:1px solid #455f81;border-radius:1
 .slide.conclusion{background:radial-gradient(ellipse at 70% 25%,#142e55 0%,#08162e 65%,#050d20 100%)}
 .slide.conclusion .closing-stars{position:absolute;inset:0;width:100%;height:100%;opacity:.32;pointer-events:none;z-index:0}
 .slide.conclusion> :not(.closing-stars){position:relative;z-index:1}
+
+.gen-use .gen-card{gap:14px}.gen-use .gen-card .art{height:174px;flex-shrink:0}.gen-use-case{margin-top:auto;border-top:1px solid #d6e2f1;padding-top:12px;display:flex;flex-direction:column;gap:5px;color:#254e82;font-size:20px}.gen-use-case b{font-size:16px;color:#58749a}.gen-paper{width:145px;background:white;border:1px solid #b8cbe5;border-radius:7px;padding:10px 13px;color:#194680;box-shadow:0 3px 8px #274e7914}.gen-paper b{font-size:15px}.gen-paper i{display:block;height:4px;background:#c8d9ef;margin:7px 0;border-radius:2px}.gen-paper i:nth-of-type(2){width:78%}.gen-code{font-size:13px;color:#24558a;background:#e7f0fc;padding:4px;border-radius:4px;margin-top:6px}@media(max-width:600px) and (orientation:portrait){.gen-use .gen-card .art{height:145px}.gen-use-case{font-size:16px}}
