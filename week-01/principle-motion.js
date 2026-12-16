@@ -76,10 +76,10 @@ function mountPrincipleMotion(slide) {
   function symbolic(){
     const p=6.9;
     // One demonstration of the logic tree, not two separate loan cases.
-    // B starts on the top edge, moving counterclockwise, while A starts
-    // from the right edge and moves clockwise. Both finish at their arrows.
+    // Exact mirrors across y=177: A starts at the center of its bottom
+    // edge; B starts at the center of its top edge. Same speed and duration.
     exampleText("판정 결과에 따라 참 또는 거짓 경로를 선택",.04,6.60,p,C.cyan);
-    rect(20,94,166,70,11,.04,1.32,p,C.blue);
+    flow("M 103 164 H 31 Q 20 164 20 153 V 105 Q 20 94 31 94 H 175 Q 186 94 186 105 V 129",.04,1.32,p,C.blue,.88);
     flow("M 103 190 H 31 Q 20 190 20 201 V 249 Q 20 260 31 260 H 175 Q 186 260 186 249 V 225",.04,1.32,p,C.blue,.88);
     // Merge the inputs before entering the decision diamond.
     line([[186,129],[229,129],[229,177]],1.30,2.31,p,C.blue);
