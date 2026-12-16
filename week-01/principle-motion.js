@@ -13,7 +13,7 @@ function mountPrincipleMotion(slide) {
     return node;
   };
   let svg=null,playing=true,disposed=false,finished=false,active=0,monitor=0;
-  const periods=[12.8,6.9,6.8,8.8,14];
+  const periods=[6.9,6.9,8.9];
   const toggle=document.createElement("button");
   toggle.type="button";toggle.className="principle-motion-toggle";
   slide.querySelector("#libraryVisual")?.append(toggle);
@@ -43,11 +43,11 @@ function mountPrincipleMotion(slide) {
   }
   // A clear, color-rimmed comet travels around a node or along an existing
   // arrow. The SVG timeline controls its actual position (not a static fill).
-  function flow(d,start,end,period,col,size=1){
+  function flow(d,start,end,period,col,size=1,compact=false){
     const segment=el("g",{},svg);
-    opacityWindow(segment,start,end,period,.62);
-    el("path",{d,fill:"none",stroke:col,"stroke-width":9,"stroke-opacity":.16,"stroke-linecap":"round","stroke-linejoin":"round"},segment);
-    el("path",{d,fill:"none",stroke:col,"stroke-width":3.3,"stroke-opacity":.85,"stroke-linecap":"round","stroke-linejoin":"round"},segment);
+    opacityWindow(segment,start,end,period,compact ? .43 : .62);
+    el("path",{d,fill:"none",stroke:col,"stroke-width":compact ? 5.4 : 9,"stroke-opacity":.16,"stroke-linecap":"round","stroke-linejoin":"round"},segment);
+    el("path",{d,fill:"none",stroke:col,"stroke-width":compact ? 2.1 : 3.3,"stroke-opacity":.85,"stroke-linecap":"round","stroke-linejoin":"round"},segment);
 
     const head=el("g",{"data-light":"moving",opacity:0},svg);
     opacityWindow(head,start,end,period);
@@ -62,7 +62,7 @@ function mountPrincipleMotion(slide) {
     el("circle",{r:7,fill:col,stroke:"#fff","stroke-width":1.1},bead);
     el("circle",{r:4,fill:"#fff"},bead);
   }
-  const line=(pts,a,b,p,col,size=1)=>flow(pathOf(pts),a,b,p,col,size);
+  const line=(pts,a,b,p,col,size=1,compact=false)=>flow(pathOf(pts),a,b,p,col,size,compact);
   const rect=(x,y,w,h,r,a,b,p,col,size=.88)=>flow(roundPath(x,y,w,h,r),a,b,p,col,size);
   const ellipse=(x,y,rx,ry,a,b,p,col,size=.78)=>flow(ellipsePath(x,y,rx,ry),a,b,p,col,size);
   const diamond=(x,y,rx,ry,a,b,p,col,size=.86)=>flow(diamondPath(x,y,rx,ry),a,b,p,col,size);
@@ -74,68 +74,69 @@ function mountPrincipleMotion(slide) {
   }
 
   function symbolic(){
-    const p=12.8;
-    // In the first pass both conditions are true. In the second only A is
-    // true. Each signal follows precisely the branch implied by AND.
-    for(const ok of [true,false]){
-      const o=ok?0:6.4,b=ok?C.blue:C.red,result=ok?C.green:C.red;
-      exampleText(ok?"예시: A = 참, B = 참":"예시: A = 참, B = 거짓",o+.04,o+6.15,p,result);
-      rect(20,94,166,70,11,o+.04,o+1.15,p,C.blue);
-      rect(20,190,166,70,11,o+.04,o+1.15,p,b);
-      line([[186,129],[229,129],[229,177],[258,177]],o+1.13,o+2.55,p,C.blue);
-      line([[186,225],[229,225],[229,177],[258,177]],o+1.13,o+2.55,p,b);
-      diamond(319,177,61,48,o+2.54,o+3.62,p,result);
-      const y=ok?129:225;
-      line([[380,177],[416,177],[416,y],[450,y]],o+3.60,o+4.92,p,result);
-      rect(450,ok?94:190,150,70,11,o+4.90,o+6.15,p,result);
-    }
+    const p=6.9;
+    // One demonstration of the logic tree, not two separate loan cases.
+    // B starts on the top edge, moving counterclockwise, while A starts
+    // from the right edge and moves clockwise. Both finish at their arrows.
+    exampleText("판정 결과에 따라 참 또는 거짓 경로를 선택",.04,6.60,p,C.cyan);
+    rect(20,94,166,70,11,.04,1.32,p,C.blue);
+    flow("M 103 190 H 31 Q 20 190 20 201 V 249 Q 20 260 31 260 H 175 Q 186 260 186 249 V 225",.04,1.32,p,C.blue,.88);
+    // Merge the inputs before entering the decision diamond.
+    line([[186,129],[229,129],[229,177]],1.30,2.31,p,C.blue);
+    line([[186,225],[229,225],[229,177]],1.30,2.31,p,C.blue);
+    line([[229,177],[258,177]],2.30,2.76,p,C.blue,.8);
+    // Light travels around both halves, converging at the outgoing vertex.
+    line([[258,177],[319,129],[380,177]],2.74,3.68,p,C.cyan,.9);
+    line([[258,177],[319,225],[380,177]],2.74,3.68,p,C.cyan,.9);
+    line([[380,177],[416,177]],3.66,4.15,p,C.cyan,.86);
+    // The two colored branches visualize alternative possible outcomes,
+    // not the simultaneous granting and rejection of one application.
+    line([[416,177],[416,129],[450,129]],4.13,5.34,p,C.green);
+    line([[416,177],[416,225],[450,225]],4.13,5.34,p,C.red);
+    rect(450,94,150,70,11,5.32,6.60,p,C.green);
+    rect(450,190,150,70,11,5.32,6.60,p,C.red);
   }
   function ml(){
     const p=6.9,x=42,y=80,w=412,h=230;
-    [[.23,.73,C.blue],[.75,.24,C.violet]].forEach(([px,py,col])=>
-      ellipse(x+w*px,y+h*py,w*.17,h*.17,.04,1.30,p,col));
-    line([[x+w*.05,y+h*.04],[x+w*.95,y+h*.96]],1.28,2.9,p,C.cyan);
+    // Highlight both training clusters in the same pass, with opposed
+    // directions, then trace the single learned decision boundary.
+    const rx=w*.17,ry=h*.17;
+    ellipse(x+w*.23,y+h*.73,rx,ry,.04,1.30,p,C.blue);
+    const bx=x+w*.75,by=y+h*.24;
+    flow(`M ${bx-rx} ${by} A ${rx} ${ry} 0 1 0 ${bx+rx} ${by} A ${rx} ${ry} 0 1 0 ${bx-rx} ${by}`,.04,1.30,p,C.violet,.78);
+    line([[x+w*.05,y+h*.04],[x+w*.95,y+h*.96]],1.28,2.90,p,C.cyan);
     const px=x+w*.65,py=y+h*.31;
     diamond(px,py,12,12,2.88,3.61,p,C.green,.64);
+    // The new sample belongs to the B side of the learned boundary in
+    // this illustrative example; do not animate an alternative prediction.
     line([[px+11,py],[462,217]],3.59,5.27,p,C.green);
     rect(468,205,131,76,10,5.25,6.65,p,C.green);
   }
   function dl(){
-    const p=6.8,points=[[75,181],[230,151],[390,151],[545,215]];
+    const p=8.9;
+    // Exact coordinates of the visible 3-4-4-2 fully connected network.
+    const layers=[
+      [75,[113,181,249]], [230,[92,151,210,269]],
+      [390,[92,151,210,269]], [545,[147,215]]
+    ];
     const cols=[C.blue,C.violet,C.violet,C.green];
-    const nodeWindows=[[.04,.84],[2.09,2.79],[3.98,4.65],[5.83,6.55]];
-    points.forEach(([x,y],i)=>ellipse(x,y,15.6,15.6,...nodeWindows[i],p,cols[i],.62));
-    const arrowWindows=[[.83,2.1],[2.78,3.99],[4.64,5.84]];
-    for(let i=0;i<3;i++){
-      const a=points[i],b=points[i+1],len=Math.hypot(b[0]-a[0],b[1]-a[1]),u=(b[0]-a[0])/len,v=(b[1]-a[1])/len;
-      line([[a[0]+u*16,a[1]+v*16],[b[0]-u*16,b[1]-v*16]],...arrowWindows[i],p,cols[i+1]);
+    const nodeWindows=[[.04,.97],[2.52,3.39],[4.92,5.79],[7.32,8.62]];
+    const edgeWindows=[[.95,2.54],[3.37,4.94],[5.77,7.34]];
+    // Every neuron within a layer lights at the very same time.
+    layers.forEach(([x,ys],i)=>ys.forEach(y=>
+      ellipse(x,y,15.6,15.6,...nodeWindows[i],p,cols[i],.62)));
+    // Every edge in each adjacent layer pair carries a simultaneous signal.
+    // Keep all dots compact so intersecting connections remain legible.
+    for(let i=0;i<layers.length-1;i++){
+      const [x1,ys1]=layers[i],[x2,ys2]=layers[i+1],col=i===0?C.blue:i===1?C.violet:C.green;
+      for(const y1 of ys1)for(const y2 of ys2){
+        const len=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/len,v=(y2-y1)/len;
+        line([[x1+u*14.5,y1+v*14.5],[x2-u*14.5,y2-v*14.5]],...edgeWindows[i],p,col,.50,true);
+      }
     }
   }
-  function gen(){
-    const p=8.8;
-    [20,101,182].forEach((x,i)=>rect(x,77,75,49,8,.04+i*.15,1.05+i*.15,p,C.blue,.68));
-    line([[262,102],[290,102]],1.35,2.05,p,C.blue,.75);
-    rect(291,76,139,52,10,2.03,3.20,p,C.violet);
-    line([[430,102],[458,102]],3.18,3.86,p,C.cyan,.75);
-    rect(459,76,141,52,10,3.84,4.77,p,C.green);
-    // Sweep the perimeter of the selected probability bar: the bar's
-    // numerical value and size remain unchanged.
-    rect(88,171,300,24,5,4.75,5.98,p,C.cyan,.78);
-    rect(20,285,580,29,7,5.96,7.12,p,C.green,.82);
-    rect(19,322,582,35,8,7.10,8.55,p,C.cyan,.82);
-  }
-  function track(y,o,p,col,returnX){
-    const x=[20,169,318,467],w=131,h=49;
-    const nodes=[[.04,.72],[1.37,2.04],[2.69,3.36],[4.01,4.80]];
-    const arrows=[[.70,1.39],[2.02,2.71],[3.34,4.03]];
-    x.forEach((xx,i)=>rect(xx,y,w,h,9,o+nodes[i][0],o+nodes[i][1],p,col,.72));
-    for(let i=0;i<3;i++)line([[x[i]+w,y+h/2],[x[i+1]-3,y+h/2]],o+arrows[i][0],o+arrows[i][1],p,col,.65);
-    line([[x[3]+w/2,y+h],[x[3]+w/2,y+h+23],[returnX,y+h+23],[returnX,y+h+2]],o+4.78,o+6.15,p,col);
-    const returning=x.find(xx=>Math.abs(xx+w/2-returnX)<1);
-    if(returning!==undefined)rect(returning,y,w,h,9,o+6.13,o+6.75,p,col,.72);
-  }
-  function agent(){const p=14;track(106,0,p,C.cyan,169+131/2);track(226,7,p,C.violet,20+131/2);}
-  const scenes=[symbolic,ml,dl,gen,agent];
+  // Generative AI and Agentic / Physical AI deliberately remain static.
+  const scenes=[symbolic,ml,dl,null,null];
 
   function syncToggle(){
     toggle.textContent=finished?"↻ 효과 다시 재생":playing?"Ⅱ 효과 일시정지":"▶ 효과 재생";
@@ -158,8 +159,12 @@ function mountPrincipleMotion(slide) {
   }
   function show(i){
     if(disposed)return;
-    stopMonitor();svg?.remove();
+    stopMonitor();svg?.remove();svg=null;
     active=Math.max(0,Math.min(4,i));
+    if(!scenes[active]){
+      playing=false;finished=false;toggle.hidden=true;return;
+    }
+    toggle.hidden=false;
     svg=el("svg",{class:"principle-motion",viewBox:"0 0 620 372",preserveAspectRatio:"xMidYMid meet","aria-hidden":"true","data-era":active,"focusable":"false"});
     scenes[active]();
     // A single native completion event is paired with the timeline monitor.

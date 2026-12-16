@@ -79,8 +79,9 @@ function drawPrincipleDiagrams() {
     const cols=mini?[[75,[85,181,277]],[232,[62,140,218,296]],[395,[62,140,218,296]],[548,[135,230]]]:[[75,[113,181,249]],[230,[92,151,210,269]],[390,[92,151,210,269]],[545,[147,215]]];
     const colors=[P.blue,P.violet,P.violet,P.green],radius=mini?17:13.5;
     for(let i=0;i<cols.length-1;i++)for(const yy of cols[i][1])for(const y2 of cols[i+1][1])line(cols[i][0],yy,cols[i+1][0],y2,"#91a7c280",mini?2.1:1.5);
-    // One highlighted data path through the layers.
-    for(let i=0;i<cols.length-1;i++){const yy=cols[i][1][Math.min(1,cols[i][1].length-1)],y2=cols[i+1][1][Math.min(1,cols[i+1][1].length-1)];line(cols[i][0],yy,cols[i+1][0],y2,P.cyan,mini?4:3.1);}
+    // Preserve the original thumbnail styling; the full-size illustration has
+    // no privileged single path because all connections carry the forward pass.
+    if(mini)for(let i=0;i<cols.length-1;i++){const yy=cols[i][1][Math.min(1,cols[i][1].length-1)],y2=cols[i+1][1][Math.min(1,cols[i+1][1].length-1)];line(cols[i][0],yy,cols[i+1][0],y2,P.cyan,4);}
     cols.forEach(([x,ys],i)=>ys.forEach((y,j)=>{circle(x,y,radius,"#fff",colors[i],mini?2.5:2);if(!mini)text(i===0?"x"+(j+1):i===3?"ŷ"+(j+1):"σ",x,y,14,colors[i],750);}));
     if(mini)return;
     text("입력층",75,296,17,P.blue,700);text("은닉층 1",230,296,17,P.violet,700);text("은닉층 2",390,296,17,P.violet,700);text("출력층",545,296,17,P.green,700);
