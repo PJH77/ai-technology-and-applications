@@ -196,7 +196,7 @@ function drawNetwork(step){
  if(step===1){circle(c,615,145,40,"#d9515900","#ed9a9f",2)}
  if(step===2){c.setLineDash([7,4]);arr(c,615,195,615,263,"#d7852b",2.8);arr(c,615,263,82,263,"#d7852b",2.8);c.setLineDash([]);text(c,"Gradient",351,278,14,"#b56918",700)}
  const data=netInfo[step];$("#netExplanation").innerHTML=`<div class="tag">${data.label}</div><h2>${data.title}</h2><div class="formula">${data.formula}</div><p>${data.desc}</p><div class="pill" style="align-self:flex-start">${data.extra}</div>`;
- $Array.from(document.querySelectorAll("[data-net]")).forEach(b=>{b.classList.toggle("active",Number(b.dataset.net)===step);b.setAttribute("aria-pressed",String(Number(b.dataset.net)===step))})
+ Array.from(document.querySelectorAll("[data-net]")).forEach(b=>{b.classList.toggle("active",Number(b.dataset.net)===step);b.setAttribute("aria-pressed",String(Number(b.dataset.net)===step))})
 }
 function drawArch(cv){
  const c=ctxFor(cv,190,150),type=cv.dataset.type;
