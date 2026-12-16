@@ -24,9 +24,9 @@ function startSlideClock(seconds){
  slideTimerHandle=setInterval(updateSlideClock,125);
 }
 function updateEraNextTitle(){
- $("#next").title=principleMotion?.isWaiting()?"첫 개념도 효과 시작":era===4?"다음 슬라이드":"다음 개념도";
+ $("#next").title=principleMotion?.isWaiting()?"현재 개념도 효과 시작":era===4?"다음 슬라이드":"다음 개념도";
 }
-function setEra(i,syncNotes=true,autoplay=true){
+function setEra(i,syncNotes=true,autoplay=false){
  era=Math.max(0,Math.min(4,i));
  $$(".era-row").forEach((row,j)=>{row.classList.toggle("current",era===j);row.setAttribute("aria-pressed",era===j?"true":"false")});
  $$(".case-image").forEach((img,j)=>{img.classList.toggle("active",era===j);img.setAttribute("aria-hidden",era===j?"false":"true")});
@@ -39,7 +39,7 @@ function setEra(i,syncNotes=true,autoplay=true){
    panel.querySelector(".note-section.current")?.scrollIntoView({block:"nearest"});
  }
 }
-function setTaxonomy(i,animate=true){
+function setTaxonomy(i,animate=true,syncNotes=true){
  taxonomyStep=Math.max(0,Math.min(4,i));
  $$("[data-taxonomy-step]").forEach(el=>{
    const step=Number(el.dataset.taxonomyStep),visible=step<=taxonomyStep;
@@ -50,20 +50,12 @@ function setTaxonomy(i,animate=true){
    if(animate&&newlyVisible&&step===taxonomyStep)el.classList.add("taxonomy-enter");
  });
  $("#counter").textContent=pad(index+1)+" / "+pad(slides.length)+" · "+(taxonomyStep+1)+"/5";
-}
-// Slide 3 only: reveal each layer once, keep the complete diagram visible,
-// and cancel the scheduled reveal when leaving or re-entering the slide.
-function startTaxonomy(){
- let handle=null,stopped=false;
- setTaxonomy(0);
- const advance=()=>{
-   if(stopped||index!==2)return;
-   setTaxonomy(taxonomyStep+1);
-   if(taxonomyStep<4)handle=setTimeout(advance,850);
-   else handle=null;
- };
- handle=setTimeout(advance,850);
- return ()=>{stopped=true;if(handle!==null)clearTimeout(handle);};
+ $("#prev").title=taxonomyStep===0?"이전 슬라이드":"이전 단계";
+ $("#next").title=taxonomyStep===4?"다음 슬라이드":"다음 단계";
+ if(syncNotes&&panel.open&&panelMode==="notes"){
+   populatePanel("notes");
+   panel.querySelector(".note-section.current")?.scrollIntoView({block:"nearest"});
+ }
 }
 function render(i,updateHash=true,entryEra=0){
  cleanupMotion();cleanupMotion=()=>{};
@@ -88,10 +80,10 @@ function render(i,updateHash=true,entryEra=0){
      if(panel.open&&panelMode==="notes")populatePanel("notes");
    });
    cleanupMotion=()=>{principleMotion?.dispose();principleMotion=null;};
-   setEra(entryEra,false,entryEra!==0);
+   setEra(entryEra,false);
    $$(".era-row").forEach((row,j)=>row.addEventListener("click",()=>setEra(j)));
  }
- if(index===2)cleanupMotion=startTaxonomy();
+ if(index===2)setTaxonomy(entryEra,entryEra===0,false);
  startSlideClock(s.seconds);
  slide.querySelector("[data-current-refs]")?.addEventListener("click",()=>showPanel("slideSources"));
  if(panel.open&&panelMode==="notes"){populatePanel("notes");panel.scrollTop=0;}
@@ -102,8 +94,12 @@ function change(n){
    if(n>0&&era<4){setEra(era+1);return;}
    if(n<0&&era>0){setEra(era-1);return;}
  }
+ if(index===2){
+   if(n>0&&taxonomyStep<4){setTaxonomy(taxonomyStep+1);return;}
+   if(n<0&&taxonomyStep>0){setTaxonomy(taxonomyStep-1,false);return;}
+ }
  if(n>0&&index===slides.length-1||n<0&&index===0)return;
- render(index+n,true,index===2&&n<0?4:0);
+ render(index+n,true,(index===2||index===3)&&n<0?4:0);
 }
 function hashIndex(){const m=location.hash.match(/^#slide-(\d+)$/);return m?Math.min(slides.length-1,Math.max(0,Number(m[1])-1)):0}
 function populatePanel(type){
@@ -113,8 +109,8 @@ function populatePanel(type){
  }else if(type==="notes"){
  const s=slides[index],before=slides.slice(0,index).reduce((a,x)=>a+x.seconds,0);
  const escapeText=v=>String(v).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
- const stepNotes=index===1;
- const noteStep=era,stepLabel="그림";
+ const stepNotes=index===1||index===2;
+ const noteStep=index===1?era:taxonomyStep,stepLabel=index===1?"그림":"단계";
  title=`발표자 노트 · ${pad(index+1)} / ${pad(slides.length)}${stepNotes?` · ${stepLabel} ${noteStep+1}/5`:""}`;
  let elapsed=0;
  const sections=s.notes.map((note,j)=>{
@@ -122,7 +118,7 @@ function populatePanel(type){
    const current=stepNotes&&noteStep===j;
    return `<section class="note-section${current?" current":""}"${current?' aria-current="step"':""}><div class="note-heading"><strong>${escapeText(note.heading)}</strong><time>${formatTime(start)}–${formatTime(elapsed)}</time></div><div class="note-cue"><b>진행</b> ${escapeText(note.cue)}</div><p class="note-script">${escapeText(note.script)}</p></section>`;
  }).join("");
- body=`<div class="notes-meta">권장 시간 ${formatTime(s.seconds)} · 누적 목표 ${formatTime(before+s.seconds)} / ${formatTime(total)}</div><h3 class="note-title">${escapeText(s.title)}</h3><p class="note-guide">시간은 슬라이드 진입 기준입니다. ‘진행’은 조작 안내이며, 본문만 발표합니다.</p><div class="notes-text">${sections}</div><details class="note-extra"><summary>보충 설명 · 질문 시 활용 (12분 대본 제외)</summary><p>${escapeText(s.extraNotes)}</p></details><div class="note-nav"><button data-note-move="-1" ${index===0?"disabled":""}>${stepNotes&&noteStep>0?"이전 "+stepLabel:"이전 슬라이드"}</button><button data-note-move="1" ${index===slides.length-1?"disabled":""}>${stepNotes&&principleMotion?.isWaiting()?"효과 시작":stepNotes&&noteStep<4?"다음 "+stepLabel:"다음 슬라이드"}</button></div>`;
+ body=`<div class="notes-meta">권장 시간 ${formatTime(s.seconds)} · 누적 목표 ${formatTime(before+s.seconds)} / ${formatTime(total)}</div><h3 class="note-title">${escapeText(s.title)}</h3><p class="note-guide">시간은 슬라이드 진입 기준입니다. ‘진행’은 조작 안내이며, 본문만 발표합니다.</p><div class="notes-text">${sections}</div><details class="note-extra"><summary>보충 설명 · 질문 시 활용 (12분 대본 제외)</summary><p>${escapeText(s.extraNotes)}</p></details><div class="note-nav"><button data-note-move="-1" ${index===0?"disabled":""}>${stepNotes&&noteStep>0?"이전 "+stepLabel:"이전 슬라이드"}</button><button data-note-move="1" ${index===slides.length-1?"disabled":""}>${index===1&&principleMotion?.isWaiting()?"효과 시작":stepNotes&&noteStep<4?"다음 "+stepLabel:"다음 슬라이드"}</button></div>`;
  }else{
  const keys=type==="slideSources"?slides[index].refs:Object.keys(sources);
  title=type==="slideSources"?"현재 슬라이드 출처":"강의 참고문헌";
@@ -133,7 +129,7 @@ function populatePanel(type){
  $$("#panelBody [data-note-move]").forEach(b=>b.addEventListener("click",()=>change(Number(b.dataset.noteMove))));
  $("#panelBody [data-all-refs]")?.addEventListener("click",()=>populatePanel("sources"));
 }
-function showPanel(type){populatePanel(type);if(!panel.open)panel.showModal();panel.scrollTop=0;if(type==="notes"&&index===1&&era>0)panel.querySelector(".note-section.current")?.scrollIntoView({block:"nearest"});}
+function showPanel(type){populatePanel(type);if(!panel.open)panel.showModal();panel.scrollTop=0;if(type==="notes"&&((index===1&&era>0)||(index===2&&taxonomyStep>0)))panel.querySelector(".note-section.current")?.scrollIntoView({block:"nearest"});}
 function togglePanel(type){if(panel.open&&panelMode===type)panel.close();else showPanel(type)}
 function full(){if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});}else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>showFullscreenHint())}else showFullscreenHint()}
 function showFullscreenHint(){const b=$("#fullBtn");const old=b.innerHTML;b.textContent="브라우저 전체 화면 사용";setTimeout(()=>b.innerHTML=old,2400)}

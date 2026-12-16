@@ -35,8 +35,8 @@ const slides=[
  ].map(a=>`<article class="era"><span class="era-time">${a[0]}</span><span class="era-dot"></span><h2>${a[1]}</h2><div class="symbol">${a[2]}</div><p><b>${a[3]}</b><br>${a[4]}</p></article>`).join("")}</div>`+takeaway("AI의 역할이 ‘정해진 규칙을 실행’하는 것에서 ‘데이터를 학습하고 목표에 맞춰 행동’하는 것으로 확장되고 있다.")),
  notes:[
   {"seconds":20,"heading":"Symbolic AI · 규칙 기반 AI","cue":"2장 진입 후 처음에는 정적 그림입니다. 발전 흐름을 간단히 소개한 뒤 → 또는 Enter를 한 번 눌러 첫 그림의 빛 효과를 시작합니다. 조건 A·B가 판별 도형으로 모이고 분기 경로가 강조되는 순서를 따라 설명합니다. 다음 입력은 두 번째 그림으로 이동합니다.","script":"먼저 초기 인공지능입니다. 예를 들어 도서 대출에서 회원 자격과 대출 가능 여부를 사람이 미리 규칙으로 정합니다. 두 조건이 모두 참이면 대출을 허용하고, 하나라도 거짓이면 거부합니다. 판단 기준은 데이터에서 학습한 것이 아니라 사람이 직접 정한 규칙입니다."},
-  {"seconds":19,"heading":"Machine Learning · 머신러닝","cue":"→ 또는 Enter를 한 번 눌러 두 번째 그림. 파란색·보라색 집단, 점선 결정 경계, 초록색 새 데이터를 가리킵니다.","script":"하지만 복잡한 현실의 모든 규칙을 사람이 만들기는 어렵습니다. 머신러닝은 이미 분류된 파란색과 보라색 데이터를 보고 두 집단을 구분하는 결정 경계를 학습합니다. 새로운 초록색 데이터가 들어오면 학습한 경계에 따라 클래스 B로 예측합니다."},
-  {"seconds":23,"heading":"Deep Learning · 딥러닝","cue":"→ 또는 Enter. 세 입력 x1·x2·x3에서 은닉층 1, 은닉층 2, 출력층으로 순서대로 전파되는 빛을 따라갑니다.","script":"딥러닝은 머신러닝의 한 방법으로, 여러 층의 인공신경망을 사용합니다. 왼쪽의 세 입력값이 은닉층 1로 전달되고, 가중치와 활성화 함수를 거쳐 은닉층 2로 이어집니다. 마지막 출력층에서 예측값을 계산합니다. 이런 변환을 여러 층에서 수행하면서 복잡한 특징을 학습할 수 있습니다."},
+  {"seconds":19,"heading":"Machine Learning · 머신러닝","cue":"→ 또는 Enter를 눌러 두 번째 정적 그림을 표시합니다. 개념을 소개한 뒤 한 번 더 눌러 빛 효과를 시작합니다. 두 집단, 결정 경계, 새 데이터의 순서를 따라 설명합니다.","script":"하지만 복잡한 현실의 모든 규칙을 사람이 만들기는 어렵습니다. 머신러닝은 이미 분류된 파란색과 보라색 데이터를 보고 두 집단을 구분하는 결정 경계를 학습합니다. 새로운 초록색 데이터가 들어오면 학습한 경계에 따라 클래스 B로 예측합니다."},
+  {"seconds":23,"heading":"Deep Learning · 딥러닝","cue":"→ 또는 Enter를 눌러 세 번째 정적 그림을 표시합니다. 신경망 구조를 먼저 소개한 뒤 한 번 더 눌러 애니메이션을 시작합니다. 세 입력 x1·x2·x3에서 은닉층 1, 은닉층 2, 출력층으로 전파되는 빛을 따라갑니다.","script":"딥러닝은 머신러닝의 한 방법으로, 여러 층의 인공신경망을 사용합니다. 왼쪽의 세 입력값이 은닉층 1로 전달되고, 가중치와 활성화 함수를 거쳐 은닉층 2로 이어집니다. 마지막 출력층에서 예측값을 계산합니다. 이런 변환을 여러 층에서 수행하면서 복잡한 특징을 학습할 수 있습니다."},
   {"seconds":18,"heading":"Generative AI · 생성형 AI","cue":"→ 또는 Enter. 네 번째 정적 그림의 문맥, LLM, 다음 토큰 확률을 순서대로 가리킵니다.","script":"생성형 AI는 학습한 패턴을 바탕으로 새로운 데이터도 만들어 냅니다. 언어모델은 ‘AI는 데이터를 학습’이라는 문맥을 보고 다음 토큰의 확률을 계산합니다. 선택한 토큰을 문맥에 추가하고 이 과정을 반복하면 문장이 생성됩니다."},
   {"seconds":20,"heading":"Agentic & Physical AI · 에이전트와 피지컬 AI","cue":"→ 또는 Enter. 다섯 번째 정적 그림의 위쪽과 아래쪽 피드백 흐름, 하단 핵심 메시지를 짚습니다. 다음 입력으로 3장 이동.","script":"최근에는 목표에 따라 계획을 세우고 도구를 실행하며 결과를 확인하는 에이전트 AI가 주목받습니다. 피지컬 AI는 센서로 실제 환경을 인식하고 제어를 통해 행동합니다. AI의 능력이 규칙 실행에서 학습, 생성, 행동으로 확장된 것입니다. 이전 기술도 여전히 사용됩니다."}
  ],
@@ -46,11 +46,11 @@ const slides=[
  title:"인공지능의 기술적 구조",part:0,seconds:35,theme:"",refs:["dl","index"],
  html:header("01 · AI Taxonomy","AI, ML, DL, 생성형 AI는 어떤 관계인가?","현대의 딥러닝 기반 생성형 AI를 중심으로 단순화한 기술 구조")+wrap(`<div class="grid2" style="flex:1;grid-template-columns:1.13fr .87fr;gap:30px"><div class="hierarchy" data-taxonomy-step="0"><h2>Artificial Intelligence</h2><p>지능적 기능을 구현하는 기술의 포괄적 영역</p><div class="nested" data-taxonomy-step="1"><h2>Machine Learning</h2><p>데이터로부터 패턴과 규칙을 학습</p><div class="nested n2" data-taxonomy-step="2"><h2>Deep Learning</h2><p>다층 신경망으로 특징과 표현을 학습</p><div class="nested n3" data-taxonomy-step="3"><h2>Deep Generative AI</h2><p>학습한 분포를 바탕으로 새로운 데이터 생성</p></div></div></div></div><div class="explain"><article data-taxonomy-step="0"><h3>AI · 인공지능</h3><p>규칙 기반 추론, 탐색, 학습 등 지능적 문제 해결의 전체 영역</p></article><article data-taxonomy-step="1"><h3>ML · 머신러닝</h3><p>예: 의사결정나무, SVM, Random Forest</p></article><article data-taxonomy-step="2"><h3>DL · 딥러닝</h3><p>예: CNN, LSTM, Transformer</p></article><article data-taxonomy-step="3"><h3>Generative AI · 생성형 AI</h3><p>예: LLM, GAN, Diffusion</p></article></div></div>`+takeaway("모든 AI가 머신러닝인 것은 아니며, 모든 딥러닝이 생성형 AI인 것도 아니다.").replace('class="takeaway"','class="takeaway" data-taxonomy-step="4"')),
  notes:[
-  {"seconds":12,"heading":"자동 등장 및 AI · 인공지능","cue":"3장 진입 후 약 4.5초 동안 전체 도형과 설명, 핵심 메시지가 자동으로 등장합니다. 완성 화면을 확인한 뒤 가장 바깥쪽 AI 영역부터 설명합니다.","script":"인공지능은 가장 넓은 개념입니다. 규칙 기반 추론과 탐색, 데이터 학습 등 지능적 문제 해결 기술을 포함합니다."},
-  {"seconds":6,"heading":"ML · 머신러닝","cue":"AI 내부에 있는 머신러닝 사각형과 오른쪽 설명을 짚습니다. 키 입력은 필요 없습니다.","script":"그중 머신러닝은 데이터에서 패턴을 학습합니다. 의사결정나무나 SVM이 대표적인 예입니다."},
-  {"seconds":6,"heading":"DL · 딥러닝","cue":"머신러닝 안의 딥러닝 사각형과 오른쪽 설명을 가리킵니다.","script":"딥러닝은 머신러닝의 한 방법으로 다층 신경망을 이용해 데이터의 복잡한 특징을 학습합니다."},
-  {"seconds":6,"heading":"Generative AI · 생성형 AI","cue":"가장 안쪽의 생성형 AI 사각형과 오른쪽 예시를 가리킵니다.","script":"오늘 다루는 주류 생성형 AI는 딥러닝을 기반으로 새로운 문장, 이미지 같은 데이터를 만들어 냅니다."},
-  {"seconds":5,"heading":"포함 관계와 예외","cue":"하단 핵심 메시지를 강조합니다. 설명 후 → 또는 Enter로 4장으로 이동합니다.","script":"모든 AI가 머신러닝은 아니며, 모든 딥러닝이 생성형 AI인 것도 아닙니다."}
+  {"seconds":8,"heading":"AI · 인공지능","cue":"3장 진입 시 바깥쪽 AI 사각형과 오른쪽 설명이 서서히 등장합니다. 설명한 뒤 → 또는 Enter로 다음 단계로 진행합니다.","script":"인공지능은 가장 넓은 개념입니다. 규칙 기반 추론과 탐색, 데이터 학습 등 지능적 문제 해결 기술을 포함합니다."},
+  {"seconds":7,"heading":"ML · 머신러닝","cue":"→ 또는 Enter. AI 안에 머신러닝 사각형과 오른쪽 설명이 등장합니다. 설명이 끝날 때까지 화면은 유지됩니다.","script":"그중 머신러닝은 데이터에서 패턴을 학습합니다. 의사결정나무나 SVM이 대표적인 예입니다."},
+  {"seconds":7,"heading":"DL · 딥러닝","cue":"→ 또는 Enter. 머신러닝 안의 딥러닝 사각형과 오른쪽 설명을 가리킵니다.","script":"딥러닝은 머신러닝의 한 방법으로 다층 신경망을 이용해 데이터의 복잡한 특징을 학습합니다."},
+  {"seconds":7,"heading":"Generative AI · 생성형 AI","cue":"→ 또는 Enter. 가장 안쪽의 생성형 AI 사각형과 오른쪽 예시를 가리킵니다.","script":"오늘 다루는 주류 생성형 AI는 딥러닝을 기반으로 새로운 문장, 이미지 같은 데이터를 만들어 냅니다."},
+  {"seconds":6,"heading":"포함 관계와 예외","cue":"→ 또는 Enter. 하단 핵심 메시지를 강조합니다. 설명 후 한 번 더 눌러 4장으로 이동합니다.","script":"모든 AI가 머신러닝은 아니며, 모든 딥러닝이 생성형 AI인 것도 아닙니다."}
  ],
  extraNotes:"보충: 생성 모델은 딥러닝 이전에도 존재했습니다. 생성은 목적에 따른 분류이고, 딥러닝은 모델 구조와 표현 학습 방식에 따른 분류입니다. 이 그림은 현대 딥러닝 기반 생성형 AI 중심의 간략화입니다."
 },
