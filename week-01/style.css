@@ -208,3 +208,9 @@ dialog{color:#e7effd;background:#15233a;border:1px solid #455f81;border-radius:1
 .criterion-example{display:flex;align-items:baseline;gap:10px;border-top:1px solid #e1e8f1;padding-top:8px;font-size:19px;line-height:1.4;color:#435b73}
 .criterion-example b{font-size:16px;white-space:nowrap;color:var(--criterion-color);font-weight:750}
 @media(max-width:600px) and (orientation:portrait){.ai-criteria{grid-template-columns:1fr;grid-template-rows:auto;gap:12px}.ai-criteria .criterion{padding:14px 16px;gap:7px}.ai-criteria .criterion-heading h2{font-size:24px}.criterion-heading h2 span{font-size:14px}.ai-criteria .criterion h3{font-size:18px}.criterion-example{font-size:15px}.criterion-example b{font-size:13px}}
+
+/* Slide 14: moving background only, all conclusion content visible immediately. */
+.slide.conclusion .closing-stars{inset:-4%;width:108%;height:108%;opacity:.55;animation:constellation-drift 7s ease-in-out infinite alternate;will-change:transform;pointer-events:none}
+.slide.conclusion .slide-foot{position:absolute;z-index:2}
+.slide.conclusion .closing{visibility:visible;opacity:1;animation:none;transition:none}
+@media(prefers-reduced-motion:reduce){.slide.conclusion .closing-stars{animation:none}}

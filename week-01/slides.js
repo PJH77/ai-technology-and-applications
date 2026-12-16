@@ -236,11 +236,11 @@ const slides=[
 },
 {
  title:"우리는 AI를 어떻게 받아들이고 활용해야 하는가?",part:4,seconds:50,theme:"dark conclusion",refs:["nist","index"],
- html:header("05 · Human & AI","우리는 AI를 어떻게 받아들이고<br>활용해야 하는가?","두려워하지도, 맹신하지도 말고 인간의 주도성을 지키며 활용하자.")+wrap(`<div class="pillars">${[
- ["#63daef","Understand","이해","AI의 원리와 가능성, 한계를 정확히 이해한다."],["#58dbba","Utilize","활용","문제에 적합한 AI를 선택하고 주도적으로 활용한다."],["#b4a1ff","Evaluate","판단","AI의 결과를 비판적으로 검증하고 책임 있게 판단한다."],["#ffd377","Create","창조","인간의 전문성과 AI를 결합해 새로운 가치를 설계한다."]
- ].map(a=>`<article class="pillar" style="--pillar:${a[0]}"><div class="pillar-top"></div><div class="en">${a[1]}</div><h2>${a[2]}</h2><p>${a[3]}</p></article>`).join("")}</div><div class="closing"><div class="question">인공지능이 무엇을 할 수 있는가를 넘어,</div><h2>우리는 인공지능을 통해 <strong>무엇을 할 수 있는가?</strong></h2><div class="en">Beyond using AI, become a designer of new possibilities.</div></div>`),
+ html:header("05 · Human & AI","우리는 AI를 어떻게 받아들이고<br>활용해야 하는가?","AI를 이해하고, 인간의 주도성과 책임을 지키며 활용하자.")+wrap(`<div class="pillars">${[
+ ["#63daef","Understand","이해","AI의 원리와 가능성, 한계를 이해한다."],["#58dbba","Utilize","활용","목적에 맞는 AI를 선택하고 주도적으로 활용한다."],["#b4a1ff","Evaluate","판단","AI의 결과를 검증하고 책임 있게 판단한다."],["#ffd377","Create","창조","인간의 전문성과 창의력을 AI와 결합해 새로운 가치를 창출한다."]
+ ].map(a=>`<article class="pillar" style="--pillar:${a[0]}"><div class="pillar-top"></div><div class="en">${a[1]}</div><h2>${a[2]}</h2><p>${a[3]}</p></article>`).join("")}</div><div class="closing"><div class="question">인공지능이 무엇을 할 수 있는가를 넘어,</div><h2>우리는 인공지능을 통해 <strong>무엇을 할 수 있는가?</strong></h2><div class="en">Beyond using AI, create new possibilities.</div></div>`),
  notes:[
-  {"seconds":14,"heading":"전체 강의 정리","cue":"결론 제목을 보여 주고 학생들에게 잠시 시선을 돌립니다.","script":"지금까지 AI가 규칙 실행에서 학습과 생성, 그리고 목표에 맞게 행동하는 기술로 확장된 과정을 살펴보았습니다. 그렇다면 이런 변화 속에서 우리는 AI를 어떻게 받아들여야 할까요?"},
+  {"seconds":14,"heading":"전체 강의 정리","cue":"결론 제목을 보여 주고 학생들에게 잠시 시선을 돌립니다.","script":"지금까지 AI가 규칙 실행에서 학습과 생성, 그리고 목표에 맞게 업무를 수행하고 현실에서 행동하는 기술로 확장된 과정을 살펴보았습니다. 그렇다면 이런 변화 속에서 우리는 AI를 어떻게 받아들여야 할까요?"},
   {"seconds":22,"heading":"이해 · 활용 · 판단 · 창조","cue":"네 개 핵심 키워드를 순서대로 가리킵니다.","script":"저는 AI를 두려워하지도, 맹신하지도 말아야 한다고 생각합니다. 원리와 한계를 이해하고, 문제에 맞게 주도적으로 활용해야 합니다. 결과를 검증하고 책임 있게 판단하며, 자신의 전문성과 창의력을 AI와 결합해 새로운 가치를 창조해야 합니다."},
   {"seconds":14,"heading":"마무리 메시지","cue":"마지막 질문을 가리킨 뒤 한 박자 쉬고 인사합니다.","script":"결국 중요한 것은 AI가 무엇을 할 수 있는가를 넘어, 우리가 AI를 통해 무엇을 할 수 있는가입니다. 여러분이 단순한 사용자가 아니라 새로운 가능성을 설계하는 사람이 되기를 바랍니다. 감사합니다."}
  ],

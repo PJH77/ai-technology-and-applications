@@ -65,7 +65,7 @@ function render(i,updateHash=true,entryEra=0){
  const custom=index<=1;
  slide.innerHTML=s.html+(custom?"":`<footer class="slide-foot"><button data-current-refs aria-label="이 슬라이드의 출처">${s.refs.length?"참고: "+refLabel(s.refs):""}</button><span>${pad(index+1)} / ${pad(slides.length)} · <time id="slideTimer" role="timer" aria-label="슬라이드 남은 시간" aria-live="off" datetime="PT${s.seconds}S">${formatTime(s.seconds)}</time></span></footer>`);
  $("#counter").textContent=pad(index+1)+" / "+pad(slides.length);
- $("#reviewStatus").textContent="검토본 · 수정 적용";
+ $("#reviewStatus").textContent="강의자료";
  $("#prev").disabled=index===0;$("#next").disabled=index===slides.length-1;$("#progress").style.width=(index+1)/slides.length*100+"%";
  $("#prev").title="이전 슬라이드";$("#next").title="다음 슬라이드";
  $(".progress-track").setAttribute("aria-valuenow",index+1);
@@ -92,22 +92,20 @@ function render(i,updateHash=true,entryEra=0){
  if(panel.open&&panelMode==="notes"){populatePanel("notes");panel.scrollTop=0;}
 }
 let laterStep=0,laterAnimations=[];
-const laterSelectors={5:[".arch[data-unused]",".arch:nth-child(2)",".arch:nth-child(3)",".arch:nth-child(4)"],6:[".gen-card:nth-child(3)"],13:[".closing"]};
+const laterSelectors={5:[".arch[data-unused]",".arch:nth-child(2)",".arch:nth-child(3)",".arch:nth-child(4)"],6:[".gen-card:nth-child(3)"]};
 function resetLater(){
  laterAnimations.forEach(x=>x.cancel());laterAnimations=[];laterStep=0;
  if(index===13){
-  const closing=slide.querySelector(".closing");if(closing)closing.style.visibility="hidden";
   const canvas=document.createElement("canvas");canvas.id="constellation";canvas.className="constellation-layer closing-stars";canvas.setAttribute("aria-hidden","true");slide.prepend(canvas);
   cleanupMotion=mountConstellation(slide);
-  $("#next").disabled=false;$("#next").title="마무리 메시지 표시";
+  $("#next").disabled=true;$("#next").title="마지막 슬라이드";
  }
  if(index===5)$("#next").title="개념도 효과 시작";
 }
 function laterNext(){
- const groups={5:[[".arch:nth-child(1)"],[".arch:nth-child(2)"],[".arch:nth-child(3)"],[".arch:nth-child(4)"]],13:[[".closing"]]}[index];
+ const groups={5:[[".arch:nth-child(1)"],[".arch:nth-child(2)"],[".arch:nth-child(3)"],[".arch:nth-child(4)"]]}[index];
  if(!groups||laterStep>=groups.length)return false;
  const current=groups[laterStep++];laterAnimations.forEach(x=>x.cancel());laterAnimations=[];
- if(index===13){const el=slide.querySelector(".closing");el.style.visibility="visible";laterAnimations.push(el.animate([{opacity:0},{opacity:1}],{duration:950,fill:"both"}));$("#next").disabled=true;return true;}
  const els=current.flatMap(q=>Array.from(slide.querySelectorAll(q)));
  els.forEach((el,i)=>{laterAnimations.push(el.animate([{boxShadow:"0 0 0 0 rgba(42,112,225,0)"},{boxShadow:"0 0 0 4px rgba(42,112,225,.65),0 0 22px rgba(42,112,225,.35)"},{boxShadow:"0 0 0 0 rgba(42,112,225,0)"}],{duration:850,delay:i*650}));});
  if(index===5){
