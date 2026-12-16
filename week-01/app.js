@@ -220,7 +220,7 @@ function drawDiff(cv){
 
 function drawEpoch(){
  const cv=$("#networkCanvas"),c=ctxFor(cv,730,328);
- $( "[data-net]" ).forEach(b=>{b.classList.toggle("active",Number(b.dataset.net)===3);b.setAttribute("aria-pressed",String(Number(b.dataset.net)===3))});
+ $("[data-net]").forEach(b=>{b.classList.toggle("active",Number(b.dataset.net)===3);b.setAttribute("aria-pressed",String(Number(b.dataset.net)===3))});
  text(c,"전체 학습 데이터 1,000개 = 1 Epoch",365,24,23,"#194680",750);
  for(let i=0;i<4;i++){
  const x=20+i*176;
