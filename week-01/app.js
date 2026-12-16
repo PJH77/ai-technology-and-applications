@@ -45,7 +45,7 @@ function render(i,updateHash=true,entryEra=0){
  if(updateHash)history.replaceState(null,"","#slide-"+(index+1));
  stage.scrollTop=0;
  drawVisuals();resize();
- if(custom)cleanupMotion=mountConstellation(slide);
+ if(index===0)cleanupMotion=mountConstellation(slide);
  if(index===1){
    drawPrincipleDiagrams();setEra(entryEra);
    $$(".era-row").forEach((row,j)=>row.addEventListener("click",()=>setEra(j)));
