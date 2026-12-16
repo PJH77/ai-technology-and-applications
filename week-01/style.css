@@ -103,3 +103,23 @@ dialog{color:#e7effd;background:#15233a;border:1px solid #455f81;border-radius:1
 @media(max-width:600px) and (orientation:portrait){.prompt-compare .prompt-card{padding:15px;gap:9px}.prompt-compare .prompt-card h2{font-size:22px}.prompt-compare .prompt-input p,.prompt-compare .prompt-answer p,.prompt-compare .prompt-answer li{font-size:16px}.prompt-input{min-height:0}.prompt-result{font-size:15px}.prompt-guide{grid-template-columns:1fr 1fr;font-size:14px;gap:7px}.prompt-guide>b{grid-column:1/-1;font-size:16px}.prompt-guide span{white-space:normal}}
 
 .slide-content:has(>.prompt-compare){gap:12px}.prompt-compare .prompt-card{padding:16px 20px;gap:8px}.prompt-compare .prompt-answer{padding:10px 14px}.prompt-compare .prompt-result{padding:7px 10px}
+
+/* Slide 09: compare extension techniques through practical tasks */
+.practical-extension{gap:17px;flex:1;min-height:0}
+.practical-extension .extension-card{padding:14px 17px;gap:5px;min-width:0;display:flex;flex-direction:column}
+.practical-extension .extension-card h2{font-size:26px;line-height:1.3;margin:0;display:flex;gap:8px;align-items:baseline;white-space:nowrap}
+.practical-extension .extension-card h2 .tag{font-size:16px;letter-spacing:0}
+.ext-need{font-size:18px;color:#295b96;font-weight:750;line-height:1.35}
+.ext-example{border-radius:8px;padding:9px 11px;background:#eef4fd;min-height:78px}
+.practical-extension .ext-example h3{font-size:15px;color:#617a99;margin:0 0 3px}
+.practical-extension .ext-example p{font-size:20px;line-height:1.35;color:#233f61;margin:0;font-weight:650}
+.ext-process{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex:1;min-height:0}
+.ext-node{width:100%;background:#f3f6fb;border:1px solid #d5e2f1;border-radius:8px;padding:5px 9px;text-align:center;line-height:1.25}
+.ext-node b{font-size:19px;color:#284c7b;display:block}
+.ext-node small{display:block;font-size:15px;color:#62758f;margin-top:3px}
+.ext-node.ext-selected{background:#dfedff;border-color:#a3c3eb}
+.ext-arrow{color:#7394bc;font-size:18px;line-height:1}
+.ext-out{width:100%;border-radius:8px;padding:8px 9px;color:#20694e;background:#e4f4ed;font-size:19px;font-weight:750;text-align:center;line-height:1.25}
+.practical-extension .extension-card .ext-summary{font-size:18px;font-weight:750;color:#214f94;line-height:1.3;margin:2px 0 0}
+.practical-extension .extension-card .ext-check{font-size:15px;color:#596d86;line-height:1.35;margin:0;padding-top:5px;border-top:1px solid #e1e8f2}
+@media(max-width:600px) and (orientation:portrait){.practical-extension .extension-card{padding:15px}.practical-extension .extension-card h2{font-size:23px}.ext-need{font-size:16px}.ext-example{min-height:0}.practical-extension .ext-example p{font-size:17px}.ext-node b,.ext-out{font-size:17px}.ext-node small{font-size:14px}.practical-extension .extension-card .ext-summary{font-size:16px}.practical-extension .extension-card .ext-check{font-size:14px}}
