@@ -245,13 +245,15 @@ function drawArch(cv){
 }
 function drawDiff(cv){
  const w=62,h=62;
- const ctx=ctxFor(cv,w,h), noise=Number(cv.dataset.noise),r=seeded(243);
+ const scene=Number(cv.dataset.scene||0),ctx=ctxFor(cv,w,h), noise=Number(cv.dataset.noise),r=seeded(243+scene*53);
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
   const sky=[176,218,250],sun=[251,191,72],mount=[55,118,160],hill=[74,154,155],water=[36,103,157];
   let base=sky;if(Math.hypot(x-45,y-15)<8)base=sun;
   if(y>16+Math.abs(x-20)*1.15)base=mount;
   if(y>26+Math.abs(x-44)*.8)base=hill;
   if(y>43)base=water;
+  if(scene===1){base=[231,197,170];if(Math.hypot(x-14,y-15)<7)base=[255,233,148];if(y>19+Math.abs(x-43)*.9)base=[107,94,151];if(y>30+Math.abs(x-17)*.65)base=[181,111,105];if(y>47)base=[110,139,166];}
+  if(scene===2){base=[181,223,228];if(Math.hypot(x-33,y-13)<8)base=[255,211,112];if(y>13+Math.abs(x-35)*1.15)base=[85,137,113];if(y>31+Math.abs(x-10)*.7)base=[130,171,94];if(y>48)base=[69,123,142];}
   const v=base.map(k=>Math.round((1-noise)*k+noise*r()*255));ctx.fillStyle=`rgb(${v.join(",")})`;ctx.fillRect(x,y,1,1)
  }
 }

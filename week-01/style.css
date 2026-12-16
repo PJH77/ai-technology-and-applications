@@ -52,3 +52,28 @@ dialog{color:#e7effd;background:#15233a;border:1px solid #455f81;border-radius:1
 .slide.conclusion> :not(.closing-stars){position:relative;z-index:1}
 
 .gen-use .gen-card{gap:14px}.gen-use .gen-card .art{height:174px;flex-shrink:0}.gen-use-case{margin-top:auto;border-top:1px solid #d6e2f1;padding-top:12px;display:flex;flex-direction:column;gap:5px;color:#254e82;font-size:20px}.gen-use-case b{font-size:16px;color:#58749a}.gen-paper{width:145px;background:white;border:1px solid #b8cbe5;border-radius:7px;padding:10px 13px;color:#194680;box-shadow:0 3px 8px #274e7914}.gen-paper b{font-size:15px}.gen-paper i{display:block;height:4px;background:#c8d9ef;margin:7px 0;border-radius:2px}.gen-paper i:nth-of-type(2){width:78%}.gen-code{font-size:13px;color:#24558a;background:#e7f0fc;padding:4px;border-radius:4px;margin-top:6px}@media(max-width:600px) and (orientation:portrait){.gen-use .gen-card .art{height:145px}.gen-use-case{font-size:16px}}
+
+/* Slide 07: distinguish training from inference */
+.gen-compare{grid-template-columns:.70fr 1.16fr 1.16fr;gap:16px}
+.gen-compare .gen-card{padding:14px;gap:8px;min-width:0}
+.gen-compare .gen-card:first-child .art{height:174px}
+.gen-compare .gen-process h2{display:flex;align-items:baseline;gap:10px;margin:0;font-size:26px;white-space:nowrap}
+.gen-compare .gen-process h2 .tag{font-size:16px;letter-spacing:0}
+.gen-stage{padding:8px 10px;border-radius:10px;background:#edf3ff;display:flex;flex-direction:column;gap:4px;min-width:0}
+.gen-stage.inference{background:#e9f6f0}
+.gen-stage h3{font-size:20px;color:#214f94;margin:0;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.gen-stage.inference h3{color:#17664c}
+.gen-stage h3 small{font-size:14px;font-weight:600;color:#57718e}
+.gen-stage.inference h3 small{color:#487665}
+.gen-compare .gan-training{display:block;width:100%;height:118px}
+.gen-stage .gen-flow{display:flex;align-items:center;justify-content:center;gap:8px}
+.gen-stage .gen-step{display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;gap:3px;color:#314b68;font-size:16px;font-weight:650;white-space:nowrap}
+.gen-step canvas,.gen-model{width:57px;height:57px;border-radius:7px;border:1px solid #b9cadd;image-rendering:pixelated}
+.gen-model{display:grid;place-items:center;background:#d4e6ff;color:#214f94;font-size:14px;font-weight:750;padding:3px;width:93px}
+.gen-arrow{font-size:25px;color:#6287b3;flex:none}
+.gen-compare .gen-stage p{font-size:16px;line-height:1.35;color:#375570;text-align:center;margin:0}
+.gen-compare .gen-stage.training{min-height:169px;justify-content:flex-start}
+.gen-compare .gen-stage.inference{min-height:136px}
+.gen-compare .gen-use-case{padding-top:6px;font-size:18px;gap:2px}
+.gen-compare .gen-use-case b{font-size:15px}
+@media(max-width:600px) and (orientation:portrait){.gen-compare{grid-template-columns:1fr}.gen-compare .gen-process h2{font-size:23px}.gen-compare .gen-stage h3{font-size:18px}.gen-compare .gen-stage .gen-step{font-size:14px}.gen-compare .gen-stage p{font-size:14px}.gen-compare .gen-stage.training,.gen-compare .gen-stage.inference{min-height:0}}
