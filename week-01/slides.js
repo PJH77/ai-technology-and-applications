@@ -184,13 +184,25 @@ const slides=[
 },
 {
  title:"Agentic AI",part:3,seconds:50,theme:"",refs:["performance"],
- html:header("04 · Agentic AI","답변하는 AI에서 실행하는 AI로","목표를 계획·실행·검증하는 반복 구조로 확장된 AI 시스템")+wrap(`<div class="agent-layout"><div class="agent-flow"><div class="goal">사용자 목표 · “수업용 데이터 분석 보고서를 만들어 줘.”</div><div style="text-align:center;color:#77d6ed;font-size:25px;line-height:1">↓</div>${flow(node("Plan","분석 단계 수립"),node("Act","코드·도구 실행",true),node("Evaluate","결과 검증"))}<div class="feedback">← 결과가 불충분하면 수정·재계획 ↵</div><div class="agent-tools"><span class="pill">LLM · Reasoning</span><span class="pill">Memory</span><span class="pill">Tool Calling · MCP</span><span class="pill">Human Approval</span></div><div class="micro" style="text-align:center">도구 권한과 사람의 확인 절차를 포함하는 시스템 설계</div></div><div class="benchmark"><span class="tag">OSWorld · 2025</span><div class="metric">66.3%</div><h2>AI 에이전트<br>작업 성공률</h2><div><div class="comp"><span>Agent</span><span>66.3%</span></div><div class="bar-track"><i style="width:66.3%"></i></div></div><div><div class="comp"><span>Human baseline</span><span>72.35%</span></div><div class="bar-track"><i style="width:72.35%;background:#8299b8"></i></div></div><p>특정 컴퓨터 작업 벤치마크 결과이며 모든 실제 업무의 성공률을 의미하지 않음.</p><p class="caption">출처: 2026 AI Index Report, Technical Performance</p></div></div>`+takeaway("자율 실행 능력은 향상되었지만, 실패·오류·권한 남용을 통제하는 검증과 감독이 필요하다.")),
+ html:header("04 · Agentic AI","답변하는 AI에서 실행하는 AI로","목표를 주면 필요한 작업을 계획하고, 도구를 사용해 실행하며, 결과를 검토한다.")+wrap(`<div class="agent-compare">
+ <article class="box agent-example advice"><h2>일반 질의응답형 AI</h2>
+ <div class="agent-request"><h3>사용자 질문</h3><p>“설문 데이터 분석 보고서는<br>어떻게 작성해야 해?”</p></div>
+ <div class="agent-advice"><h3>AI의 응답 예시</h3><ol><li>설문 데이터를 정리하세요.</li><li>응답 결과를 집계하고 그래프를 만드세요.</li><li>결과를 해석하고 보고서를 작성하세요.</li></ol></div>
+ <div class="agent-conclusion"><b>사용자</b>가 안내에 따라 직접 작업</div>
+ </article>
+ <article class="box agent-example execute"><h2>Agentic AI <span class="tag">목표 중심 실행</span></h2>
+ <div class="agent-request"><h3>사용자 요청</h3><p>“첨부한 설문 데이터를 분석하고<br>그래프와 보고서를 만들어 줘.”</p></div>
+ <div class="agent-stages"><div class="agent-stage"><b>계획</b><small>분석 방법 결정</small></div><span>→</span><div class="agent-stage"><b>실행</b><small>데이터 집계<br>그래프·문서 생성</small></div><span>→</span><div class="agent-stage"><b>검토</b><small>수치 확인<br>필요 시 수정</small></div></div>
+ <div class="agent-deliverables"><div class="agent-deliverable"><div class="agent-mini-table" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>분석표</b></div><div class="agent-deliverable"><div class="agent-mini-chart" aria-hidden="true"><i></i><i></i><i></i><i></i></div><b>그래프</b></div><div class="agent-deliverable"><div class="agent-mini-doc" aria-hidden="true"><i></i><i></i><i></i><i></i></div><b>보고서 파일</b></div></div>
+ <div class="agent-conclusion"><b>AI</b>가 허용된 도구로 작업을 수행</div>
+ </article>
+ </div>`+takeaway("목표와 작업 범위를 지정하고, 중요한 실행은 사람이 승인하며 결과를 검증한다.")),
  notes:[
-  {"seconds":22,"heading":"목표 → 계획 → 실행 → 검증","cue":"왼쪽 보고서 목표에서 Plan·Act·Evaluate와 피드백 화살표를 따라 설명합니다.","script":"답변 생성에 그치지 않고, 에이전트 AI는 목표를 달성하기 위해 여러 단계를 실행합니다. 데이터 분석 보고서를 요청하면 계획을 세우고, 코드를 실행하고, 결과를 검증합니다. 부족하면 다시 계획을 세웁니다. 검색이나 코드 실행 등 외부 도구 연결에는 MCP 같은 방식도 활용됩니다."},
-  {"seconds":14,"heading":"벤치마크의 의미","cue":"오른쪽 OSWorld의 에이전트 66.3%와 사람 72.35%를 짚습니다.","script":"오른쪽은 OSWorld 컴퓨터 작업 평가입니다. 슬라이드의 2025년 AI 에이전트 성공률은 66.3퍼센트, 사람 기준은 72.35퍼센트입니다. 특정 평가 환경의 수치이지 모든 업무의 성공률은 아닙니다."},
-  {"seconds":14,"heading":"자율성과 사람의 감독","cue":"도구 권한·Human Approval과 하단 핵심 문장을 연결합니다.","script":"에이전트의 핵심은 실제 작업 수행입니다. 하지만 잘못된 실행도 가능하므로 필요한 권한만 부여하고, 외부에 영향을 주는 중요한 작업은 사람이 승인하고 결과를 확인해야 합니다."}
+ {"seconds":15,"heading":"일반 질의응답과 차이","cue":"왼쪽 질문과 안내 형식의 답변을 가리킵니다.","script":"일반적인 질의응답형 AI에게 설문 데이터 분석 보고서를 작성하는 방법을 물으면 데이터 정리, 분석, 보고서 작성 방법을 알려 줍니다. 사용자는 이 안내를 보고 실제 작업을 직접 수행합니다."},
+ {"seconds":23,"heading":"Agentic AI의 실제 업무 수행","cue":"오른쪽 요청과 계획, 실행, 검토 과정 및 세 결과물을 짚습니다.","script":"반면 Agentic AI에는 설문 데이터를 첨부하고 분석 보고서를 만들어 달라는 목표를 줄 수 있습니다. AI는 분석 계획을 세우고, 허용된 코드 실행이나 문서 작성 도구를 활용해 데이터를 집계하고 그래프와 문서를 만듭니다. 이후 수치나 결과를 검토하고 필요하면 수정합니다. 단순한 답변을 넘어 실제 결과물을 만드는 것이 핵심입니다."},
+ {"seconds":12,"heading":"사람의 판단과 감독","cue":"하단의 작업 범위, 승인, 검증 문장을 가리킵니다.","script":"물론 모든 AI가 이런 도구를 사용할 수 있는 것은 아닙니다. 개인정보와 작업 권한을 관리하고, 중요한 외부 실행은 사람의 승인을 받도록 해야 합니다. 결과 역시 직접 검증해야 합니다."}
  ],
- extraNotes:"보충: OSWorld는 컴퓨터 작업 벤치마크로 특정 조건에서의 성공률을 비교한 기존 슬라이드 인용 수치입니다. MCP는 모델과 외부 도구·데이터를 표준화해 연결하는 방식 중 하나입니다. 권한 설계와 사용자 승인, 실행 후 검증은 자율성과 별개로 중요합니다."
+ extraNotes:"보충: Agentic AI는 사용자 목표에 따라 계획, 실행, 관찰·검토, 필요 시 수정하는 시스템으로 구현될 수 있다. LLM은 이러한 시스템의 구성 요소가 될 수 있으므로 일반 LLM과 Agentic AI가 완전히 별개인 모델이라는 뜻은 아니다. 실제 실행 가능 여부는 도구 연결과 권한, 설정에 따라 달라진다. 분석표, 그래프, 보고서 아이콘은 결과물의 종류를 보여주는 개념도이며 실제 분석 수치는 아니다. MCP 등은 외부 도구와 데이터의 연결 방식으로 활용될 수 있다. 기존 OSWorld 벤치마크 수치는 본문에서 제외했다. 해당 벤치마크는 특정 컴퓨터 작업 평가에 한정되고 실제 업무 전반의 성공률을 의미하지 않는다."
 },
 {
  title:"Physical AI",part:3,seconds:40,theme:"",refs:["vla","performance"],
