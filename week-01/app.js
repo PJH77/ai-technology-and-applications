@@ -1,6 +1,7 @@
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const frame=$("#frame"), slide=$("#slide"), stage=$("#stage"), panel=$("#panel");
 let era=0, taxonomyStep=0, principleMotion=null, cleanupMotion=()=>{}, slideTimerHandle=null, slideDeadline=0;
+let netPending=true, netRAF=0;
 let index=0, panelMode="", netStep=0, timer=null, touchX=0,touchY=0;
 const formatTime=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
 const pad=n=>String(n).padStart(2,"0");
@@ -58,7 +59,7 @@ function setTaxonomy(i,animate=true,syncNotes=true){
  }
 }
 function render(i,updateHash=true,entryEra=0){
- cleanupMotion();cleanupMotion=()=>{};
+ cleanupMotion();cleanupMotion=()=>{}; cancelAnimationFrame(netRAF);
  index=Math.min(slides.length-1,Math.max(0,i));const s=slides[index];
  slide.className="slide "+s.theme;
  const custom=index<=1;
@@ -72,6 +73,7 @@ function render(i,updateHash=true,entryEra=0){
  if(updateHash)history.replaceState(null,"","#slide-"+(index+1));
  stage.scrollTop=0;
  drawVisuals();resize();
+ if(index===4)setNet(entryEra===2?2:0);
  if(index===0)cleanupMotion=mountConstellation(slide);
  if(index===1){
    drawPrincipleDiagrams();
@@ -98,8 +100,9 @@ function change(n){
    if(n>0&&taxonomyStep<4){setTaxonomy(taxonomyStep+1);return;}
    if(n<0&&taxonomyStep>0){setTaxonomy(taxonomyStep-1,false);return;}
  }
+ if(index===4){if(n>0&&netPending){netPending=false;playNet();return;}if(n>0&&netStep<2){setNet(netStep+1);return;}if(n<0&&netStep>0){setNet(netStep-1);return;}}
  if(n>0&&index===slides.length-1||n<0&&index===0)return;
- render(index+n,true,(index===2||index===3)&&n<0?4:0);
+ render(index+n,true,(index===2||index===3)&&n<0?4:index===5&&n<0?2:0);
 }
 function hashIndex(){const m=location.hash.match(/^#slide-(\d+)$/);return m?Math.min(slides.length-1,Math.max(0,Number(m[1])-1)):0}
 function populatePanel(type){
@@ -109,16 +112,16 @@ function populatePanel(type){
  }else if(type==="notes"){
  const s=slides[index],before=slides.slice(0,index).reduce((a,x)=>a+x.seconds,0);
  const escapeText=v=>String(v).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
- const stepNotes=index===1||index===2;
- const noteStep=index===1?era:taxonomyStep,stepLabel=index===1?"그림":"단계";
- title=`발표자 노트 · ${pad(index+1)} / ${pad(slides.length)}${stepNotes?` · ${stepLabel} ${noteStep+1}/5`:""}`;
+ const stepNotes=index===1||index===2||index===4;
+ const noteStep=index===1?era:index===4?netStep:taxonomyStep,stepLabel=index===1?"그림":"단계";
+ title=`발표자 노트 · ${pad(index+1)} / ${pad(slides.length)}${stepNotes?` · ${stepLabel} ${noteStep+1}/${index===4?3:5}`:""}`;
  let elapsed=0;
  const sections=s.notes.map((note,j)=>{
    const start=elapsed;elapsed+=note.seconds;
    const current=stepNotes&&noteStep===j;
    return `<section class="note-section${current?" current":""}"${current?' aria-current="step"':""}><div class="note-heading"><strong>${escapeText(note.heading)}</strong><time>${formatTime(start)}–${formatTime(elapsed)}</time></div><div class="note-cue"><b>진행</b> ${escapeText(note.cue)}</div><p class="note-script">${escapeText(note.script)}</p></section>`;
  }).join("");
- body=`<div class="notes-meta">권장 시간 ${formatTime(s.seconds)} · 누적 목표 ${formatTime(before+s.seconds)} / ${formatTime(total)}</div><h3 class="note-title">${escapeText(s.title)}</h3><p class="note-guide">시간은 슬라이드 진입 기준입니다. ‘진행’은 조작 안내이며, 본문만 발표합니다.</p><div class="notes-text">${sections}</div><details class="note-extra"><summary>보충 설명 · 질문 시 활용 (12분 대본 제외)</summary><p>${escapeText(s.extraNotes)}</p></details><div class="note-nav"><button data-note-move="-1" ${index===0?"disabled":""}>${stepNotes&&noteStep>0?"이전 "+stepLabel:"이전 슬라이드"}</button><button data-note-move="1" ${index===slides.length-1?"disabled":""}>${index===1&&principleMotion?.isWaiting()?"효과 시작":stepNotes&&noteStep<4?"다음 "+stepLabel:"다음 슬라이드"}</button></div>`;
+ body=`<div class="notes-meta">권장 시간 ${formatTime(s.seconds)} · 누적 목표 ${formatTime(before+s.seconds)} / ${formatTime(total)}</div><h3 class="note-title">${escapeText(s.title)}</h3><p class="note-guide">시간은 슬라이드 진입 기준입니다. ‘진행’은 조작 안내이며, 본문만 발표합니다.</p><div class="notes-text">${sections}</div><details class="note-extra"><summary>보충 설명 · 질문 시 활용 (12분 대본 제외)</summary><p>${escapeText(s.extraNotes)}</p></details><div class="note-nav"><button data-note-move="-1" ${index===0?"disabled":""}>${stepNotes&&noteStep>0?"이전 "+stepLabel:"이전 슬라이드"}</button><button data-note-move="1" ${index===slides.length-1?"disabled":""}>${(index===1&&principleMotion?.isWaiting()||index===4&&netPending)?"효과 시작":stepNotes&&noteStep<(index===4?2:4)?"다음 "+stepLabel:"다음 슬라이드"}</button></div>`;
  }else{
  const keys=type==="slideSources"?slides[index].refs:Object.keys(sources);
  title=type==="slideSources"?"현재 슬라이드 출처":"강의 참고문헌";
@@ -214,9 +217,49 @@ function drawDiff(cv){
   const v=base.map(k=>Math.round((1-noise)*k+noise*r()*255));ctx.fillStyle=`rgb(${v.join(",")})`;ctx.fillRect(x,y,1,1)
  }
 }
+
+function setNet(i){
+ cancelAnimationFrame(netRAF);netStep=i;netPending=true;drawNetwork(i);
+ $("#counter").textContent="05 / 14 · "+(i+1)+"/3";
+ $("#next").title="현재 단계 효과 시작";
+ if(panel.open&&panelMode==="notes")populatePanel("notes");
+}
+function playNet(){
+ const step=netStep,cv=$("#networkCanvas"),start=performance.now(),duration=[4000,3000,5000][step];
+ $("#next").title=step===2?"다음 슬라이드":"다음 단계";
+ if(panel.open&&panelMode==="notes")populatePanel("notes");
+ const layers=[[82,[65,145,225]],[255,[46,112,178,244]],[425,[98,192]]];
+ const color=["#1674ed","#e23b50","#e58a18"][step];
+ const edges=(i,reverse=false)=>layers[i][1].flatMap(y=>layers[i+1][1].map(z=>reverse?[[layers[i+1][0],z],[layers[i][0],y]]:[[layers[i][0],y],[layers[i+1][0],z]]));
+ function frame(now){
+  if(index!==4||netStep!==step||!cv.isConnected)return;
+  const t=Math.min(1,(now-start)/duration);drawNetwork(step);
+  const c=cv.getContext("2d");
+  function pulse(x,y,r=25){c.save();c.shadowColor=color;c.shadowBlur=13;circle(c,x,y,r,"transparent",color,3);c.restore();}
+  function travel(paths,u){u=Math.max(0,Math.min(1,u));for(const [a,b] of paths){const x=a[0]+(b[0]-a[0])*u,y=a[1]+(b[1]-a[1])*u;line(c,a[0],a[1],x,y,color,2);circle(c,x,y,4.5,color,"#fff",1);}}
+  if(step===0){
+   if(t<.15)layers[0][1].forEach(y=>pulse(82,y));
+   else if(t<.48)travel(edges(0),(t-.15)/.33);
+   else if(t<.60)layers[1][1].forEach(y=>pulse(255,y));
+   else if(t<.90)travel(edges(1),(t-.60)/.30);
+   else layers[2][1].forEach(y=>pulse(425,y));
+  }else if(step===1){
+   if(t<.72)travel([[[448,98],[552,145]],[[448,192],[552,145]],[[615,100],[615,119]]],t/.72);
+   else {c.save();c.strokeStyle=color;c.lineWidth=4;c.shadowColor=color;c.shadowBlur=14;c.strokeRect(549,116,131,60);c.restore();}
+  }else{
+   if(t<.18)travel([[[552,145],[448,98]],[[552,145],[448,192]]],t/.18);
+   else if(t<.49)travel(edges(1,true),(t-.18)/.31);
+   else if(t<.80)travel(edges(0,true),(t-.49)/.31);
+   else {for(const [a,b] of [...edges(0),...edges(1)])line(c,...a,...b,color,2.6);text(c,"Weight Update",350,310,17,color,750);}
+  }
+  if(t<1)netRAF=requestAnimationFrame(frame);
+ }
+ netRAF=requestAnimationFrame(frame);
+}
+
 function drawVisuals(){
  $$(".scatter").forEach(drawScatter);$$(".architecture").forEach(drawArch);$$(".diffusion").forEach(drawDiff);
- if($("#networkCanvas")){netStep=0;drawNetwork(netStep);$$("[data-net]").forEach(b=>b.onclick=()=>{netStep=Number(b.dataset.net);drawNetwork(netStep)})}
+ if($("#networkCanvas")){netStep=0;drawNetwork(netStep);}
  $$("[data-token]").forEach(b=>b.onclick=()=>{$("#chosenToken").textContent=b.dataset.token;$$("[data-token]").forEach(other=>{other.classList.toggle("selected",other===b);other.setAttribute("aria-pressed",String(other===b))})})
 }
 controls();render(hashIndex(),false);updateTimer();
