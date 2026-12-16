@@ -219,13 +219,20 @@ const slides=[
  extraNotes:"보충: Physical AI는 실제 물리 환경에서 센서·구동기 등을 활용해 인식, 판단, 행동하는 AI 시스템을 포괄한다. Agentic AI는 목표 수행의 자율성과 계획·도구 실행·검토에 초점을 두며, Physical AI와 상호 배타적이지 않다. VLA(Vision-Language-Action)는 시각과 자연어를 조건으로 행동을 생성하는 모델이다. World Model은 환경 변화 예측, Sim-to-Real은 가상 환경에서 학습한 정책을 실제 시스템에 이전하는 접근이다. 세 이미지는 AI 생성 교육용 사례이며 특정 제품 또는 실제 작동 장면이 아니다. 실제 물리적 행동에는 충돌 방지, 센서 오차, 비정형 환경, 인간 감독 등을 고려해야 한다."
 },
 {
- title:"효율적이고 신뢰할 수 있는 AI",part:3,seconds:40,theme:"",refs:["moe","nist","index"],
- html:header("04 · Efficient & Trustworthy AI","더 큰 모델보다, 더 적합하고 신뢰할 수 있는 AI","2026년의 경쟁은 성능뿐 아니라 비용·지연·신뢰성과 실제 활용으로 확장되고 있다.")+wrap(`<div class="eff-layout"><article class="box"><h2>Efficient AI</h2><span class="tag">적은 자원으로 더 적합한 성능</span><div class="listrow"><b>SLM</b><span>작은 언어모델을 목적에 맞게 활용</span></div><div class="listrow"><b>MoE</b><span>입력별 일부 전문가를 활성화하여 계산 효율 개선</span></div><div class="listrow"><b>Quantization</b><span>낮은 비트 정밀도로 메모리·연산 부담 완화</span></div><div class="listrow"><b>Edge AI</b><span>기기에서 직접 실행하여 지연과 외부 전송을 줄임</span></div></article><article class="box"><h2>Trustworthy AI</h2><span class="tag">검증 가능한 책임 있는 시스템</span><div class="trust-grid"><article><h3>XAI</h3><p>예측 근거와 모델 판단을 설명</p></article><article><h3>Robustness</h3><p>입력 변화와 예외 상황에서 성능 평가</p></article><article><h3>Security</h3><p>개인정보·데이터·도구 권한 보호</p></article><article><h3>Governance</h3><p>편향, 책임, 감독 체계 관리</p></article></div></article></div>`+takeaway("AI 시스템의 가치는 정확도 하나가 아니라 효과성·자원 효율성·안전성·신뢰성의 균형으로 결정된다.")),
+ title:"AI 선택과 활용 기준",part:3,seconds:40,theme:"",refs:["nist","moe"],
+ html:header("04 · Responsible AI Use","AI를 활용할 때 무엇을 확인해야 할까?","좋은 AI 활용은 문제에 맞는 도구를 선택하고 결과를 책임 있게 검증하는 것에서 시작한다.")+wrap(`<div class="ai-criteria">
+ <article class="box criterion criterion-fit"><div class="criterion-heading"><h2>적합성 <span>Suitability</span></h2></div><h3>내가 해결할 문제에 적합한가?</h3><div class="criterion-example"><b>예시</b><span>보고서 작성은 LLM, 이미지 디자인은 Diffusion 등 목적에 맞는 도구 선택</span></div></article>
+ <article class="box criterion criterion-eff"><div class="criterion-heading"><h2>효율성 <span>Efficiency</span></h2></div><h3>시간과 비용을 줄일 수 있는가?</h3><div class="criterion-example"><b>예시</b><span>간단한 문서 요약에는 빠르고 비용이 적은 모델부터 비교</span></div></article>
+ <article class="box criterion criterion-trust"><div class="criterion-heading"><h2>신뢰성 <span>Reliability</span></h2></div><h3>AI의 답변과 결과를 검증했는가?</h3><div class="criterion-example"><b>예시</b><span>학사 정보는 공식 문서, 데이터 분석 결과는 원자료와 대조</span></div></article>
+ <article class="box criterion criterion-safe"><div class="criterion-heading"><h2>안전성 <span>Safety</span></h2></div><h3>정보와 작업 권한을 보호하는가?</h3><div class="criterion-example"><b>예시</b><span>개인정보는 불필요하게 입력하지 않고 중요한 외부 실행은 직접 승인</span></div></article>
+ </div>`+takeaway("AI에게 작업을 맡기더라도 최종 판단과 책임은 사람이 가진다.")),
  notes:[
-  {"seconds":20,"heading":"Efficient AI · 자원 효율","cue":"왼쪽 SLM, MoE, Quantization, Edge AI를 위에서 아래로 가리킵니다.","script":"AI 발전은 무조건 모델을 크게 만드는 것만은 아닙니다. SLM은 작은 모델을 적합한 업무에 활용하고, MoE는 입력에 따라 일부 전문가만 활성화합니다. 양자화는 정밀도를 낮춰 메모리 부담을 줄이고, Edge AI는 기기에서 직접 추론합니다."},
-  {"seconds":20,"heading":"Trustworthy AI · 신뢰성과 책임","cue":"오른쪽 XAI, Robustness, Security, Governance와 하단 정리를 짚습니다.","script":"효율만큼 중요한 것이 신뢰입니다. 설명 가능한 AI는 판단 근거를 이해하게 하고, 강건성은 입력 변화에도 잘 동작하는지 평가합니다. 보안은 데이터와 권한을 보호하고, 거버넌스는 편향과 책임을 관리합니다. 정확도뿐 아니라 비용, 안전, 신뢰성을 함께 고려해야 합니다."}
+ {"seconds":10,"heading":"적합성 · 목적에 맞는 기술 선택","cue":"왼쪽 위 적합성과 LLM·Diffusion의 예시를 가리킵니다.","script":"앞에서 여러 AI 기술을 살펴보았습니다. 중요한 것은 모든 문제에 동일한 AI를 쓰는 것이 아니라 보고서 작성, 이미지 디자인 등 자신의 목적에 맞는 도구를 선택하는 것입니다."},
+ {"seconds":10,"heading":"효율성 · 시간과 비용","cue":"오른쪽 위 효율성 항목을 가리킵니다.","script":"항상 가장 큰 모델이 필요한 것은 아닙니다. 간단한 업무라면 빠르고 비용이 적은 모델을 먼저 비교해 보는 것이 효율적입니다. 정확도와 필요한 자원을 함께 고려해야 합니다."},
+ {"seconds":10,"heading":"신뢰성 · 결과 검증","cue":"왼쪽 아래 신뢰성 항목을 가리킵니다.","script":"AI 답변이 자연스럽다고 해서 반드시 사실인 것은 아닙니다. 학사 정보는 공식 문서로, 데이터 분석 결과는 원자료와 비교하여 제대로 처리되었는지 검증해야 합니다."},
+ {"seconds":10,"heading":"안전성 · 권한과 책임","cue":"오른쪽 아래 안전성과 하단 문장을 짚습니다.","script":"개인정보는 불필요하게 입력하지 않고 중요한 작업은 직접 승인해야 합니다. 결국 우리는 AI를 활용하되 최종 판단과 책임은 사람이 가진다는 원칙을 지켜야 합니다."}
  ],
- extraNotes:"보충: 양자화가 항상 동일 성능을 보장하지 않으며 MoE도 라우팅과 메모리 비용을 고려합니다. Edge AI는 외부 전송을 줄일 수 있지만 개인정보·보안이 자동으로 보장되는 것은 아닙니다. XAI는 설명을 제공하되 그 설명의 신뢰성도 검증해야 합니다."
+ extraNotes:"보충: 기존 Efficient AI 기술은 SLM(작은 언어모델), MoE(입력에 따라 일부 전문가 활성화), Quantization(정밀도를 낮춰 자원 부담 완화), Edge AI(기기에서 직접 추론) 등이 있다. 효율성은 비용·지연·출력 품질을 실제 업무에 맞춰 비교해야 한다. Trustworthy AI에는 XAI(설명 가능 AI), Robustness(예외 상황과 입력 변화 평가), Security(데이터 및 권한 보호), Governance(편향과 감독 체계 관리) 등이 포함된다. 양자화가 동일 성능을 보장하지 않으며 Edge AI 역시 자동으로 보안이나 개인정보 보호를 보장하지 않는다. 설명 가능성과 설명의 신뢰성도 별도로 검증해야 한다. 참고: NIST AI Risk Management Framework."
 },
 {
  title:"우리는 AI를 어떻게 받아들이고 활용해야 하는가?",part:4,seconds:50,theme:"dark conclusion",refs:["nist","index"],

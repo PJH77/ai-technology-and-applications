@@ -193,3 +193,18 @@ dialog{color:#e7effd;background:#15233a;border:1px solid #455f81;border-radius:1
 .physical-repeat{font-size:15px;color:#52769c;text-align:center;line-height:1.2}
 .slide-content:has(>.physical-use){gap:12px}
 @media(max-width:600px) and (orientation:portrait){.physical-use{grid-template-columns:1fr;gap:10px}.physical-art{height:170px}.physical-use .physical-case h2{font-size:22px}.physical-use .physical-case p{font-size:16px}.physical-cycle-row{gap:4px}.physical-cycle-row>span{font-size:15px}.physical-cycle-node{padding:6px 2px}.physical-cycle-node b{font-size:13px}.physical-cycle-node small{font-size:11px}.physical-repeat{font-size:12px}}
+
+/* Slide 13: actionable AI selection and verification criteria */
+.ai-criteria{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:15px 18px;flex:1;min-height:0}
+.ai-criteria .criterion{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:16px 22px;border-left:5px solid var(--criterion-color)}
+.criterion-fit{--criterion-color:#2864b3;--criterion-bg:#e8f1ff}
+.criterion-eff{--criterion-color:#147d71;--criterion-bg:#e4f4ef}
+.criterion-trust{--criterion-color:#6957b2;--criterion-bg:#eeebfa}
+.criterion-safe{--criterion-color:#b36a27;--criterion-bg:#faf0e3}
+.criterion-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ai-criteria .criterion-heading h2{font-size:30px;line-height:1.25;color:var(--criterion-color);margin:0}
+.criterion-heading h2 span{font-size:17px;color:#647791;font-weight:600;margin-left:7px}
+.ai-criteria .criterion h3{font-size:23px;line-height:1.35;color:#263c58;margin:0}
+.criterion-example{display:flex;align-items:baseline;gap:10px;border-top:1px solid #e1e8f1;padding-top:8px;font-size:19px;line-height:1.4;color:#435b73}
+.criterion-example b{font-size:16px;white-space:nowrap;color:var(--criterion-color);font-weight:750}
+@media(max-width:600px) and (orientation:portrait){.ai-criteria{grid-template-columns:1fr;grid-template-rows:auto;gap:12px}.ai-criteria .criterion{padding:14px 16px;gap:7px}.ai-criteria .criterion-heading h2{font-size:24px}.criterion-heading h2 span{font-size:14px}.ai-criteria .criterion h3{font-size:18px}.criterion-example{font-size:15px}.criterion-example b{font-size:13px}}
