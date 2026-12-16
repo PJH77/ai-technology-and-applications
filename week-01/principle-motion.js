@@ -78,7 +78,7 @@ function mountPrincipleMotion(slide) {
   function symbolic(sec){
     const period=6.4,t=sec%period,ok=Math.floor(sec/period)%2===0,end=6.08;
     const result=ok?color.green:color.red,b=ok?color.blue:color.red;
-    caption(ok?"A = 참, B = 참  →  허용":"A = 참, B = 거짓  →  거부",310,76,result,reveal(t,-.3,end));
+    caption(ok?"예시: A = 참, B = 참":"예시: A = 참, B = 거짓",310,76,result,reveal(t,-.3,end));
     // Each example carries exactly one logically correct output.
     outline(20,94,166,70,11,color.blue,reveal(t,-.25,end));
     outline(20,190,166,70,11,b,reveal(t,-.25,end));
