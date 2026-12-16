@@ -41,7 +41,7 @@ function setTaxonomy(i,animate=true){
  $$("[data-taxonomy-step]").forEach(el=>{
    const step=Number(el.dataset.taxonomyStep),visible=step<=taxonomyStep;
    const newlyVisible=visible&&el.dataset.revealed!=="true";
-   el.classList.remove("taxonomy-enter");
+   if(!visible)el.classList.remove("taxonomy-enter");
    el.dataset.revealed=String(visible);
    el.setAttribute("aria-hidden",String(!visible));
    if(animate&&newlyVisible&&step===taxonomyStep)el.classList.add("taxonomy-enter");
@@ -56,10 +56,10 @@ function startTaxonomy(){
  const advance=()=>{
    if(stopped||index!==2)return;
    setTaxonomy(taxonomyStep+1);
-   if(taxonomyStep<4)handle=setTimeout(advance,1150);
+   if(taxonomyStep<4)handle=setTimeout(advance,1000);
    else handle=null;
  };
- handle=setTimeout(advance,1150);
+ handle=setTimeout(advance,1000);
  return ()=>{stopped=true;if(handle!==null)clearTimeout(handle);};
 }
 function render(i,updateHash=true,entryEra=0){

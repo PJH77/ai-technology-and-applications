@@ -33,6 +33,6 @@ dialog{color:#e7effd;background:#15233a;border:1px solid #455f81;border-radius:1
 
 /* Slide 3: retain the final layout while revealing paired layers cumulatively. */
 .slide [data-taxonomy-step]:not([data-revealed="true"]){visibility:hidden;opacity:0;pointer-events:none}
-.slide [data-taxonomy-step].taxonomy-enter{animation:taxonomy-layer-in 420ms cubic-bezier(.18,.78,.24,1) both;transform-origin:50% 45%}
-@keyframes taxonomy-layer-in{from{opacity:0;transform:scale(.955) translateY(5px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.slide [data-taxonomy-step].taxonomy-enter{animation:taxonomy-layer-in 1250ms cubic-bezier(.35,.15,.35,1) both}
+@keyframes taxonomy-layer-in{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.slide [data-taxonomy-step].taxonomy-enter{animation:none}}
