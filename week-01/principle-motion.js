@@ -12,7 +12,8 @@ function mountPrincipleMotion(slide) {
     if(parent)parent.append(node);
     return node;
   };
-  let svg=null,playing=true,disposed=false;
+  let svg=null,playing=true,disposed=false,finished=false,active=0,monitor=0;
+  const periods=[12.8,6.9,6.8,8.8,14];
   const toggle=document.createElement("button");
   toggle.type="button";toggle.className="principle-motion-toggle";
   slide.querySelector("#libraryVisual")?.append(toggle);
@@ -35,7 +36,7 @@ function mountPrincipleMotion(slide) {
     const c=Math.max(b+.01,end-.08),d=Math.min(period-.001,end+.14);
     parent.setAttribute("opacity","0");
     el("animate",{
-      attributeName:"opacity",dur:period+"s",begin:"0s",repeatCount:"indefinite",
+      attributeName:"opacity",dur:period+"s",begin:"0s",repeatCount:"1",
       calcMode:"linear",values:[0,0,strength,strength,0,0].join(";"),
       keyTimes:times([0,a,b,c,d,period],period)
     },parent);
@@ -51,7 +52,7 @@ function mountPrincipleMotion(slide) {
     const head=el("g",{"data-light":"moving",opacity:0},svg);
     opacityWindow(head,start,end,period);
     el("animateMotion",{
-      path:d,dur:period+"s",begin:"0s",repeatCount:"indefinite",
+      path:d,dur:period+"s",begin:"0s",repeatCount:"1",
       calcMode:"linear",keyPoints:"0;0;1;1",keyTimes:times([0,start,end,period],period),
       rotate:"auto"
     },head);
@@ -137,32 +138,50 @@ function mountPrincipleMotion(slide) {
   const scenes=[symbolic,ml,dl,gen,agent];
 
   function syncToggle(){
-    toggle.textContent=playing?"Ⅱ 효과 일시정지":"▶ 효과 재생";
-    toggle.title=playing?"움직이는 빛 효과 일시정지":"멈춘 위치부터 빛 효과 재생";
+    toggle.textContent=finished?"↻ 효과 다시 재생":playing?"Ⅱ 효과 일시정지":"▶ 효과 재생";
+    toggle.title=finished?"현재 개념도의 빛 효과를 처음부터 1회 재생":playing?"움직이는 빛 효과 일시정지":"멈춘 위치부터 빛 효과 재생";
     toggle.setAttribute("aria-label",toggle.title);
+  }
+  function stopMonitor(){if(monitor){clearInterval(monitor);monitor=0;}}
+  function finish(){
+    if(disposed||!svg||finished)return;
+    playing=false;finished=true;
+    // At the end every opacity animation returns to its hidden base value.
+    // Freeze the completed timeline; the original diagram remains visible.
+    svg.pauseAnimations();stopMonitor();syncToggle();
+  }
+  function startMonitor(){
+    stopMonitor();
+    monitor=setInterval(()=>{
+      if(!disposed&&svg&&playing&&svg.getCurrentTime()>=periods[active])finish();
+    },100);
   }
   function show(i){
     if(disposed)return;
-    svg?.remove();
-    const active=Math.max(0,Math.min(4,i));
+    stopMonitor();svg?.remove();
+    active=Math.max(0,Math.min(4,i));
     svg=el("svg",{class:"principle-motion",viewBox:"0 0 620 372",preserveAspectRatio:"xMidYMid meet","aria-hidden":"true","data-era":active,"focusable":"false"});
     scenes[active]();
+    // A single native completion event is paired with the timeline monitor.
+    // It follows actual SVG time (including a presenter's pause).
+    const root=svg;
+    const sentinel=el("g",{opacity:0},root);
+    const ending=el("animate",{attributeName:"opacity",from:0,to:0,begin:"0s",dur:periods[active]+"s",repeatCount:"1"},sentinel);
+    ending.addEventListener("endEvent",()=>{if(svg===root&&playing&&root.getCurrentTime()>=periods[active]-.05)finish();});
     host.append(svg);
-    // This lecture explicitly requests motion. Do not silently show a static
-    // completed frame due to the operating system's general motion setting.
-    // The presenter may pause the native timeline at any time.
-    playing=true;
-    svg.setCurrentTime(0);
-    svg.unpauseAnimations();
-    syncToggle();
+    // A new concept starts one complete demonstration automatically.
+    playing=true;finished=false;
+    svg.setCurrentTime(0);svg.unpauseAnimations();
+    syncToggle();startMonitor();
   }
   function onToggle(){
     if(!svg)return;
+    if(finished){show(active);return;}
     playing=!playing;
-    if(playing)svg.unpauseAnimations();else svg.pauseAnimations();
+    if(playing){svg.unpauseAnimations();startMonitor();}else{svg.pauseAnimations();stopMonitor();}
     syncToggle();
   }
   const onKey=e=>{if(e.key==="Enter"||e.key===" ")e.stopPropagation();};
   toggle.addEventListener("click",onToggle);toggle.addEventListener("keydown",onKey);
-  return {show,dispose(){disposed=true;svg?.remove();svg=null;toggle.remove();}};
+  return {show,dispose(){disposed=true;stopMonitor();svg?.remove();svg=null;toggle.remove();}};
 }
