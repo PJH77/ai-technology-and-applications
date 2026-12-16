@@ -77,3 +77,29 @@ dialog{color:#e7effd;background:#15233a;border:1px solid #455f81;border-radius:1
 .gen-compare .gen-use-case{padding-top:6px;font-size:18px;gap:2px}
 .gen-compare .gen-use-case b{font-size:15px}
 @media(max-width:600px) and (orientation:portrait){.gen-compare{grid-template-columns:1fr}.gen-compare .gen-process h2{font-size:23px}.gen-compare .gen-stage h3{font-size:18px}.gen-compare .gen-stage .gen-step{font-size:14px}.gen-compare .gen-stage p{font-size:14px}.gen-compare .gen-stage.training,.gen-compare .gen-stage.inference{min-height:0}}
+
+/* Slide 08: practical LLM prompting */
+.prompt-compare{gap:18px;min-height:0}
+.prompt-compare .prompt-card{padding:18px 22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.prompt-compare .prompt-card h2{font-size:28px;margin:0;color:#223951}
+.prompt-compare .prompt-card.specific h2{color:#1b5c92}
+.prompt-input,.prompt-answer{border:1px solid #d9e3f0;border-radius:10px;padding:12px 16px}
+.prompt-input{background:#f0f4fa;min-height:108px}
+.prompt-card.specific .prompt-input{background:#e8f2ff;border-color:#afccee}
+.prompt-compare h3{font-size:16px;color:#5d7190;margin:0 0 6px;font-weight:700}
+.prompt-compare .prompt-input p{font-size:22px;line-height:1.42;margin:0;color:#233f61}
+.prompt-card.specific .prompt-input strong{color:#1554a1;font-weight:750}
+.prompt-answer{background:#fff;flex:1;min-height:0}
+.prompt-compare .prompt-answer p,.prompt-compare .prompt-answer li{font-size:20px;line-height:1.48;color:#34475c;margin:4px 0}
+.prompt-answer ol{margin:5px 0 0;padding-left:25px}
+.prompt-answer li b{color:#1f4d7f}
+.prompt-result{font-size:18px;font-weight:700;padding:9px 12px;border-radius:8px;text-align:center}
+.prompt-result.neutral{background:#eef2f7;color:#51637b}
+.prompt-result.success{background:#e4f4ed;color:#17674d}
+.prompt-guide{display:grid;grid-template-columns:1.12fr 1.3fr 1fr .85fr 1.22fr;gap:9px;align-items:center;background:#fff;border:1px solid #dce5f1;border-radius:10px;padding:10px 15px;color:#425d7d;font-size:17px}
+.prompt-guide>b{font-size:19px;color:#214f94;white-space:nowrap}
+.prompt-guide span{border-left:1px solid #dbe5f2;padding-left:10px;white-space:nowrap}
+.prompt-guide span strong{color:#1d477e;margin-right:6px}
+@media(max-width:600px) and (orientation:portrait){.prompt-compare .prompt-card{padding:15px;gap:9px}.prompt-compare .prompt-card h2{font-size:22px}.prompt-compare .prompt-input p,.prompt-compare .prompt-answer p,.prompt-compare .prompt-answer li{font-size:16px}.prompt-input{min-height:0}.prompt-result{font-size:15px}.prompt-guide{grid-template-columns:1fr 1fr;font-size:14px;gap:7px}.prompt-guide>b{grid-column:1/-1;font-size:16px}.prompt-guide span{white-space:normal}}
+
+.slide-content:has(>.prompt-compare){gap:12px}.prompt-compare .prompt-card{padding:16px 20px;gap:8px}.prompt-compare .prompt-answer{padding:10px 14px}.prompt-compare .prompt-result{padding:7px 10px}

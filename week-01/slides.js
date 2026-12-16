@@ -118,14 +118,27 @@ const slides=[
  extraNotes:"보충: DDPM의 대표적 학습 방식은 이미지에 알려진 무작위 노이즈를 여러 강도로 추가하고, 신경망이 예측한 노이즈와 실제 노이즈 사이의 오차를 줄이도록 학습한다. 실제로는 임의의 시간 단계에서 노이즈를 추가해 학습할 수 있다. 생성 과정에서는 가중치를 갱신하지 않고 새 무작위 노이즈에서 시작하여 여러 단계로 노이즈를 제거한다. 위아래 풍경은 다른 이미지의 예시이며 실제 모델 추론 결과가 아닌 개념도이다. GAN도 생성 시에는 학습된 생성자만 사용한다. LLM은 모델의 유형이고 GAN과 Diffusion은 생성 방식이라 분류 수준은 다르며 활용 분야는 겹칠 수 있다. 생성 결과의 사실성·저작권·편향을 확인해야 한다."
 },
 {
- title:"LLM은 어떻게 답변을 생성하는가?",part:2,seconds:65,theme:"",refs:["attention"],
- html:header("03 · Large Language Models","LLM의 핵심: 다음 토큰 예측과 Attention","토큰을 벡터로 바꾸고 문맥의 관련도를 학습하여 다음 토큰의 확률을 계산한다.")+wrap(`<div class="llm-layout"><article class="box llm-demo"><h2>Next Token Prediction</h2><div class="prompt-line">AI learns from <strong id="chosenToken">___</strong></div><span class="micro">다음 토큰 확률 · 설명을 위한 가상 수치</span><div class="token-rows">${[["data",62],["examples",23],["experience",10],["humans",5]].map(a=>`<button class="prob" data-token="${a[0]}" aria-pressed="false"><b>${a[0]}</b><span class="bar-track"><i style="width:${a[1]}%"></i></span><span>${a[1]}%</span></button>`).join("")}</div>${flow(node("Token"),node("Embedding"),node("Attention"),node("Softmax"))}<span class="micro">토큰 후보를 클릭해 생성 예제를 체험해 보세요. 실제 모델 추론은 아닙니다.</span></article><article class="box attn-demo"><h2>Scaled Dot-Product Attention</h2><div class="formula">Attention(Q,K,V) = softmax( QK<sup>T</sup> / √d<sub>k</sub> ) V</div><table class="attn-table" aria-label="가상의 인과적 어텐션 가중치 행렬"><thead><tr><th>Q / K</th><th>AI</th><th>learns</th><th>from</th><th>data</th></tr></thead><tbody>${[[100,0,0,0],[30,70,0,0],[15,20,65,0],[30,15,15,40]].map((r,i)=>`<tr><th>${["AI","learns","from","data"][i]}</th>${r.map(v=>`<td style="background:rgba(42,105,220,${v===0?.035:.09+v/125});color:${v>=70?"white":"#153c75"}">${v===0?"—":v+"%"}</td>`).join("")}</tr>`).join("")}</tbody></table><div class="qkv"><div><b>Q</b>찾는 정보</div><div><b>K</b>관련도 계산 기준</div><div><b>V</b>전달할 정보</div></div><span class="micro">예시 행렬: 자기회귀 모델의 causal mask로 미래 토큰은 참조하지 않음</span></article></div>`+takeaway("생성은 확률적 선택의 반복이다. 자연스럽게 보이는 답변이 항상 사실이라는 의미는 아니다.")),
+ title:"LLM은 어떻게 활용하는가?",part:2,seconds:65,theme:"",refs:["attention"],
+ html:header("03 · Large Language Models","LLM에게 어떻게 질문해야 할까?","목적과 대상, 결과물의 형식을 구체적으로 알려주면 원하는 답변에 가까워진다.")+wrap(`<div class="grid2 prompt-compare" style="flex:1">
+ <article class="box prompt-card">
+ <h2>일반적인 질문</h2>
+ <section class="prompt-input"><h3>사용자 질문 (Prompt)</h3><p>인공지능을 설명해 줘.</p></section>
+ <section class="prompt-answer"><h3>AI 답변 예시 (설명용)</h3><p>인공지능은 인간의 지능을 모방하여 학습, 추론, 문제 해결 등을 수행하는 기술입니다.</p><p>대표적인 기술에는 머신러닝과 딥러닝 등이 있습니다.</p></section>
+ <div class="prompt-result neutral">일반적인 개념 설명에 그침</div>
+ </article>
+ <article class="box prompt-card specific">
+ <h2>목적이 명확한 질문</h2>
+ <section class="prompt-input"><h3>사용자 질문 (Prompt)</h3><p><strong>대학생을 대상으로</strong> AI 활용 사례 <strong>3가지</strong>를<br><strong>각각 한 문장으로 쉽게 설명</strong>해 줘.</p></section>
+ <section class="prompt-answer"><h3>AI 답변 예시 (설명용)</h3><ol><li><b>학습</b> : 어려운 개념을 알기 쉽게 설명받는다.</li><li><b>문서 작성</b> : 보고서 초안을 만들고 문장을 다듬는다.</li><li><b>코딩</b> : 프로그램 코드를 생성하고 오류를 찾는다.</li></ol></section>
+ <div class="prompt-result success">대상과 목적에 맞춘 구체적인 활용 사례</div>
+ </article>
+ </div><div class="prompt-guide"><b>좋은 질문의 요소</b><span><strong>목적</strong> AI 활용 사례</span><span><strong>대상</strong> 대학생</span><span><strong>조건</strong> 3가지</span><span><strong>형식</strong> 짧고 쉬운 문장</span></div>`+takeaway("질문을 구체화하고, 답변을 검토하며 필요한 부분을 다시 요청한다.")),
  notes:[
-  {"seconds":20,"heading":"다음 토큰 예측","cue":"왼쪽 예시에서 data 후보를 클릭하고 62%가 가상 확률임을 알립니다.","script":"LLM은 문장을 토큰으로 나누고 임베딩 벡터로 바꿉니다. 예를 들어 ‘AI learns from’ 다음의 토큰 확률을 계산합니다. 화면에서는 data가 62퍼센트로 가장 높습니다. 이 수치는 학습 원리를 위한 가상의 예시입니다."},
-  {"seconds":25,"heading":"Attention의 작동 원리","cue":"오른쪽 Q·K·V와 행렬을 가리킵니다. 수식은 의미 중심으로 설명합니다.","script":"문맥을 반영하는 핵심은 Attention입니다. 예를 들어 ‘철수는 사과를 먹었다. 그것은 달콤했다’에서 ‘그것’과 ‘사과’의 관계처럼 문맥을 반영합니다. Q는 찾는 정보, K는 관련도 기준, V는 전달할 정보입니다. Q와 K의 관련도를 구해 가중치를 정하고, 그 가중치로 V를 결합합니다. 자기회귀 모델은 아직 생성하지 않은 미래 토큰은 참조하지 못하도록 제한합니다."},
-  {"seconds":20,"heading":"생성의 반복과 한계","cue":"왼쪽 토큰 선택 결과와 하단 핵심 문장을 함께 짚습니다.","script":"문맥 표현을 이용해 다음 토큰 확률을 계산하고 토큰을 선택합니다. 선택한 토큰을 문맥에 추가하고 반복하면 긴 답변이 생성됩니다. 다만 확률적으로 자연스러운 답변이 사실을 보장하지는 않습니다. 생성 결과는 검증해야 합니다."}
+ {"seconds":20,"heading":"일반적인 질문의 한계","cue":"왼쪽 질문과 답변을 가리킵니다.","script":"우리는 ChatGPT 같은 LLM에게 질문을 던져서 원하는 답변을 얻습니다. 예를 들어 인공지능을 설명해 달라고만 요청하면 AI는 질문의 대상이나 의도를 정확히 알 수 없어서 일반적인 개념을 설명합니다. 이 답변이 잘못된 것은 아니지만, 우리가 실제로 무엇을 필요로 하는지 충분히 반영하지 못할 수 있습니다."},
+ {"seconds":25,"heading":"구체적인 질문 작성하기","cue":"오른쪽 질문에서 강조된 대상, 조건, 형식을 가리킨 다음 답변 예시를 비교합니다.","script":"동일한 주제라도 대학생을 대상으로 AI 활용 사례 세 가지를 각 한 문장으로 쉽게 설명해 달라고 요청해 보겠습니다. 그러면 학습, 문서 작성, 코딩처럼 대상에게 필요한 실제 활용 사례를 정리한 답변을 기대할 수 있습니다. 핵심은 내가 원하는 목적, 대상, 조건, 결과물의 형식을 명확하게 전달하는 것입니다. 화면의 답변은 차이를 보여주기 위해 작성한 예시입니다."},
+ {"seconds":20,"heading":"질문과 검증의 반복","cue":"하단 네 요소와 핵심 문장을 가리킵니다.","script":"한 번의 질문으로 완벽한 결과를 얻을 필요는 없습니다. 원하는 결과가 아니면 예시를 추가하거나 분량과 형식을 조정해 다시 질문하면 됩니다. 다만 구체적으로 요청해도 답변이 항상 정확하다는 보장은 없습니다. 사실이나 수치, 출처는 반드시 검토해야 합니다. 다음 페이지에서는 LLM의 한계를 보완하는 방법을 살펴보겠습니다."}
  ],
- extraNotes:"보충: Attention 수식에서 QKᵀ는 관련도, √dₖ는 스케일 보정, softmax는 가중치 정규화, V는 가중합 대상입니다. 표는 인과적 마스킹을 설명하는 가상 행렬입니다. 가장 높은 확률의 후보를 반드시 선택하는 것은 아니며 샘플링 전략에 따라 출력이 달라질 수 있습니다."
+ extraNotes:"보충: LLM은 입력 문장을 토큰으로 나누어 벡터로 표현하고, 문맥을 반영하여 다음 토큰의 확률을 계산한다. Transformer의 Attention은 Q와 K의 관련도를 바탕으로 V의 가중합을 계산해 문맥을 반영하는 데 도움을 준다. 대표 수식은 Attention(Q,K,V)=softmax(QKᵀ/√dₖ)V이다. 자기회귀 모델은 선택한 토큰을 문맥에 추가하며 생성한다. 질문의 구체화는 원하는 출력에 영향을 줄 수 있으나 정확성을 보장하지는 않는다. 화면의 두 답변은 실제 모델 실행 결과가 아니라 설명용 비교 예시이다."
 },
 {
  title:"LLM의 한계와 확장 기술",part:2,seconds:55,theme:"",refs:["rag","lora","reason","performance"],
