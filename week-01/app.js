@@ -104,7 +104,7 @@ function resetLater(){
  if([5,6,10,11].includes(index))$("#next").title="개념도 효과 시작";
 }
 function laterNext(){
- const groups={5:[[".arch:nth-child(2)"],[".arch:nth-child(3)"],[".arch:nth-child(4)"]],6:[[".gen-card:nth-child(3)"]],10:[[".agent-flow .goal",".agent-flow .flow .node",".agent-flow .feedback"]],11:[[".physical-flow .flow .node",".feedback-loop"]],13:[[".closing"]]}[index];
+ const groups={5:[[".arch:nth-child(1)"],[".arch:nth-child(2)"],[".arch:nth-child(3)"],[".arch:nth-child(4)"]],6:[[".gen-card:nth-child(3)"]],10:[[".agent-flow .goal",".agent-flow .flow .node",".agent-flow .feedback"]],11:[[".physical-flow .flow .node",".feedback-loop"]],13:[[".closing"]]}[index];
  if(!groups||laterStep>=groups.length)return false;
  const current=groups[laterStep++];laterAnimations.forEach(x=>x.cancel());laterAnimations=[];
  if(index===13){const el=slide.querySelector(".closing");el.style.visibility="visible";laterAnimations.push(el.animate([{opacity:0},{opacity:1}],{duration:950,fill:"both"}));$("#next").disabled=true;return true;}
@@ -113,6 +113,11 @@ function laterNext(){
  if(index===5){
  const cv=els[0]?.querySelector("canvas");if(cv){const start=performance.now(),kind=cv.dataset.type,slideIndex=index,step=laterStep;
  function tick(now){if(index!==slideIndex||laterStep!==step||!cv.isConnected)return;const t=Math.min(1,(now-start)/2600);drawArch(cv);const ctx=cv.getContext("2d");ctx.save();ctx.strokeStyle="#ed9b24";ctx.fillStyle="#ed9b24";ctx.lineWidth=2.5;ctx.shadowColor="#f3b44d";ctx.shadowBlur=7;
+ if(kind==="dnn"){
+ const cols=[[27,[43,78,113]],[91,[28,61,94,127]],[158,[59,98]]];
+ if(t<.12||t>=.88){const col=cols[t<.12?0:2];for(const y of col[1]){ctx.beginPath();ctx.arc(col[0],y,11,0,Math.PI*2);ctx.stroke();}}
+ else {const k=t<.50?0:1,u=k===0?(t-.12)/.38:(t-.50)/.38;for(const y of cols[k][1])for(const yy of cols[k+1][1]){const x=cols[k][0]+(cols[k+1][0]-cols[k][0])*u,py=y+(yy-y)*u;ctx.beginPath();ctx.moveTo(cols[k][0],y);ctx.lineTo(x,py);ctx.stroke();ctx.beginPath();ctx.arc(x,py,2.8,0,Math.PI*2);ctx.fill();}}
+ }
  if(kind==="cnn"){const k=Math.min(8,Math.floor(t*9));ctx.strokeRect(10+(k%3)*12,37+Math.floor(k/3)*12,35,35);}
  if(kind==="rnn"){const x=30+124*t;ctx.beginPath();ctx.arc(x,77,4,0,Math.PI*2);ctx.fill();}
  if(kind==="transformer"){const xs=[27,72,117,162],k=Math.min(3,Math.floor(t*4));for(let j=0;j<=k;j++){ctx.beginPath();ctx.moveTo(xs[k],47);ctx.lineTo(xs[j],105);ctx.stroke();}}
