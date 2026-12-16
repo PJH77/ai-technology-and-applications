@@ -221,7 +221,7 @@ const slides=[
 {
  title:"AI 선택과 활용 기준",part:3,seconds:40,theme:"",refs:["nist","moe"],
  html:header("04 · Responsible AI Use","AI를 활용할 때 무엇을 확인해야 할까?","좋은 AI 활용은 문제에 맞는 도구를 선택하고 결과를 책임 있게 검증하는 것에서 시작한다.")+wrap(`<div class="ai-criteria">
- <article class="box criterion criterion-fit"><div class="criterion-heading"><h2>적합성 <span>Suitability</span></h2></div><h3>내가 해결할 문제에 적합한가?</h3><div class="criterion-example"><b>예시</b><span>보고서 작성은 LLM, 이미지 디자인은 Diffusion 등 목적에 맞는 도구 선택</span></div></article>
+ <article class="box criterion criterion-fit"><div class="criterion-heading"><h2>적합성 <span>Suitability</span></h2></div><h3>내가 해결할 문제에 적합한가?</h3><div class="criterion-example"><b>예시</b><span>보고서 작성은 LLM, 이미지 디자인은 Diffusion 활용</span></div></article>
  <article class="box criterion criterion-eff"><div class="criterion-heading"><h2>효율성 <span>Efficiency</span></h2></div><h3>시간과 비용을 줄일 수 있는가?</h3><div class="criterion-example"><b>예시</b><span>간단한 문서 요약에는 빠르고 비용이 적은 모델부터 비교</span></div></article>
  <article class="box criterion criterion-trust"><div class="criterion-heading"><h2>신뢰성 <span>Reliability</span></h2></div><h3>AI의 답변과 결과를 검증했는가?</h3><div class="criterion-example"><b>예시</b><span>학사 정보는 공식 문서, 데이터 분석 결과는 원자료와 대조</span></div></article>
  <article class="box criterion criterion-safe"><div class="criterion-heading"><h2>안전성 <span>Safety</span></h2></div><h3>정보와 작업 권한을 보호하는가?</h3><div class="criterion-example"><b>예시</b><span>개인정보는 불필요하게 입력하지 않고 중요한 외부 실행은 직접 승인</span></div></article>

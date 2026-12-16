@@ -177,9 +177,9 @@ dialog{color:#e7effd;background:#15233a;border:1px solid #455f81;border-radius:1
 .physical-use{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;flex:1;min-height:0}
 .physical-use .physical-case{display:flex;flex-direction:column;gap:8px;padding:13px 15px;min-width:0}
 .physical-art{height:180px;flex-shrink:0;border-radius:9px;border:1px solid #d8e3ee;background-image:url("physical-use-examples.webp");background-size:300% auto;background-repeat:no-repeat}
-.physical-art.driving-art{background-position:0% 58%}
+.physical-art.driving-art{background-position:0% 31%}
 .physical-art.factory-art{background-position:50% 55%}
-.physical-art.service-art{background-position:100% 64%}
+.physical-art.service-art{background-position:100% 29%}
 .physical-use .physical-case h2{font-size:25px;color:#244d7d;line-height:1.3;margin:0}
 .physical-use .physical-case p{font-size:19px;line-height:1.4;color:#354e66;margin:0}
 .physical-cycle{background:#fff;border:1px solid #dce5f1;border-radius:12px;display:flex;flex-direction:column;padding:10px 15px;gap:5px}
