@@ -46,11 +46,11 @@ const slides=[
  title:"인공지능의 기술적 구조",part:0,seconds:35,theme:"",refs:["dl","index"],
  html:header("01 · AI Taxonomy","AI, ML, DL, 생성형 AI는 어떤 관계인가?","현대의 딥러닝 기반 생성형 AI를 중심으로 단순화한 기술 구조")+wrap(`<div class="grid2" style="flex:1;grid-template-columns:1.13fr .87fr;gap:30px"><div class="hierarchy" data-taxonomy-step="0"><h2>Artificial Intelligence</h2><p>지능적 기능을 구현하는 기술의 포괄적 영역</p><div class="nested" data-taxonomy-step="1"><h2>Machine Learning</h2><p>데이터로부터 패턴과 규칙을 학습</p><div class="nested n2" data-taxonomy-step="2"><h2>Deep Learning</h2><p>다층 신경망으로 특징과 표현을 학습</p><div class="nested n3" data-taxonomy-step="3"><h2>Deep Generative AI</h2><p>학습한 분포를 바탕으로 새로운 데이터 생성</p></div></div></div></div><div class="explain"><article data-taxonomy-step="0"><h3>AI · 인공지능</h3><p>규칙 기반 추론, 탐색, 학습 등 지능적 문제 해결의 전체 영역</p></article><article data-taxonomy-step="1"><h3>ML · 머신러닝</h3><p>예: 의사결정나무, SVM, Random Forest</p></article><article data-taxonomy-step="2"><h3>DL · 딥러닝</h3><p>예: CNN, LSTM, Transformer</p></article><article data-taxonomy-step="3"><h3>Generative AI · 생성형 AI</h3><p>예: LLM, GAN, Diffusion</p></article></div></div>`+takeaway("모든 AI가 머신러닝인 것은 아니며, 모든 딥러닝이 생성형 AI인 것도 아니다.").replace('class="takeaway"','class="takeaway" data-taxonomy-step="4"')),
  notes:[
-  {"seconds":8,"heading":"AI · 인공지능","cue":"3장에 들어오면 첫 사각형과 AI 설명이 함께 등장합니다. 가장 바깥쪽 AI 영역을 가리킵니다.","script":"인공지능은 가장 넓은 개념입니다. 규칙 기반 추론과 탐색, 데이터 학습 등 지능적 문제 해결 기술을 포함합니다."},
-  {"seconds":7,"heading":"ML · 머신러닝","cue":"→ 또는 Enter. AI 안에 들어오는 머신러닝 사각형과 오른쪽 설명을 짚습니다.","script":"그중 머신러닝은 데이터에서 패턴을 학습합니다. 의사결정나무나 SVM이 대표적인 예입니다."},
-  {"seconds":7,"heading":"DL · 딥러닝","cue":"→ 또는 Enter. 머신러닝 안에 딥러닝 사각형과 오른쪽 설명이 등장합니다.","script":"딥러닝은 머신러닝의 한 방법으로 다층 신경망을 이용해 데이터의 복잡한 특징을 학습합니다."},
-  {"seconds":7,"heading":"Generative AI · 생성형 AI","cue":"→ 또는 Enter. 가장 안쪽의 생성형 AI 사각형과 오른쪽 예시를 가리킵니다.","script":"오늘 다루는 주류 생성형 AI는 딥러닝을 기반으로 새로운 문장, 이미지 같은 데이터를 만들어 냅니다."},
-  {"seconds":6,"heading":"포함 관계와 예외","cue":"→ 또는 Enter. 하단 핵심 메시지를 강조합니다. 다음 입력으로 4장 이동.","script":"모든 AI가 머신러닝은 아니며, 모든 딥러닝이 생성형 AI인 것도 아닙니다."}
+  {"seconds":12,"heading":"자동 등장 및 AI · 인공지능","cue":"3장 진입 후 약 5초 동안 전체 도형과 설명, 핵심 메시지가 자동으로 등장합니다. 완성 화면을 확인한 뒤 가장 바깥쪽 AI 영역부터 설명합니다.","script":"인공지능은 가장 넓은 개념입니다. 규칙 기반 추론과 탐색, 데이터 학습 등 지능적 문제 해결 기술을 포함합니다."},
+  {"seconds":6,"heading":"ML · 머신러닝","cue":"AI 내부에 있는 머신러닝 사각형과 오른쪽 설명을 짚습니다. 키 입력은 필요 없습니다.","script":"그중 머신러닝은 데이터에서 패턴을 학습합니다. 의사결정나무나 SVM이 대표적인 예입니다."},
+  {"seconds":6,"heading":"DL · 딥러닝","cue":"머신러닝 안의 딥러닝 사각형과 오른쪽 설명을 가리킵니다.","script":"딥러닝은 머신러닝의 한 방법으로 다층 신경망을 이용해 데이터의 복잡한 특징을 학습합니다."},
+  {"seconds":6,"heading":"Generative AI · 생성형 AI","cue":"가장 안쪽의 생성형 AI 사각형과 오른쪽 예시를 가리킵니다.","script":"오늘 다루는 주류 생성형 AI는 딥러닝을 기반으로 새로운 문장, 이미지 같은 데이터를 만들어 냅니다."},
+  {"seconds":5,"heading":"포함 관계와 예외","cue":"하단 핵심 메시지를 강조합니다. 설명 후 → 또는 Enter로 4장으로 이동합니다.","script":"모든 AI가 머신러닝은 아니며, 모든 딥러닝이 생성형 AI인 것도 아닙니다."}
  ],
  extraNotes:"보충: 생성 모델은 딥러닝 이전에도 존재했습니다. 생성은 목적에 따른 분류이고, 딥러닝은 모델 구조와 표현 학습 방식에 따른 분류입니다. 이 그림은 현대 딥러닝 기반 생성형 AI 중심의 간략화입니다."
 },

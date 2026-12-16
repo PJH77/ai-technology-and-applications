@@ -36,7 +36,7 @@ function setEra(i,syncNotes=true){
    panel.querySelector(".note-section.current")?.scrollIntoView({block:"nearest"});
  }
 }
-function setTaxonomy(i,syncNotes=true,animate=true){
+function setTaxonomy(i,animate=true){
  taxonomyStep=Math.max(0,Math.min(4,i));
  $$("[data-taxonomy-step]").forEach(el=>{
    const step=Number(el.dataset.taxonomyStep),visible=step<=taxonomyStep;
@@ -47,12 +47,20 @@ function setTaxonomy(i,syncNotes=true,animate=true){
    if(animate&&newlyVisible&&step===taxonomyStep)el.classList.add("taxonomy-enter");
  });
  $("#counter").textContent=pad(index+1)+" / "+pad(slides.length)+" · "+(taxonomyStep+1)+"/5";
- $("#prev").title=taxonomyStep===0?"이전 슬라이드":"이전 단계";
- $("#next").title=taxonomyStep===4?"다음 슬라이드":"다음 단계";
- if(syncNotes&&panel.open&&panelMode==="notes"){
-   populatePanel("notes");
-   panel.querySelector(".note-section.current")?.scrollIntoView({block:"nearest"});
- }
+}
+// Slide 3 only: reveal each layer once, keep the complete diagram visible,
+// and cancel the scheduled reveal when leaving or re-entering the slide.
+function startTaxonomy(){
+ let handle=null,stopped=false;
+ setTaxonomy(0);
+ const advance=()=>{
+   if(stopped||index!==2)return;
+   setTaxonomy(taxonomyStep+1);
+   if(taxonomyStep<4)handle=setTimeout(advance,1150);
+   else handle=null;
+ };
+ handle=setTimeout(advance,1150);
+ return ()=>{stopped=true;if(handle!==null)clearTimeout(handle);};
 }
 function render(i,updateHash=true,entryEra=0){
  cleanupMotion();cleanupMotion=()=>{};
@@ -77,7 +85,7 @@ function render(i,updateHash=true,entryEra=0){
    setEra(entryEra,false);
    $$(".era-row").forEach((row,j)=>row.addEventListener("click",()=>setEra(j)));
  }
- if(index===2)setTaxonomy(entryEra,false,entryEra===0);
+ if(index===2)cleanupMotion=startTaxonomy();
  startSlideClock(s.seconds);
  slide.querySelector("[data-current-refs]")?.addEventListener("click",()=>showPanel("slideSources"));
  if(panel.open&&panelMode==="notes"){populatePanel("notes");panel.scrollTop=0;}
@@ -87,12 +95,8 @@ function change(n){
    if(n>0&&era<4){setEra(era+1);return;}
    if(n<0&&era>0){setEra(era-1);return;}
  }
- if(index===2){
-   if(n>0&&taxonomyStep<4){setTaxonomy(taxonomyStep+1);return;}
-   if(n<0&&taxonomyStep>0){setTaxonomy(taxonomyStep-1);return;}
- }
  if(n>0&&index===slides.length-1||n<0&&index===0)return;
- render(index+n,true,(index===2||index===3)&&n<0?4:0);
+ render(index+n,true,index===2&&n<0?4:0);
 }
 function hashIndex(){const m=location.hash.match(/^#slide-(\d+)$/);return m?Math.min(slides.length-1,Math.max(0,Number(m[1])-1)):0}
 function populatePanel(type){
@@ -102,8 +106,8 @@ function populatePanel(type){
  }else if(type==="notes"){
  const s=slides[index],before=slides.slice(0,index).reduce((a,x)=>a+x.seconds,0);
  const escapeText=v=>String(v).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
- const stepNotes=index===1||index===2;
- const noteStep=index===1?era:taxonomyStep,stepLabel=index===1?"그림":"단계";
+ const stepNotes=index===1;
+ const noteStep=era,stepLabel="그림";
  title=`발표자 노트 · ${pad(index+1)} / ${pad(slides.length)}${stepNotes?` · ${stepLabel} ${noteStep+1}/5`:""}`;
  let elapsed=0;
  const sections=s.notes.map((note,j)=>{
@@ -122,7 +126,7 @@ function populatePanel(type){
  $$("#panelBody [data-note-move]").forEach(b=>b.addEventListener("click",()=>change(Number(b.dataset.noteMove))));
  $("#panelBody [data-all-refs]")?.addEventListener("click",()=>populatePanel("sources"));
 }
-function showPanel(type){populatePanel(type);if(!panel.open)panel.showModal();panel.scrollTop=0;if(type==="notes"&&((index===1&&era>0)||(index===2&&taxonomyStep>0)))panel.querySelector(".note-section.current")?.scrollIntoView({block:"nearest"});}
+function showPanel(type){populatePanel(type);if(!panel.open)panel.showModal();panel.scrollTop=0;if(type==="notes"&&index===1&&era>0)panel.querySelector(".note-section.current")?.scrollIntoView({block:"nearest"});}
 function togglePanel(type){if(panel.open&&panelMode===type)panel.close();else showPanel(type)}
 function full(){if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});}else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>showFullscreenHint())}else showFullscreenHint()}
 function showFullscreenHint(){const b=$("#fullBtn");const old=b.innerHTML;b.textContent="브라우저 전체 화면 사용";setTimeout(()=>b.innerHTML=old,2400)}
