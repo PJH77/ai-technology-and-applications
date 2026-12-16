@@ -1,191 +1,168 @@
 "use strict";
-/* High-contrast signal flow for the five principle diagrams (620 × 372).
-   The original diagram remains unchanged; this transparent layer follows its coordinates. */
+/* Renderer-independent motion: each light travels on an SVG path using the
+   browser's native animation timeline. Diagrams remain 620 × 372 canvases. */
 function mountPrincipleMotion(slide) {
   const host=slide.querySelector("#caseSlideshow");
-  if(!host) return {show(){},dispose(){}};
-  const canvas=document.createElement("canvas");
-  canvas.className="principle-motion";
-  canvas.setAttribute("aria-hidden","true");
-  canvas.width=1240;canvas.height=744;
-  host.append(canvas);
-  const c=canvas.getContext("2d");
-  if(!c){canvas.remove();return {show(){},dispose(){}};}
-  c.scale(2,2);c.lineCap="round";c.lineJoin="round";
-  const color={blue:"#1557d4",cyan:"#0077a6",violet:"#6834c8",green:"#087d45",red:"#c21d43"};
-  const clamp=n=>Math.max(0,Math.min(1,n));
-  const smooth=n=>{n=clamp(n);return n*n*(3-2*n)};
-  // Hold each completed stage, so the whole causal flow remains evident.
-  const reveal=(t,start,end)=>smooth((t-start+.12)/.34)*smooth((end+.22-t)/.35);
-  function shape(make,col,a,width=4.5,fill=false){
-    if(a<=.001)return;
-    c.save();c.beginPath();make();
-    if(fill){c.globalAlpha=a*.075;c.fillStyle=col;c.fill();}
-    c.globalAlpha=a*.22;c.strokeStyle=col;c.lineWidth=width+10;c.stroke();
-    c.globalAlpha=a*.3;c.lineWidth=width+4;c.stroke();
-    c.globalAlpha=a*.97;c.lineWidth=width;c.stroke();
-    c.restore();
-  }
-  const outline=(x,y,w,h,r,col,a)=>shape(()=>c.roundRect(x,y,w,h,r),col,a,4.5,true);
-  const ring=(x,y,r,col,a)=>shape(()=>c.arc(x,y,r,0,2*Math.PI),col,a,4.4,false);
-  const diamond=(x,y,rx,ry,col,a)=>shape(()=>{c.moveTo(x,y-ry);c.lineTo(x+rx,y);c.lineTo(x,y+ry);c.lineTo(x-rx,y);c.closePath()},col,a,4.5,true);
-  const pathLength=path=>path.slice(1).reduce((n,p,i)=>n+Math.hypot(p[0]-path[i][0],p[1]-path[i][1]),0);
-  function pointAt(path,d){
-    let left=Math.max(0,d);
-    for(let i=1;i<path.length;i++){
-      const a=path[i-1],b=path[i],len=Math.hypot(b[0]-a[0],b[1]-a[1]);
-      if(left<=len||i===path.length-1){const f=len?clamp(left/len):0;return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];}
-      left-=len;
-    }
-    return path[0];
-  }
-  function traced(path,len,col,a){
-    if(len<=0||a<=.001)return;
-    let left=len;
-    shape(()=>{
-      c.moveTo(...path[0]);
-      for(let i=1;i<path.length&&left>0;i++){
-        const p=path[i-1],q=path[i],d=Math.hypot(q[0]-p[0],q[1]-p[1]);
-        if(d<=left){c.lineTo(...q);left-=d;}
-        else{const f=left/d;c.lineTo(p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f);break;}
-      }
-    },col,a,5.2);
-  }
-  // A bright, larger moving head and a persistent colored trace. Compared with
-  // a tiny dot, this stays visible even on a bright lecture-room projector.
-  function signal(path,t,start,arrival,end,col){
-    if(t<start||t>end+.22)return;
-    const len=pathLength(path),p=clamp((t-start)/(arrival-start)),d=len*p;
-    const fade=smooth((end+.22-t)/.35);
-    traced(path,d,col,(p<1?.98:.66)*fade);
-    if(p>=1)return;
-    const [x,y]=pointAt(path,d);
-    c.save();
-    c.globalAlpha=fade;
-    c.fillStyle=col;
-    c.shadowColor=col;c.shadowBlur=22;
-    c.beginPath();c.arc(x,y,8.2,0,2*Math.PI);c.fill();
-    c.shadowBlur=0;c.strokeStyle="#fff";c.lineWidth=2;
-    c.stroke();
-    c.fillStyle="#fff";c.beginPath();c.arc(x,y,3.1,0,2*Math.PI);c.fill();
-    c.restore();
-  }
-  function caption(str,x,y,col,a){
-    c.save();c.globalAlpha=a;c.font='750 17px Pretendard,"Noto Sans KR","Malgun Gothic",Arial,sans-serif';
-    c.textAlign="center";c.textBaseline="middle";c.fillStyle=col;c.fillText(str,x,y);c.restore();
-  }
-
-  function symbolic(sec){
-    const period=6.4,t=sec%period,ok=Math.floor(sec/period)%2===0,end=6.08;
-    const result=ok?color.green:color.red,b=ok?color.blue:color.red;
-    caption(ok?"예시: A = 참, B = 참":"예시: A = 참, B = 거짓",310,76,result,reveal(t,-.3,end));
-    // Each example carries exactly one logically correct output.
-    outline(20,94,166,70,11,color.blue,reveal(t,-.25,end));
-    outline(20,190,166,70,11,b,reveal(t,-.25,end));
-    signal([[186,129],[229,129],[229,177],[258,177]],t,.65,2.05,end,color.blue);
-    signal([[186,225],[229,225],[229,177],[258,177]],t,.65,2.05,end,b);
-    diamond(319,177,61,48,result,reveal(t,2.02,end));
-    const y=ok?129:225;
-    signal([[380,177],[416,177],[416,y],[450,y]],t,2.75,4.25,end,result);
-    outline(450,ok?94:190,150,70,11,result,reveal(t,4.18,end));
-  }
-  function ml(sec){
-    const t=sec%6.8,end=6.48,x=42,y=80,w=412,h=230;
-    [[.23,.73,color.blue],[.75,.24,color.violet]].forEach(([px,py,col])=>
-      shape(()=>c.ellipse(x+w*px,y+h*py,w*.17,h*.17,0,0,2*Math.PI),col,reveal(t,-.15,end),4));
-    signal([[x+w*.05,y+h*.04],[x+w*.95,y+h*.96]],t,.75,2.55,end,color.cyan);
-    const px=x+w*.65,py=y+h*.31;
-    diamond(px,py,12,12,color.green,reveal(t,2.72,end));
-    signal([[px+11,py],[462,217]],t,3.45,5.0,end,color.green);
-    outline(468,205,131,76,10,color.green,reveal(t,4.95,end));
-  }
-  function dl(sec){
-    const t=sec%6.7,end=6.38;
-    const nodes=[[75,181],[230,151],[390,151],[545,215]],colors=[color.blue,color.violet,color.violet,color.green];
-    const times=[-.2,1.78,3.12,4.47];
-    for(let i=0;i<3;i++){
-      const a=nodes[i],b=nodes[i+1],len=Math.hypot(b[0]-a[0],b[1]-a[1]);
-      const u=(b[0]-a[0])/len,v=(b[1]-a[1])/len;
-      // Preserve each neuron's label rather than drawing through its center.
-      const path=[[a[0]+u*16,a[1]+v*16],[b[0]-u*16,b[1]-v*16]];
-      signal(path,t,.58+i*1.35,1.82+i*1.35,end,colors[i+1]);
-    }
-    nodes.forEach(([x,y],i)=>ring(x,y,15.5,colors[i],reveal(t,times[i],end)));
-    outline(19,322,582,35,8,color.cyan,reveal(t,5.0,end));
-  }
-  function gen(sec){
-    const t=sec%7.5,end=7.18;
-    [20,101,182].forEach((x,i)=>outline(x,77,75,49,8,color.blue,reveal(t,-.15+i*.18,end)));
-    signal([[262,102],[290,102]],t,.8,1.7,end,color.blue);
-    outline(291,76,139,52,10,color.violet,reveal(t,1.66,end));
-    signal([[430,102],[458,102]],t,2.2,3.1,end,color.cyan);
-    outline(459,76,141,52,10,color.green,reveal(t,3.04,end));
-    // Emphasize the illustrative selected token, not a change in probability.
-    outline(88,171,300,24,5,color.cyan,reveal(t,3.65,end));
-    outline(20,285,580,29,7,color.green,reveal(t,4.95,end));
-    outline(19,322,582,35,8,color.cyan,reveal(t,6.0,end));
-  }
-  function track(t,y,col,returnX){
-    const xx=[20,169,318,467],w=131,h=49,end=6.48;
-    for(let i=0;i<3;i++)signal([[xx[i]+w,y+h/2],[xx[i+1]-3,y+h/2]],t,.55+i*.95,1.25+i*.95,end,col);
-    xx.forEach((x,i)=>outline(x,y,w,h,9,col,reveal(t,i===0?-.2:1.2+(i-1)*.95,end)));
-    signal([[xx[3]+w/2,y+h],[xx[3]+w/2,y+h+23],[returnX,y+h+23],[returnX,y+h+2]],t,3.55,5.65,end,col);
-    // On arrival, draw an extra ring around the next decision's node.
-    const ret=xx.find(x=>Math.abs(x+w/2-returnX)<1);
-    if(ret!==undefined)shape(()=>c.roundRect(ret-3,y-3,w+6,h+6,11),col,reveal(t,5.59,end),3.5);
-  }
-  function agent(sec){
-    const t=sec%13.6;
-    if(t<6.8)track(t,106,color.cyan,169+131/2);
-    else track(t-6.8,226,color.violet,20+131/2);
-  }
-  const scenes=[symbolic,ml,dl,gen,agent];
-  const completed=[5.65,6.05,6.0,6.85,6.0];
-  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-  let active=0,elapsed=0,raf=0,previous=null,disposed=false,playing=!reduced.matches,manual=false;
+  if(!host)return {show(){},dispose(){}};
+  const NS="http://www.w3.org/2000/svg";
+  const C={blue:"#1455ce",cyan:"#007eae",violet:"#7238ce",green:"#087e48",red:"#c21d43"};
+  const el=(name,attrs={},parent)=>{
+    const node=document.createElementNS(NS,name);
+    Object.entries(attrs).forEach(([key,value])=>node.setAttribute(key,String(value)));
+    if(parent)parent.append(node);
+    return node;
+  };
+  let svg=null,playing=true,disposed=false;
   const toggle=document.createElement("button");
   toggle.type="button";toggle.className="principle-motion-toggle";
   slide.querySelector("#libraryVisual")?.append(toggle);
+  const n=v=>Number(v.toFixed(5)).toString();
+  const times=(values,period)=>values.map(v=>n(v/period)).join(";");
+  const pathOf=points=>"M "+points.map(p=>p.join(" ")).join(" L ");
+  function roundPath(x,y,w,h,r){
+    return `M ${x+w} ${y+h/2} V ${y+h-r} Q ${x+w} ${y+h} ${x+w-r} ${y+h} H ${x+r} Q ${x} ${y+h} ${x} ${y+h-r} V ${y+r} Q ${x} ${y} ${x+r} ${y} H ${x+w-r} Q ${x+w} ${y} ${x+w} ${y+r} Z`;
+  }
+  function ellipsePath(x,y,rx,ry){
+    return `M ${x+rx} ${y} A ${rx} ${ry} 0 1 1 ${x-rx} ${y} A ${rx} ${ry} 0 1 1 ${x+rx} ${y}`;
+  }
+  function diamondPath(x,y,rx,ry){
+    return pathOf([[x-rx,y],[x,y-ry],[x+rx,y],[x,y+ry],[x-rx,y]]);
+  }
+  // Show an element only for its active stage; hide it again afterwards.
+  // No completed-state frame is substituted when selecting a new concept.
+  function opacityWindow(parent,start,end,period,strength=1){
+    const a=Math.max(.001,start-.04),b=start+.06;
+    const c=Math.max(b+.01,end-.08),d=Math.min(period-.001,end+.14);
+    parent.setAttribute("opacity","0");
+    el("animate",{
+      attributeName:"opacity",dur:period+"s",begin:"0s",repeatCount:"indefinite",
+      calcMode:"linear",values:[0,0,strength,strength,0,0].join(";"),
+      keyTimes:times([0,a,b,c,d,period],period)
+    },parent);
+  }
+  // A clear, color-rimmed comet travels around a node or along an existing
+  // arrow. The SVG timeline controls its actual position (not a static fill).
+  function flow(d,start,end,period,col,size=1){
+    const segment=el("g",{},svg);
+    opacityWindow(segment,start,end,period,.62);
+    el("path",{d,fill:"none",stroke:col,"stroke-width":9,"stroke-opacity":.16,"stroke-linecap":"round","stroke-linejoin":"round"},segment);
+    el("path",{d,fill:"none",stroke:col,"stroke-width":3.3,"stroke-opacity":.85,"stroke-linecap":"round","stroke-linejoin":"round"},segment);
+
+    const head=el("g",{"data-light":"moving",opacity:0},svg);
+    opacityWindow(head,start,end,period);
+    el("animateMotion",{
+      path:d,dur:period+"s",begin:"0s",repeatCount:"indefinite",
+      calcMode:"linear",keyPoints:"0;0;1;1",keyTimes:times([0,start,end,period],period),
+      rotate:"auto"
+    },head);
+    const bead=el("g",{transform:`scale(${size})`},head);
+    el("path",{d:"M -25 0 Q -15 -6 -6 -5 L 0 -5 L 0 5 L -6 5 Q -15 6 -25 0 Z",fill:col,opacity:.52},bead);
+    el("circle",{r:11.5,fill:col,opacity:.17},bead);
+    el("circle",{r:7,fill:col,stroke:"#fff","stroke-width":1.1},bead);
+    el("circle",{r:4,fill:"#fff"},bead);
+  }
+  const line=(pts,a,b,p,col,size=1)=>flow(pathOf(pts),a,b,p,col,size);
+  const rect=(x,y,w,h,r,a,b,p,col,size=.88)=>flow(roundPath(x,y,w,h,r),a,b,p,col,size);
+  const ellipse=(x,y,rx,ry,a,b,p,col,size=.78)=>flow(ellipsePath(x,y,rx,ry),a,b,p,col,size);
+  const diamond=(x,y,rx,ry,a,b,p,col,size=.86)=>flow(diamondPath(x,y,rx,ry),a,b,p,col,size);
+  function exampleText(str,a,b,p,col){
+    const text=el("text",{x:310,y:76,fill:col,"font-size":17,"font-weight":750,
+      "font-family":"Pretendard, Noto Sans KR, Malgun Gothic, Arial, sans-serif",
+      "dominant-baseline":"middle","text-anchor":"middle"},svg);
+    text.textContent=str;opacityWindow(text,a,b,p);
+  }
+
+  function symbolic(){
+    const p=12.8;
+    // In the first pass both conditions are true. In the second only A is
+    // true. Each signal follows precisely the branch implied by AND.
+    for(const ok of [true,false]){
+      const o=ok?0:6.4,b=ok?C.blue:C.red,result=ok?C.green:C.red;
+      exampleText(ok?"예시: A = 참, B = 참":"예시: A = 참, B = 거짓",o+.04,o+6.15,p,result);
+      rect(20,94,166,70,11,o+.04,o+1.15,p,C.blue);
+      rect(20,190,166,70,11,o+.04,o+1.15,p,b);
+      line([[186,129],[229,129],[229,177],[258,177]],o+1.13,o+2.55,p,C.blue);
+      line([[186,225],[229,225],[229,177],[258,177]],o+1.13,o+2.55,p,b);
+      diamond(319,177,61,48,o+2.54,o+3.62,p,result);
+      const y=ok?129:225;
+      line([[380,177],[416,177],[416,y],[450,y]],o+3.60,o+4.92,p,result);
+      rect(450,ok?94:190,150,70,11,o+4.90,o+6.15,p,result);
+    }
+  }
+  function ml(){
+    const p=6.9,x=42,y=80,w=412,h=230;
+    [[.23,.73,C.blue],[.75,.24,C.violet]].forEach(([px,py,col])=>
+      ellipse(x+w*px,y+h*py,w*.17,h*.17,.04,1.30,p,col));
+    line([[x+w*.05,y+h*.04],[x+w*.95,y+h*.96]],1.28,2.9,p,C.cyan);
+    const px=x+w*.65,py=y+h*.31;
+    diamond(px,py,12,12,2.88,3.61,p,C.green,.64);
+    line([[px+11,py],[462,217]],3.59,5.27,p,C.green);
+    rect(468,205,131,76,10,5.25,6.65,p,C.green);
+  }
+  function dl(){
+    const p=6.8,points=[[75,181],[230,151],[390,151],[545,215]];
+    const cols=[C.blue,C.violet,C.violet,C.green];
+    const nodeWindows=[[.04,.84],[2.09,2.79],[3.98,4.65],[5.83,6.55]];
+    points.forEach(([x,y],i)=>ellipse(x,y,15.6,15.6,...nodeWindows[i],p,cols[i],.62));
+    const arrowWindows=[[.83,2.1],[2.78,3.99],[4.64,5.84]];
+    for(let i=0;i<3;i++){
+      const a=points[i],b=points[i+1],len=Math.hypot(b[0]-a[0],b[1]-a[1]),u=(b[0]-a[0])/len,v=(b[1]-a[1])/len;
+      line([[a[0]+u*16,a[1]+v*16],[b[0]-u*16,b[1]-v*16]],...arrowWindows[i],p,cols[i+1]);
+    }
+  }
+  function gen(){
+    const p=8.8;
+    [20,101,182].forEach((x,i)=>rect(x,77,75,49,8,.04+i*.15,1.05+i*.15,p,C.blue,.68));
+    line([[262,102],[290,102]],1.35,2.05,p,C.blue,.75);
+    rect(291,76,139,52,10,2.03,3.20,p,C.violet);
+    line([[430,102],[458,102]],3.18,3.86,p,C.cyan,.75);
+    rect(459,76,141,52,10,3.84,4.77,p,C.green);
+    // Sweep the perimeter of the selected probability bar: the bar's
+    // numerical value and size remain unchanged.
+    rect(88,171,300,24,5,4.75,5.98,p,C.cyan,.78);
+    rect(20,285,580,29,7,5.96,7.12,p,C.green,.82);
+    rect(19,322,582,35,8,7.10,8.55,p,C.cyan,.82);
+  }
+  function track(y,o,p,col,returnX){
+    const x=[20,169,318,467],w=131,h=49;
+    const nodes=[[.04,.72],[1.37,2.04],[2.69,3.36],[4.01,4.80]];
+    const arrows=[[.70,1.39],[2.02,2.71],[3.34,4.03]];
+    x.forEach((xx,i)=>rect(xx,y,w,h,9,o+nodes[i][0],o+nodes[i][1],p,col,.72));
+    for(let i=0;i<3;i++)line([[x[i]+w,y+h/2],[x[i+1]-3,y+h/2]],o+arrows[i][0],o+arrows[i][1],p,col,.65);
+    line([[x[3]+w/2,y+h],[x[3]+w/2,y+h+23],[returnX,y+h+23],[returnX,y+h+2]],o+4.78,o+6.15,p,col);
+    const returning=x.find(xx=>Math.abs(xx+w/2-returnX)<1);
+    if(returning!==undefined)rect(returning,y,w,h,9,o+6.13,o+6.75,p,col,.72);
+  }
+  function agent(){const p=14;track(106,0,p,C.cyan,169+131/2);track(226,7,p,C.violet,20+131/2);}
+  const scenes=[symbolic,ml,dl,gen,agent];
+
   function syncToggle(){
     toggle.textContent=playing?"Ⅱ 효과 일시정지":"▶ 효과 재생";
-    toggle.title=playing?"현재 개념도의 빛 효과 일시정지":"현재 개념도의 빛 효과 재생";
+    toggle.title=playing?"움직이는 빛 효과 일시정지":"멈춘 위치부터 빛 효과 재생";
     toggle.setAttribute("aria-label",toggle.title);
   }
-  function paint(){
-    c.clearRect(0,0,620,372);scenes[active](elapsed/1000);
-  }
-  function still(){
-    c.clearRect(0,0,620,372);
-    if(active===4){track(6.05,106,color.cyan,169+131/2);track(6.05,226,color.violet,20+131/2);}
-    else scenes[active](completed[active]);
-  }
-  function render(now){
-    raf=0;
-    if(disposed||!canvas.isConnected||document.hidden||!playing)return;
-    if(previous!==null)elapsed+=Math.min(now-previous,100);
-    previous=now;paint();raf=requestAnimationFrame(render);
-  }
-  function stop(){if(raf)cancelAnimationFrame(raf);raf=0;previous=null;}
-  function start(){stop();if(!disposed&&!document.hidden&&playing)raf=requestAnimationFrame(render);}
   function show(i){
-    active=Math.max(0,Math.min(4,i));canvas.dataset.era=String(active);
-    stop();elapsed=0;
-    if(playing){paint();start();}else still();
+    if(disposed)return;
+    svg?.remove();
+    const active=Math.max(0,Math.min(4,i));
+    svg=el("svg",{class:"principle-motion",viewBox:"0 0 620 372",preserveAspectRatio:"xMidYMid meet","aria-hidden":"true","data-era":active,"focusable":"false"});
+    scenes[active]();
+    host.append(svg);
+    // This lecture explicitly requests motion. Do not silently show a static
+    // completed frame due to the operating system's general motion setting.
+    // The presenter may pause the native timeline at any time.
+    playing=true;
+    svg.setCurrentTime(0);
+    svg.unpauseAnimations();
     syncToggle();
   }
-  function onVisibility(){if(document.hidden)stop();else if(playing)start();}
-  function onPreference(){if(!manual){playing=!reduced.matches;show(active);}}
   function onToggle(){
-    manual=true;playing=!playing;syncToggle();
-    if(playing){elapsed=0;paint();start();}else stop();
+    if(!svg)return;
+    playing=!playing;
+    if(playing)svg.unpauseAnimations();else svg.pauseAnimations();
+    syncToggle();
   }
-  // Keep keyboard activation of this control from also advancing the slide.
   const onKey=e=>{if(e.key==="Enter"||e.key===" ")e.stopPropagation();};
   toggle.addEventListener("click",onToggle);toggle.addEventListener("keydown",onKey);
-  document.addEventListener("visibilitychange",onVisibility);
-  reduced.addEventListener("change",onPreference);
-  return {show,dispose(){
-    disposed=true;stop();document.removeEventListener("visibilitychange",onVisibility);
-    reduced.removeEventListener("change",onPreference);toggle.remove();canvas.remove();
-  }};
+  return {show,dispose(){disposed=true;svg?.remove();svg=null;toggle.remove();}};
 }

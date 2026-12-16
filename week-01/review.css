@@ -56,7 +56,7 @@
 .case-slideshow{position:absolute;inset:83px 8px 10px;overflow:hidden;pointer-events:none}
 .case-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;opacity:0;transition:none;z-index:0}
 .case-image.active{opacity:1;z-index:1}
-.principle-motion{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;pointer-events:none;z-index:2}
+.principle-motion{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:2;overflow:hidden}
 .principle-motion-toggle{position:absolute;top:15px;right:15px;z-index:5;border:1px solid #b8cde8;background:#f0f6ff;color:#214d86;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:650;line-height:1.5;white-space:nowrap}
 .principle-motion-toggle:hover{background:#dceaff;border-color:#7c9fcd}
 @media(max-width:600px) and (orientation:portrait){.principle-motion-toggle{top:8px;right:10px;font-size:11px;padding:2px 6px}}
