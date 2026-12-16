@@ -23,14 +23,17 @@ function startSlideClock(seconds){
  slideDeadline=performance.now()+seconds*1000;updateSlideClock();
  slideTimerHandle=setInterval(updateSlideClock,125);
 }
-function setEra(i,syncNotes=true){
+function updateEraNextTitle(){
+ $("#next").title=principleMotion?.isWaiting()?"첫 개념도 효과 시작":era===4?"다음 슬라이드":"다음 개념도";
+}
+function setEra(i,syncNotes=true,autoplay=true){
  era=Math.max(0,Math.min(4,i));
  $$(".era-row").forEach((row,j)=>{row.classList.toggle("current",era===j);row.setAttribute("aria-pressed",era===j?"true":"false")});
  $$(".case-image").forEach((img,j)=>{img.classList.toggle("active",era===j);img.setAttribute("aria-hidden",era===j?"false":"true")});
  $("#counter").textContent="02 / 14 · "+(era+1)+"/5";
  $("#prev").title=era===0?"이전 슬라이드":"이전 개념도";
- $("#next").title=era===4?"다음 슬라이드":"다음 개념도";
- principleMotion?.show(era);
+ principleMotion?.show(era,autoplay);
+ updateEraNextTitle();
  if(syncNotes&&panel.open&&panelMode==="notes"){
    populatePanel("notes");
    panel.querySelector(".note-section.current")?.scrollIntoView({block:"nearest"});
@@ -56,10 +59,10 @@ function startTaxonomy(){
  const advance=()=>{
    if(stopped||index!==2)return;
    setTaxonomy(taxonomyStep+1);
-   if(taxonomyStep<4)handle=setTimeout(advance,1000);
+   if(taxonomyStep<4)handle=setTimeout(advance,850);
    else handle=null;
  };
- handle=setTimeout(advance,1000);
+ handle=setTimeout(advance,850);
  return ()=>{stopped=true;if(handle!==null)clearTimeout(handle);};
 }
 function render(i,updateHash=true,entryEra=0){
@@ -80,9 +83,12 @@ function render(i,updateHash=true,entryEra=0){
  if(index===0)cleanupMotion=mountConstellation(slide);
  if(index===1){
    drawPrincipleDiagrams();
-   principleMotion=mountPrincipleMotion(slide);
+   principleMotion=mountPrincipleMotion(slide,()=>{
+     updateEraNextTitle();
+     if(panel.open&&panelMode==="notes")populatePanel("notes");
+   });
    cleanupMotion=()=>{principleMotion?.dispose();principleMotion=null;};
-   setEra(entryEra,false);
+   setEra(entryEra,false,entryEra!==0);
    $$(".era-row").forEach((row,j)=>row.addEventListener("click",()=>setEra(j)));
  }
  if(index===2)cleanupMotion=startTaxonomy();
@@ -92,6 +98,7 @@ function render(i,updateHash=true,entryEra=0){
 }
 function change(n){
  if(index===1){
+   if(n>0&&principleMotion?.startPending())return;
    if(n>0&&era<4){setEra(era+1);return;}
    if(n<0&&era>0){setEra(era-1);return;}
  }
@@ -115,7 +122,7 @@ function populatePanel(type){
    const current=stepNotes&&noteStep===j;
    return `<section class="note-section${current?" current":""}"${current?' aria-current="step"':""}><div class="note-heading"><strong>${escapeText(note.heading)}</strong><time>${formatTime(start)}–${formatTime(elapsed)}</time></div><div class="note-cue"><b>진행</b> ${escapeText(note.cue)}</div><p class="note-script">${escapeText(note.script)}</p></section>`;
  }).join("");
- body=`<div class="notes-meta">권장 시간 ${formatTime(s.seconds)} · 누적 목표 ${formatTime(before+s.seconds)} / ${formatTime(total)}</div><h3 class="note-title">${escapeText(s.title)}</h3><p class="note-guide">시간은 슬라이드 진입 기준입니다. ‘진행’은 조작 안내이며, 본문만 발표합니다.</p><div class="notes-text">${sections}</div><details class="note-extra"><summary>보충 설명 · 질문 시 활용 (12분 대본 제외)</summary><p>${escapeText(s.extraNotes)}</p></details><div class="note-nav"><button data-note-move="-1" ${index===0?"disabled":""}>${stepNotes&&noteStep>0?"이전 "+stepLabel:"이전 슬라이드"}</button><button data-note-move="1" ${index===slides.length-1?"disabled":""}>${stepNotes&&noteStep<4?"다음 "+stepLabel:"다음 슬라이드"}</button></div>`;
+ body=`<div class="notes-meta">권장 시간 ${formatTime(s.seconds)} · 누적 목표 ${formatTime(before+s.seconds)} / ${formatTime(total)}</div><h3 class="note-title">${escapeText(s.title)}</h3><p class="note-guide">시간은 슬라이드 진입 기준입니다. ‘진행’은 조작 안내이며, 본문만 발표합니다.</p><div class="notes-text">${sections}</div><details class="note-extra"><summary>보충 설명 · 질문 시 활용 (12분 대본 제외)</summary><p>${escapeText(s.extraNotes)}</p></details><div class="note-nav"><button data-note-move="-1" ${index===0?"disabled":""}>${stepNotes&&noteStep>0?"이전 "+stepLabel:"이전 슬라이드"}</button><button data-note-move="1" ${index===slides.length-1?"disabled":""}>${stepNotes&&principleMotion?.isWaiting()?"효과 시작":stepNotes&&noteStep<4?"다음 "+stepLabel:"다음 슬라이드"}</button></div>`;
  }else{
  const keys=type==="slideSources"?slides[index].refs:Object.keys(sources);
  title=type==="slideSources"?"현재 슬라이드 출처":"강의 참고문헌";

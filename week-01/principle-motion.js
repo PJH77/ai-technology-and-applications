@@ -1,9 +1,9 @@
 "use strict";
 /* Renderer-independent motion: each light travels on an SVG path using the
    browser's native animation timeline. Diagrams remain 620 × 372 canvases. */
-function mountPrincipleMotion(slide) {
+function mountPrincipleMotion(slide,onStarted=()=>{}) {
   const host=slide.querySelector("#caseSlideshow");
-  if(!host)return {show(){},dispose(){}};
+  if(!host)return {show(){},startPending(){return false;},isWaiting(){return false;},dispose(){}};
   const NS="http://www.w3.org/2000/svg";
   const C={blue:"#1455ce",cyan:"#007eae",violet:"#7238ce",green:"#087e48",red:"#c21d43"};
   const el=(name,attrs={},parent)=>{
@@ -12,7 +12,7 @@ function mountPrincipleMotion(slide) {
     if(parent)parent.append(node);
     return node;
   };
-  let svg=null,playing=true,disposed=false,finished=false,active=0,monitor=0;
+  let svg=null,playing=true,disposed=false,finished=false,waiting=false,active=0,monitor=0;
   const periods=[6.9,6.9,8.9];
   const toggle=document.createElement("button");
   toggle.type="button";toggle.className="principle-motion-toggle";
@@ -140,8 +140,8 @@ function mountPrincipleMotion(slide) {
   const scenes=[symbolic,ml,dl,null,null];
 
   function syncToggle(){
-    toggle.textContent=finished?"↻ 효과 다시 재생":playing?"Ⅱ 효과 일시정지":"▶ 효과 재생";
-    toggle.title=finished?"현재 개념도의 빛 효과를 처음부터 1회 재생":playing?"움직이는 빛 효과 일시정지":"멈춘 위치부터 빛 효과 재생";
+    toggle.textContent=waiting?"▶ 효과 시작":finished?"↻ 효과 다시 재생":playing?"Ⅱ 효과 일시정지":"▶ 효과 재생";
+    toggle.title=waiting?"Enter 또는 오른쪽 방향키로 효과 시작":finished?"현재 개념도의 빛 효과를 처음부터 1회 재생":playing?"움직이는 빛 효과 일시정지":"멈춘 위치부터 빛 효과 재생";
     toggle.setAttribute("aria-label",toggle.title);
   }
   function stopMonitor(){if(monitor){clearInterval(monitor);monitor=0;}}
@@ -158,14 +158,15 @@ function mountPrincipleMotion(slide) {
       if(!disposed&&svg&&playing&&svg.getCurrentTime()>=periods[active])finish();
     },100);
   }
-  function show(i){
+  function show(i,autoplay=true){
     if(disposed)return;
     stopMonitor();svg?.remove();svg=null;
-    active=Math.max(0,Math.min(4,i));
+    active=Math.max(0,Math.min(4,i));waiting=false;
     if(!scenes[active]){
       playing=false;finished=false;toggle.hidden=true;return;
     }
     toggle.hidden=false;
+    if(!autoplay){waiting=true;playing=false;finished=false;syncToggle();return;}
     svg=el("svg",{class:"principle-motion",viewBox:"0 0 620 372",preserveAspectRatio:"xMidYMid meet","aria-hidden":"true","data-era":active,"focusable":"false"});
     scenes[active]();
     // A single native completion event is paired with the timeline monitor.
@@ -180,7 +181,12 @@ function mountPrincipleMotion(slide) {
     svg.setCurrentTime(0);svg.unpauseAnimations();
     syncToggle();startMonitor();
   }
+  function startPending(){
+    if(!waiting||disposed)return false;
+    show(active);onStarted();return true;
+  }
   function onToggle(){
+    if(startPending())return;
     if(!svg)return;
     if(finished){show(active);return;}
     playing=!playing;
@@ -189,5 +195,5 @@ function mountPrincipleMotion(slide) {
   }
   const onKey=e=>{if(e.key==="Enter"||e.key===" ")e.stopPropagation();};
   toggle.addEventListener("click",onToggle);toggle.addEventListener("keydown",onKey);
-  return {show,dispose(){disposed=true;stopMonitor();svg?.remove();svg=null;toggle.remove();}};
+  return {show,startPending,isWaiting:()=>waiting,dispose(){disposed=true;stopMonitor();svg?.remove();svg=null;toggle.remove();}};
 }
