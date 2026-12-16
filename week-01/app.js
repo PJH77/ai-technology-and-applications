@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const frame=$("#frame"), slide=$("#slide"), stage=$("#stage"), panel=$("#panel");
-let era=0, cleanupMotion=()=>{}, slideTimerHandle=null, slideDeadline=0;
+let era=0, principleMotion=null, cleanupMotion=()=>{}, slideTimerHandle=null, slideDeadline=0;
 let index=0, panelMode="", netStep=0, timer=null, remaining=15*60, touchX=0,touchY=0;
 const formatTime=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
 const pad=n=>String(n).padStart(2,"0");
@@ -29,6 +29,7 @@ function setEra(i){
  $("#counter").textContent="02 / 14 · "+(era+1)+"/5";
  $("#prev").title=era===0?"이전 슬라이드":"이전 개념도";
  $("#next").title=era===4?"다음 슬라이드":"다음 개념도";
+ principleMotion?.show(era);
 }
 function render(i,updateHash=true,entryEra=0){
  cleanupMotion();cleanupMotion=()=>{};
@@ -47,7 +48,10 @@ function render(i,updateHash=true,entryEra=0){
  drawVisuals();resize();
  if(index===0)cleanupMotion=mountConstellation(slide);
  if(index===1){
-   drawPrincipleDiagrams();setEra(entryEra);
+   drawPrincipleDiagrams();
+   principleMotion=mountPrincipleMotion(slide);
+   cleanupMotion=()=>{principleMotion?.dispose();principleMotion=null;};
+   setEra(entryEra);
    $$(".era-row").forEach((row,j)=>row.addEventListener("click",()=>setEra(j)));
  }
  startSlideClock(s.seconds);
