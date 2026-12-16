@@ -93,8 +93,9 @@ function mountPrincipleMotion(slide) {
     // not the simultaneous granting and rejection of one application.
     line([[416,177],[416,129],[450,129]],4.13,5.34,p,C.green);
     line([[416,177],[416,225],[450,225]],4.13,5.34,p,C.red);
-    rect(450,94,150,70,11,5.32,6.60,p,C.green);
-    rect(450,190,150,70,11,5.32,6.60,p,C.red);
+    // Start at each incoming left midpoint; the two loops mirror across y=177.
+    flow("M 450 129 V 105 Q 450 94 461 94 H 589 Q 600 94 600 105 V 153 Q 600 164 589 164 H 461 Q 450 164 450 153 V 129",5.32,6.60,p,C.green,.88);
+    flow("M 450 225 V 249 Q 450 260 461 260 H 589 Q 600 260 600 249 V 201 Q 600 190 589 190 H 461 Q 450 190 450 201 V 225",5.32,6.60,p,C.red,.88);
   }
   function ml(){
     const p=6.9,x=42,y=80,w=412,h=230;
