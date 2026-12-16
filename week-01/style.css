@@ -172,3 +172,24 @@ dialog{color:#e7effd;background:#15233a;border:1px solid #455f81;border-radius:1
 .agent-conclusion{font-size:19px;font-weight:650;color:#526780;background:#edf2f7;text-align:center;padding:9px 8px;border-radius:8px}
 .execute .agent-conclusion{color:#22674e;background:#e0f1e9}
 @media(max-width:600px) and (orientation:portrait){.agent-compare{grid-template-columns:1fr;gap:12px}.agent-compare .agent-example{padding:15px}.agent-compare h2{font-size:22px}.agent-compare .agent-request p,.agent-advice ol{font-size:16px}.agent-stage b{font-size:17px}.agent-stage small{font-size:13px}.agent-conclusion{font-size:16px}}
+
+/* Slide 12: Physical AI in real tasks */
+.physical-use{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;flex:1;min-height:0}
+.physical-use .physical-case{display:flex;flex-direction:column;gap:8px;padding:13px 15px;min-width:0}
+.physical-art{height:180px;flex-shrink:0;border-radius:9px;border:1px solid #d8e3ee;background-image:url("physical-use-examples.webp");background-size:300% auto;background-repeat:no-repeat}
+.physical-art.driving-art{background-position:0% 58%}
+.physical-art.factory-art{background-position:50% 55%}
+.physical-art.service-art{background-position:100% 64%}
+.physical-use .physical-case h2{font-size:25px;color:#244d7d;line-height:1.3;margin:0}
+.physical-use .physical-case p{font-size:19px;line-height:1.4;color:#354e66;margin:0}
+.physical-cycle{background:#fff;border:1px solid #dce5f1;border-radius:12px;display:flex;flex-direction:column;padding:10px 15px;gap:5px}
+.physical-cycle-title{font-size:18px;font-weight:750;color:#2d5b91;display:flex;justify-content:space-between;align-items:baseline}.physical-cycle-title small{font-size:13px;font-weight:500;color:#6a7e94}
+.physical-cycle-row{display:flex;align-items:center;gap:9px}
+.physical-cycle-row>span{font-size:25px;color:#7797be;line-height:1}
+.physical-cycle-node{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#edf3fd;border:1px solid #d4e1f2;border-radius:8px;padding:7px 10px;line-height:1.3;text-align:center}
+.physical-cycle-node b{font-size:19px;color:#24578f}
+.physical-cycle-node small{font-size:15px;color:#546d89;margin-top:3px}
+.physical-cycle-node.action{background:#dceaff;border-color:#a9c7ed}
+.physical-repeat{font-size:15px;color:#52769c;text-align:center;line-height:1.2}
+.slide-content:has(>.physical-use){gap:12px}
+@media(max-width:600px) and (orientation:portrait){.physical-use{grid-template-columns:1fr;gap:10px}.physical-art{height:170px}.physical-use .physical-case h2{font-size:22px}.physical-use .physical-case p{font-size:16px}.physical-cycle-row{gap:4px}.physical-cycle-row>span{font-size:15px}.physical-cycle-node{padding:6px 2px}.physical-cycle-node b{font-size:13px}.physical-cycle-node small{font-size:11px}.physical-repeat{font-size:12px}}

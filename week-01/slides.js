@@ -206,13 +206,17 @@ const slides=[
 },
 {
  title:"Physical AI",part:3,seconds:40,theme:"",refs:["vla","performance"],
- html:header("04 · Physical AI","디지털 세계에서 물리적 세계로","실제 환경을 인식하고 판단하며 안전하게 행동하는 AI")+wrap(`<div class="physical-layout"><div class="robot-photo" role="img" aria-label="빨간 큐브를 집어 옮기는 로봇 팔의 예시 이미지"><div class="photo-cap">“빨간 큐브를 파란 상자에 넣어 줘.”<div class="micro">AI 생성 예시 이미지 · 실제 연구 제품 사진 아님</div></div></div><div class="physical-flow">${flow(node("Perception","카메라·센서"),node("Planning","상태·목표 판단",true),node("Action","제어 명령"))}<div class="feedback-loop">← 환경의 새로운 관측값과 행동 결과를 반복적으로 반영</div><div class="box short-box"><h2>Vision-Language-Action (VLA)</h2><p>시각 관측과 자연어 명령을 조건으로 행동 또는 제어 명령을 생성하는 모델.</p></div><div class="box short-box"><h2>World Model · Sim-to-Real</h2><p>환경의 변화 예측 및 가상 환경에서 학습한 정책을 실제 시스템으로 이전하는 연구.</p></div></div></div>`+takeaway("물리적 행동에는 센서·제어·안전 검증이 필수이며, 비정형 환경에서의 일반화는 아직 도전 과제다.")),
+ html:header("04 · Physical AI","현실 세계에서 행동하는 AI","센서로 실제 환경을 인식하고 판단한 뒤 물리적 장치를 움직여 작업을 수행한다.")+wrap(`<div class="physical-use">
+ <article class="box physical-case"><div class="physical-art driving-art" role="img" aria-label="보행자가 횡단보도를 건너는 동안 정차한 자율주행차 예시"></div><h2>자율주행</h2><p>보행자와 도로 상황을 인식해<br>차량의 속도와 방향을 제어</p></article>
+ <article class="box physical-case"><div class="physical-art factory-art" role="img" aria-label="컨베이어에서 부품을 집어 분류하는 산업용 로봇 팔 예시"></div><h2>스마트공장</h2><p>제품의 위치와 상태를 파악해<br>로봇 팔로 부품을 분류하고 운반</p></article>
+ <article class="box physical-case"><div class="physical-art service-art" role="img" aria-label="복도에서 물품을 운반하는 이동형 서비스 로봇 예시"></div><h2>서비스 로봇</h2><p>주변 장애물과 목적지를 확인해<br>물품 운반이나 안내 업무 수행</p></article></div>
+ <div class="physical-cycle"><div class="physical-cycle-title">공통 작동 과정 <small>AI 생성 예시 이미지</small></div><div class="physical-cycle-row"><div class="physical-cycle-node"><b>환경 인식</b><small>카메라·센서</small></div><span>→</span><div class="physical-cycle-node"><b>판단 및 계획</b><small>어떻게 움직일까?</small></div><span>→</span><div class="physical-cycle-node action"><b>행동</b><small>모터·로봇 제어</small></div><span>→</span><div class="physical-cycle-node"><b>결과 확인</b><small>센서로 상태 재확인</small></div></div><div class="physical-repeat">↶ 환경 변화와 행동 결과를 다시 반영</div></div>`+takeaway("Agentic AI는 목표 수행, Physical AI는 현실의 물리적 행동에 중점을 둔다. 두 기술은 결합될 수 있다.")),
  notes:[
-  {"seconds":17,"heading":"물리적 환경에서의 인식·판단·행동","cue":"로봇 팔 예시와 Perception → Planning → Action, 피드백을 가리킵니다.","script":"에이전트 AI가 목표 수행에 초점을 둔다면, 피지컬 AI는 실제 환경에서 인식하고 행동하는 데 초점을 둡니다. 두 기술은 결합될 수 있습니다. 예를 들어 카메라로 빨간 큐브와 파란 상자를 인식하고, 이동을 계획한 뒤 로봇 팔을 제어합니다. 행동 후 센서로 환경을 관찰하여 다음 행동에 반영합니다."},
-  {"seconds":12,"heading":"VLA와 World Model·Sim-to-Real","cue":"오른쪽 두 개 기술 설명 상자를 차례대로 짚습니다.","script":"VLA는 시각 정보와 자연어 명령으로 행동을 생성하는 모델입니다. 월드 모델은 행동에 따른 환경 변화를 예측하며, Sim-to-Real은 가상 환경에서 학습한 정책을 현실 시스템으로 옮기는 접근입니다."},
-  {"seconds":11,"heading":"안전과 일반화","cue":"하단 핵심 문장을 강조합니다.","script":"물리적 행동은 실제 사람과 물체에 영향을 미칩니다. 따라서 예상치 못한 환경에서도 안전하게 작동하는지, 제어와 센서가 충분히 신뢰할 만한지 검증하는 것이 필수입니다."}
+ {"seconds":12,"heading":"Agentic AI와 Physical AI의 차이","cue":"제목과 상단의 세 가지 실제 환경을 가리킵니다.","script":"앞에서 본 Agentic AI는 목표를 달성하기 위한 계획과 실행에 초점을 둡니다. Physical AI는 실제 환경을 인식하고 자동차나 로봇 같은 물리적 장치를 움직여 작업을 수행하는 데 초점을 둡니다. 두 기술은 결합될 수 있습니다."},
+ {"seconds":17,"heading":"현실에서의 AI 활용 사례","cue":"자율주행, 스마트공장, 서비스 로봇을 왼쪽부터 가리킵니다.","script":"자율주행차는 보행자와 도로를 인식하여 차량을 제어합니다. 스마트공장에서는 로봇 팔이 제품을 인식하고 분류하거나 운반합니다. 서비스 로봇은 장애물을 확인하면서 목적지로 이동해 물품 운반이나 안내 업무를 수행할 수 있습니다."},
+ {"seconds":11,"heading":"공통 과정과 안전","cue":"하단 인식, 판단, 행동, 결과 확인 순서와 되돌아가는 흐름을 짚습니다.","script":"세 사례 모두 환경 인식, 판단과 계획, 행동, 결과 확인이라는 공통적인 과정이 있습니다. 실제 환경의 변화에 대응해야 하므로 센서와 제어의 안전성을 지속적으로 검증해야 합니다."}
  ],
- extraNotes:"보충: VLA는 Vision-Language-Action의 약어입니다. OpenVLA는 기존 참고문헌의 공개 연구 사례입니다. 실제 시스템은 동작 한계, 충돌 방지, 센서 오차와 비정형 환경을 고려해야 합니다. 사진은 실제 연구 제품이 아닌 AI 생성 예시입니다."
+ extraNotes:"보충: Physical AI는 실제 물리 환경에서 센서·구동기 등을 활용해 인식, 판단, 행동하는 AI 시스템을 포괄한다. Agentic AI는 목표 수행의 자율성과 계획·도구 실행·검토에 초점을 두며, Physical AI와 상호 배타적이지 않다. VLA(Vision-Language-Action)는 시각과 자연어를 조건으로 행동을 생성하는 모델이다. World Model은 환경 변화 예측, Sim-to-Real은 가상 환경에서 학습한 정책을 실제 시스템에 이전하는 접근이다. 세 이미지는 AI 생성 교육용 사례이며 특정 제품 또는 실제 작동 장면이 아니다. 실제 물리적 행동에는 충돌 방지, 센서 오차, 비정형 환경, 인간 감독 등을 고려해야 한다."
 },
 {
  title:"효율적이고 신뢰할 수 있는 AI",part:3,seconds:40,theme:"",refs:["moe","nist","index"],
