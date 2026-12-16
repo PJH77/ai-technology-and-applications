@@ -1,10 +1,11 @@
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const frame=$("#frame"), slide=$("#slide"), stage=$("#stage"), panel=$("#panel");
 let era=0, principleMotion=null, cleanupMotion=()=>{}, slideTimerHandle=null, slideDeadline=0;
-let index=0, panelMode="", netStep=0, timer=null, remaining=15*60, touchX=0,touchY=0;
+let index=0, panelMode="", netStep=0, timer=null, touchX=0,touchY=0;
 const formatTime=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
 const pad=n=>String(n).padStart(2,"0");
 const total=slides.reduce((a,b)=>a+b.seconds,0);
+let remaining=total;
 function resize(){
  if(matchMedia("(max-width:600px) and (orientation:portrait)").matches){frame.style.width="";frame.style.height="";slide.style.transform="";return}
  const availableW=stage.clientWidth-24,availableH=stage.clientHeight-16;
@@ -22,7 +23,7 @@ function startSlideClock(seconds){
  slideDeadline=performance.now()+seconds*1000;updateSlideClock();
  slideTimerHandle=setInterval(updateSlideClock,125);
 }
-function setEra(i){
+function setEra(i,syncNotes=true){
  era=Math.max(0,Math.min(4,i));
  $$(".era-row").forEach((row,j)=>{row.classList.toggle("current",era===j);row.setAttribute("aria-pressed",era===j?"true":"false")});
  $$(".case-image").forEach((img,j)=>{img.classList.toggle("active",era===j);img.setAttribute("aria-hidden",era===j?"false":"true")});
@@ -30,6 +31,10 @@ function setEra(i){
  $("#prev").title=era===0?"이전 슬라이드":"이전 개념도";
  $("#next").title=era===4?"다음 슬라이드":"다음 개념도";
  principleMotion?.show(era);
+ if(syncNotes&&panel.open&&panelMode==="notes"){
+   populatePanel("notes");
+   panel.querySelector(".note-section.current")?.scrollIntoView({block:"nearest"});
+ }
 }
 function render(i,updateHash=true,entryEra=0){
  cleanupMotion();cleanupMotion=()=>{};
@@ -51,12 +56,12 @@ function render(i,updateHash=true,entryEra=0){
    drawPrincipleDiagrams();
    principleMotion=mountPrincipleMotion(slide);
    cleanupMotion=()=>{principleMotion?.dispose();principleMotion=null;};
-   setEra(entryEra);
+   setEra(entryEra,false);
    $$(".era-row").forEach((row,j)=>row.addEventListener("click",()=>setEra(j)));
  }
  startSlideClock(s.seconds);
  slide.querySelector("[data-current-refs]")?.addEventListener("click",()=>showPanel("slideSources"));
- if(panel.open&&panelMode==="notes")populatePanel("notes");
+ if(panel.open&&panelMode==="notes"){populatePanel("notes");panel.scrollTop=0;}
 }
 function change(n){
  if(index===1){
@@ -70,10 +75,19 @@ function hashIndex(){const m=location.hash.match(/^#slide-(\d+)$/);return m?Math
 function populatePanel(type){
  panelMode=type;let title,body;
  if(type==="toc"){
- title="강의 목차 · 14장 / 15분";body=`<div class="toc-list">${slides.map((s,i)=>`<button class="toc-item ${i===index?"current":""}" data-go="${i}"><strong>${pad(i+1)}</strong><span>${s.title}<small>${formatTime(s.seconds)}</small></span></button>`).join("")}</div>`;
+ title=`강의 목차 · ${slides.length}장 / ${Math.floor(total/60)}분${total%60?` ${total%60}초`:""}`;body=`<div class="toc-list">${slides.map((s,i)=>`<button class="toc-item ${i===index?"current":""}" data-go="${i}"><strong>${pad(i+1)}</strong><span>${s.title}<small>${formatTime(s.seconds)}</small></span></button>`).join("")}</div>`;
  }else if(type==="notes"){
  const s=slides[index],before=slides.slice(0,index).reduce((a,x)=>a+x.seconds,0);
- title=`발표자 노트 · ${pad(index+1)} / 14`;body=`<div class="notes-meta">권장 시간 ${formatTime(s.seconds)} · 누적 목표 ${formatTime(before+s.seconds)} / ${formatTime(total)}</div><h3 style="color:#eaf4ff;margin:0 0 10px">${s.title}</h3><div class="notes-text">${s.notes}</div><div class="note-nav"><button data-note-move="-1" ${index===0?"disabled":""}>이전</button><button data-note-move="1" ${index===slides.length-1?"disabled":""}>다음</button></div>`;
+ const escapeText=v=>String(v).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+ const stepNotes=index===1;
+ title=`발표자 노트 · ${pad(index+1)} / ${pad(slides.length)}${stepNotes?` · 그림 ${era+1}/5`:""}`;
+ let elapsed=0;
+ const sections=s.notes.map((note,j)=>{
+   const start=elapsed;elapsed+=note.seconds;
+   const current=stepNotes&&era===j;
+   return `<section class="note-section${current?" current":""}"${current?' aria-current="step"':""}><div class="note-heading"><strong>${escapeText(note.heading)}</strong><time>${formatTime(start)}–${formatTime(elapsed)}</time></div><div class="note-cue"><b>진행</b> ${escapeText(note.cue)}</div><p class="note-script">${escapeText(note.script)}</p></section>`;
+ }).join("");
+ body=`<div class="notes-meta">권장 시간 ${formatTime(s.seconds)} · 누적 목표 ${formatTime(before+s.seconds)} / ${formatTime(total)}</div><h3 class="note-title">${escapeText(s.title)}</h3><p class="note-guide">시간은 슬라이드 진입 기준입니다. ‘진행’은 조작 안내이며, 본문만 발표합니다.</p><div class="notes-text">${sections}</div><details class="note-extra"><summary>보충 설명 · 질문 시 활용 (12분 대본 제외)</summary><p>${escapeText(s.extraNotes)}</p></details><div class="note-nav"><button data-note-move="-1" ${index===0?"disabled":""}>${stepNotes&&era>0?"이전 그림":"이전 슬라이드"}</button><button data-note-move="1" ${index===slides.length-1?"disabled":""}>${stepNotes&&era<4?"다음 그림":"다음 슬라이드"}</button></div>`;
  }else{
  const keys=type==="slideSources"?slides[index].refs:Object.keys(sources);
  title=type==="slideSources"?"현재 슬라이드 출처":"강의 참고문헌";
@@ -84,7 +98,7 @@ function populatePanel(type){
  $$("#panelBody [data-note-move]").forEach(b=>b.addEventListener("click",()=>change(Number(b.dataset.noteMove))));
  $("#panelBody [data-all-refs]")?.addEventListener("click",()=>populatePanel("sources"));
 }
-function showPanel(type){populatePanel(type);if(!panel.open)panel.showModal()}
+function showPanel(type){populatePanel(type);if(!panel.open)panel.showModal();panel.scrollTop=0;if(type==="notes"&&index===1&&era>0)panel.querySelector(".note-section.current")?.scrollIntoView({block:"nearest"});}
 function togglePanel(type){if(panel.open&&panelMode===type)panel.close();else showPanel(type)}
 function full(){if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});}else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>showFullscreenHint())}else showFullscreenHint()}
 function showFullscreenHint(){const b=$("#fullBtn");const old=b.innerHTML;b.textContent="브라우저 전체 화면 사용";setTimeout(()=>b.innerHTML=old,2400)}

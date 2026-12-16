@@ -22,77 +22,144 @@ const refLabel=(arr)=>arr.length?arr.map(k=>sources[k].title.split(" — ")[0]).
 const slides=[
 {
  title:"인공지능의 원리와 기술, 그리고 미래",part:0,seconds:20,theme:"dark cover",refs:["index"],
- html:`<div class="cover-copy"><div class="kicker">Artificial Intelligence · 2026</div><h1>인공지능의 원리와 기술,<br>그리고 <em>미래</em></h1><p class="subtitle">Artificial Intelligence:<br>Principles, Technologies & Emerging Trends</p><div class="line"></div><div class="cover-meta">박중현 교수 <small>AI·SW 전공 대학생 대상 · 15분</small></div><div class="cover-terms"><span>LEARNING</span><span>REASONING</span><span>ACTING</span></div></div>`,
- notes:"오늘은 인공지능이 어떻게 학습하는지부터, 생성형 AI와 최신 기술의 흐름까지 살펴보겠습니다. 핵심은 AI가 학습에서 생성, 추론, 행동으로 발전하고 있다는 점입니다. 마지막에는 우리가 AI를 어떻게 받아들이고 활용해야 할지 함께 생각해 보겠습니다."
+ html:`<div class="cover-copy"><div class="kicker">Artificial Intelligence · 2026</div><h1>인공지능의 원리와 기술,<br>그리고 <em>미래</em></h1><p class="subtitle">Artificial Intelligence:<br>Principles, Technologies & Emerging Trends</p><div class="line"></div><div class="cover-meta">박중현 교수 <small>AI·SW 전공 대학생 대상 · 12분</small></div><div class="cover-terms"><span>LEARNING</span><span>REASONING</span><span>ACTING</span></div></div>`,
+ notes:[
+  {"seconds":20,"heading":"강의 소개","cue":"표지에서 제목과 From Data to Value를 짚습니다.","script":"안녕하세요, 박중현 교수입니다. 오늘은 인공지능이 어떻게 학습하는지, 또 어떻게 새로운 콘텐츠를 만들고 행동하는지 살펴보겠습니다. 마지막에는 AI를 단순히 사용하는 것을 넘어, 우리가 어떤 가치를 만들어 낼 수 있는지 함께 생각해 보겠습니다."}
+ ],
+ extraNotes:"표지의 핵심 연결: 데이터 → 학습 → 문제 해결 및 새로운 가치. 자기소개가 필요한 경우 1문장 이내로 줄입니다."
 },
 {
- title:"AI는 어떻게 발전해 왔는가?",part:0,seconds:50,theme:"dark",refs:["dl","attention","index"],
+ title:"AI는 어떻게 발전해 왔는가?",part:0,seconds:100,theme:"dark",refs:["dl","attention","index"],
  html:header("01 · AI Evolution","규칙에서 학습으로, 학습에서 행동으로","패러다임의 변화는 새로운 능력을 더해 왔으며, 이전 기술도 함께 활용된다.")+wrap(`<div class="timeline">${[
  ["1950–80년대","Symbolic AI","IF → THEN","규칙과 논리","전문가 시스템"],["1990–2000년대","Machine Learning","●  ◐  ○","데이터 기반 패턴 학습","분류 · 예측"],["2010년대","Deep Learning","● ─ ● ─ ●","특징의 자동 학습","영상 · 음성 인식"],["2020년대","Generative AI","A B → C","새로운 콘텐츠 생성","언어 · 이미지 · 코드"],["2024–2026","Agentic & Physical AI","계획 → 행동","목표 기반 실행","에이전트 · 로봇"]
  ].map(a=>`<article class="era"><span class="era-time">${a[0]}</span><span class="era-dot"></span><h2>${a[1]}</h2><div class="symbol">${a[2]}</div><p><b>${a[3]}</b><br>${a[4]}</p></article>`).join("")}</div>`+takeaway("AI의 역할이 ‘정해진 규칙을 실행’하는 것에서 ‘데이터를 학습하고 목표에 맞춰 행동’하는 것으로 확장되고 있다.")),
- notes:"초기 AI는 사람이 규칙을 설계하는 방식이었습니다. 그러나 복잡한 현실의 모든 규칙을 작성하는 것은 어렵습니다. 머신러닝은 데이터에서 패턴을 찾고, 딥러닝은 필요한 특징 자체를 학습합니다. 이후 생성형 AI는 콘텐츠를 직접 만들기 시작했습니다. 최근에는 추론과 도구 사용을 결합한 에이전트, 물리적 환경에서 행동하는 AI가 주목받습니다. 이 연도는 대표적 확산 시점을 단순화한 것이며, 규칙 기반 기술과 예측 모델은 지금도 유용합니다."
+ notes:[
+  {"seconds":20,"heading":"Symbolic AI · 규칙 기반 AI","cue":"첫 번째 그림. 조건 A·B의 빛이 판별 도형으로 모이고 두 분기 경로가 강조되는 순서를 따라 설명합니다.","script":"먼저 초기 인공지능입니다. 예를 들어 도서 대출에서 회원 자격과 대출 가능 여부를 사람이 미리 규칙으로 정합니다. 두 조건이 모두 참이면 대출을 허용하고, 하나라도 거짓이면 거부합니다. 판단 기준은 데이터에서 학습한 것이 아니라 사람이 직접 정한 규칙입니다."},
+  {"seconds":19,"heading":"Machine Learning · 머신러닝","cue":"→ 또는 Enter를 한 번 눌러 두 번째 그림. 파란색·보라색 집단, 점선 결정 경계, 초록색 새 데이터를 가리킵니다.","script":"하지만 복잡한 현실의 모든 규칙을 사람이 만들기는 어렵습니다. 머신러닝은 이미 분류된 파란색과 보라색 데이터를 보고 두 집단을 구분하는 결정 경계를 학습합니다. 새로운 초록색 데이터가 들어오면 학습한 경계에 따라 클래스 B로 예측합니다."},
+  {"seconds":23,"heading":"Deep Learning · 딥러닝","cue":"→ 또는 Enter. 세 입력 x1·x2·x3에서 은닉층 1, 은닉층 2, 출력층으로 순서대로 전파되는 빛을 따라갑니다.","script":"딥러닝은 머신러닝의 한 방법으로, 여러 층의 인공신경망을 사용합니다. 왼쪽의 세 입력값이 은닉층 1로 전달되고, 가중치와 활성화 함수를 거쳐 은닉층 2로 이어집니다. 마지막 출력층에서 예측값을 계산합니다. 이런 변환을 여러 층에서 수행하면서 복잡한 특징을 학습할 수 있습니다."},
+  {"seconds":18,"heading":"Generative AI · 생성형 AI","cue":"→ 또는 Enter. 네 번째 정적 그림의 문맥, LLM, 다음 토큰 확률을 순서대로 가리킵니다.","script":"생성형 AI는 학습한 패턴을 바탕으로 새로운 데이터도 만들어 냅니다. 언어모델은 ‘AI는 데이터를 학습’이라는 문맥을 보고 다음 토큰의 확률을 계산합니다. 선택한 토큰을 문맥에 추가하고 이 과정을 반복하면 문장이 생성됩니다."},
+  {"seconds":20,"heading":"Agentic & Physical AI · 에이전트와 피지컬 AI","cue":"→ 또는 Enter. 다섯 번째 정적 그림의 위쪽과 아래쪽 피드백 흐름, 하단 핵심 메시지를 짚습니다. 다음 입력으로 3장 이동.","script":"최근에는 목표에 따라 계획을 세우고 도구를 실행하며 결과를 확인하는 에이전트 AI가 주목받습니다. 피지컬 AI는 센서로 실제 환경을 인식하고 제어를 통해 행동합니다. AI의 능력이 규칙 실행에서 학습, 생성, 행동으로 확장된 것입니다. 이전 기술도 여전히 사용됩니다."}
+ ],
+ extraNotes:"보충: A AND B는 두 조건이 모두 참일 때만 참입니다. 두 결과 경로의 빛은 가능한 대안을 표현한 것이지 두 결과가 동시에 발생한다는 의미가 아닙니다. 머신러닝 그림은 지도학습 분류의 가상 예시입니다. 딥러닝 그림은 학습이 완료된 신경망의 순전파를 단순화했습니다. 생성형 AI 확산 시기는 기술의 등장 시점과 다르며 이전 기술을 대체했다는 뜻은 아닙니다."
 },
 {
- title:"인공지능의 기술적 구조",part:0,seconds:50,theme:"",refs:["dl","index"],
+ title:"인공지능의 기술적 구조",part:0,seconds:35,theme:"",refs:["dl","index"],
  html:header("01 · AI Taxonomy","AI, ML, DL, 생성형 AI는 어떤 관계인가?","현대의 딥러닝 기반 생성형 AI를 중심으로 단순화한 기술 구조")+wrap(`<div class="grid2" style="flex:1;grid-template-columns:1.13fr .87fr;gap:30px"><div class="hierarchy"><h2>Artificial Intelligence</h2><p>지능적 기능을 구현하는 기술의 포괄적 영역</p><div class="nested"><h2>Machine Learning</h2><p>데이터로부터 패턴과 규칙을 학습</p><div class="nested n2"><h2>Deep Learning</h2><p>다층 신경망으로 특징과 표현을 학습</p><div class="nested n3"><h2>Deep Generative AI</h2><p>학습한 분포를 바탕으로 새로운 데이터 생성</p></div></div></div></div><div class="explain"><article><h3>AI · 인공지능</h3><p>규칙 기반 추론, 탐색, 학습 등 지능적 문제 해결의 전체 영역</p></article><article><h3>ML · 머신러닝</h3><p>예: 의사결정나무, SVM, Random Forest</p></article><article><h3>DL · 딥러닝</h3><p>예: CNN, LSTM, Transformer</p></article><article><h3>Generative AI · 생성형 AI</h3><p>예: LLM, GAN, Diffusion</p></article></div></div>`+takeaway("모든 AI가 머신러닝인 것은 아니며, 모든 딥러닝이 생성형 AI인 것도 아니다.")),
- notes:"인공지능은 가장 넓은 개념입니다. 머신러닝은 데이터로 규칙을 학습하는 방법이고, 딥러닝은 그중 다층 인공신경망을 이용하는 영역입니다. 생성형 AI는 학습한 데이터의 분포를 바탕으로 새로운 데이터를 생성합니다. 생성이라는 목적과 모델 구조는 다른 분류 기준이며, 여기서는 현재 주류인 딥러닝 기반 생성형 AI를 내부에 배치했습니다. 같은 Transformer도 생성뿐 아니라 분류에 사용할 수 있습니다."
+ notes:[
+  {"seconds":22,"heading":"AI → ML → DL → 생성형 AI","cue":"왼쪽 포함 관계 도형을 바깥에서 안쪽으로 가리킵니다.","script":"앞에서 살펴본 기술들의 관계를 정리하겠습니다. 인공지능은 지능적 기능을 구현하는 가장 넓은 영역입니다. 그중 데이터에서 규칙을 배우는 것이 머신러닝이고, 다층 신경망으로 특징을 학습하는 것이 딥러닝입니다. 오늘 다루는 주류 생성형 AI는 딥러닝을 기반으로 새로운 데이터를 만듭니다."},
+  {"seconds":13,"heading":"포함 관계와 예외","cue":"오른쪽 기술 예시와 하단 핵심 문장을 짚습니다.","script":"모든 AI가 머신러닝인 것은 아니고, 모든 딥러닝이 생성형 AI도 아닙니다. Transformer도 문장 생성뿐 아니라 문서 분류에 활용할 수 있습니다."}
+ ],
+ extraNotes:"보충: 생성 모델은 딥러닝 이전에도 존재했습니다. 생성은 목적에 따른 분류이고, 딥러닝은 모델 구조와 표현 학습 방식에 따른 분류입니다. 이 그림은 현대 딥러닝 기반 생성형 AI 중심의 간략화입니다."
 },
 {
- title:"기계는 어떻게 학습하는가?",part:1,seconds:60,theme:"",refs:["dl"],
+ title:"기계는 어떻게 학습하는가?",part:1,seconds:50,theme:"",refs:["dl"],
  html:header("02 · Learning Paradigms","기계는 어떤 신호로 학습하는가?","학습 목표와 학습 신호에 따라 대표적인 방법이 달라진다.")+wrap(`<div class="grid4 learning" style="flex:1"><article class="box"><canvas class="mini-canvas scatter" data-type="supervised" aria-label="두 종류의 색상 데이터와 분류 경계"></canvas><h3>지도학습</h3><span class="tag">Supervised</span><p>입력과 정답의 쌍을 학습해 새로운 입력의 정답을 예측</p><p class="caption">분류 · 회귀<br>예: 기업 부도 예측</p></article><article class="box"><canvas class="mini-canvas scatter" data-type="cluster" aria-label="데이터 세 개 군집"></canvas><h3>비지도학습</h3><span class="tag">Unsupervised</span><p>명시적 정답 없이 데이터의 잠재 구조와 패턴 발견</p><p class="caption">군집화 · 차원 축소<br>예: 고객 유형 분석</p></article><article class="box"><div class="learn-code"><div>AI learns from</div><div><span class="masked">[?]</span> → data</div><div class="micro">원문에서 학습 신호 구성</div></div><h3>자기지도학습</h3><span class="tag">Self-supervised</span><p>원본 데이터에서 목표를 자동으로 구성하여 표현 학습</p><p class="caption">다음 토큰 예측 · 마스킹<br>예: LLM 사전학습</p></article><article class="box"><div class="reinforce"><span class="node">Agent</span><span class="rl-mid">행동 →<br>← 상태·보상</span><span class="node">환경</span></div><h3>강화학습</h3><span class="tag">Reinforcement</span><p>환경과 상호작용하며 장기 누적 보상을 높이는 행동 정책 학습</p><p class="caption">게임 · 로봇 제어<br>예: 포트폴리오 조정</p></article></div>`+takeaway("학습(Training)은 모델 파라미터를 조정하는 과정, 추론(Inference)은 학습된 모델로 결과를 계산하는 과정이다.")),
- notes:"머신러닝은 어떤 학습 신호를 사용하느냐에 따라 나눌 수 있습니다. 지도학습은 정답이 있는 데이터로 예측을 학습하고, 비지도학습은 정답 없이 구조를 찾습니다. 자기지도학습은 데이터 자체에서 예측 목표를 만들어 별도 라벨 없이 학습합니다. 예를 들어 언어모델은 앞 문맥을 보고 다음 토큰을 맞히도록 학습할 수 있습니다. 강화학습은 행동에 대한 보상으로 장기적으로 좋은 정책을 학습합니다. 실제 시스템은 이 방법들을 함께 사용하기도 합니다."
+ notes:[
+  {"seconds":22,"heading":"지도학습과 비지도학습","cue":"첫 번째와 두 번째 그림을 비교합니다.","script":"기계는 어떤 신호로 학습할까요? 지도학습은 입력과 정답이 주어집니다. 기업 재무정보와 실제 부도 여부를 학습해 새로운 기업의 부도 가능성을 예측하는 것이 예입니다. 비지도학습은 정답 없이 데이터 사이의 유사성을 찾습니다. 고객 유형을 나누는 군집화가 대표적입니다."},
+  {"seconds":18,"heading":"자기지도학습과 강화학습","cue":"세 번째 마스킹 예시와 네 번째 환경·보상 구조를 짚습니다.","script":"자기지도학습은 원래 데이터 자체로 학습 목표를 만듭니다. 앞 문맥에서 다음 토큰을 맞히는 언어모델의 사전학습이 대표적입니다. 강화학습은 환경과 상호작용하면서 행동의 보상을 얻고, 장기적인 누적 보상을 높이는 정책을 학습합니다."},
+  {"seconds":10,"heading":"학습과 추론","cue":"하단 핵심 문장을 가리킵니다.","script":"이처럼 학습은 모델의 파라미터를 조정하는 과정이고, 추론은 학습된 모델에 새로운 데이터를 넣어 결과를 계산하는 과정입니다."}
+ ],
+ extraNotes:"보충: 지도학습의 분류는 이산 범주, 회귀는 연속값을 예측합니다. 비지도학습에는 차원 축소도 포함됩니다. 자기지도학습은 원본 데이터에서 학습 신호를 구성하며 강화학습의 목표는 즉시 보상이 아니라 장기 누적 보상입니다. 교수님의 기업 부도 예측 연구는 지도학습, 포트폴리오 재조정 연구는 강화학습 응용의 예로 연결할 수 있습니다."
 },
 {
- title:"인공신경망의 학습 원리",part:1,seconds:90,theme:"",refs:["dl"],
+ title:"인공신경망의 학습 원리",part:1,seconds:65,theme:"",refs:["dl"],
  html:header("02 · Neural Networks","신경망은 어떻게 정답에 가까워지는가?","순전파 → 손실 계산 → 역전파·최적화의 반복")+wrap(`<div class="network-wrap"><div class="net-panel"><div class="seg" aria-label="신경망 학습 단계"><button data-net="0" class="active">순전파</button><button data-net="1">손실 계산</button><button data-net="2">역전파</button></div><canvas id="networkCanvas" class="network-canvas" aria-label="입력층, 은닉층, 출력층, 손실함수 네트워크"></canvas><div class="micro" style="text-align:center">단계를 선택하면 학습 흐름이 바뀝니다.</div></div><div class="step-panel" id="netExplanation"></div></div>`+takeaway("핵심은 데이터로부터 손실을 줄이는 가중치 W와 편향 b를 반복적으로 찾는 것이다.")),
- notes:"신경망의 각 뉴런은 입력에 가중치를 곱하고 편향을 더한 뒤 활성화 함수를 적용합니다. 여러 층을 거치면 예측값을 얻습니다. 손실 함수는 예측값과 정답의 차이를 하나의 수치로 나타냅니다. 예를 들어 회귀 문제에서는 평균 제곱 오차를 사용할 수 있습니다. 역전파는 연쇄법칙을 통해 각 가중치에 대한 손실의 기울기를 계산하고, 경사하강법 같은 최적화 방법이 그 기울기를 이용해 파라미터를 갱신합니다. 이 세 단계를 반복하면서 모델은 학습 데이터의 패턴을 찾아갑니다. 화면의 세 버튼으로 각 단계를 시연해 보겠습니다. 단, 훈련 손실이 작다고 해서 새로운 데이터에서도 반드시 잘 동작하는 것은 아닙니다."
+ notes:[
+  {"seconds":22,"heading":"순전파 · Forward Propagation","cue":"순전파 버튼을 선택하고 입력층 → 은닉층 → 출력층, 오른쪽 수식을 가리킵니다.","script":"신경망이 어떻게 학습하는지 세 단계로 보겠습니다. 첫 번째는 순전파입니다. 각 뉴런은 입력값 x에 가중치 W를 곱하고 편향 b를 더한 뒤 활성화 함수를 적용합니다. 여러 층에 걸쳐 이 연산을 반복하면 출력층에서 예측값을 얻습니다. 가중치는 어떤 입력을 얼마나 반영할지를 결정합니다."},
+  {"seconds":17,"heading":"손실 계산 · Loss","cue":"손실 계산 버튼을 누르고 정답 y와 예측값이 만나는 Loss 상자를 가리킵니다.","script":"두 번째는 손실 계산입니다. 예측값을 실제 정답과 비교하여 오차를 수치로 나타냅니다. 회귀 문제에서는 예를 들어 평균 제곱 오차를 사용할 수 있습니다. 손실이 클수록 현재 모델의 예측이 정답에서 많이 벗어났다는 의미입니다."},
+  {"seconds":26,"heading":"역전파와 최적화 · Backpropagation","cue":"역전파 버튼을 누르고 역방향 화살표와 가중치 갱신 수식을 설명합니다.","script":"세 번째는 역전파입니다. 손실이 각각의 가중치에 어떻게 영향을 받는지 연쇄법칙으로 기울기를 구합니다. 최적화 알고리즘은 이 기울기와 학습률을 이용하여 가중치를 조정합니다. 순전파, 손실 계산, 가중치 갱신을 반복하면 학습 데이터의 오차를 줄일 수 있습니다. 다만 새로운 데이터에서도 잘 동작하는지 별도로 검증해야 합니다."}
+ ],
+ extraNotes:"보충: 활성화 함수는 비선형 표현을 가능하게 합니다. MSE는 회귀 손실의 예이며 분류에는 교차 엔트로피 등이 사용됩니다. 역전파는 기울기를 계산하고 옵티마이저가 파라미터를 갱신합니다. 학습률 η는 갱신 크기를 조절합니다. 검증·테스트 데이터로 일반화 성능을 평가해야 합니다."
 },
 {
- title:"딥러닝 아키텍처의 발전",part:1,seconds:90,theme:"",refs:["dl","attention"],
+ title:"딥러닝 아키텍처의 발전",part:1,seconds:50,theme:"",refs:["dl","attention"],
  html:header("02 · Architectures","데이터의 구조에 따라 모델을 설계한다","아키텍처는 어떤 정보를 효율적으로 학습할 수 있는지를 결정한다.")+wrap(`<div class="arch-grid">${[
  ["dnn","DNN / MLP","비정형·정형 벡터 데이터","완전 연결층으로 입력 특징의 비선형 관계를 학습","회귀 · 분류"],["cnn","CNN","공간 구조 · 이미지","작은 필터를 이동하며 지역적인 특징 추출 및 가중치 공유","컴퓨터 비전"],["rnn","RNN / LSTM","시간 구조 · 순차 데이터","은닉 상태를 전달하며 순서 및 시간적 의존성을 학습","시계열 · 음성"],["transformer","Transformer","토큰 간 관계 · 문맥","Attention으로 입력 요소 간 관련도를 계산하고 문맥 표현을 학습","LLM · 멀티모달"]
  ].map(a=>`<article class="box arch"><canvas class="architecture" data-type="${a[0]}" aria-label="${a[1]} 구조 개념도"></canvas><div><h2>${a[1]}</h2><span class="tag">${a[2]}</span><p>${a[3]}</p><span class="caption">${a[4]}</span></div></article>`).join("")}</div>`+takeaway("Transformer는 순환 구조 대신 Attention으로 토큰 간 관계를 직접 모델링하며 현대 생성형 AI의 핵심 기반이 되었다.")),
- notes:"DNN은 여러 층을 연결하여 복잡한 입력과 출력 관계를 학습합니다. CNN은 이미지에서 주변 픽셀의 공간적 패턴을 작은 필터로 찾아냅니다. RNN과 LSTM은 이전 상태를 다음 시점으로 전달해 시계열과 언어의 순서 정보를 다룹니다. 특히 LSTM은 게이트를 통해 장기 의존성을 보완합니다. Transformer는 Attention으로 토큰 간 관계를 직접 계산하기 때문에 학습 시 병렬 처리에 유리합니다. 다만 Transformer도 긴 입력에서는 계산량과 메모리 문제가 있습니다. 모든 문제에 최신 모델이 가장 적합한 것은 아니므로 데이터 구조와 요구 성능을 기준으로 선택해야 합니다."
+ notes:[
+  {"seconds":16,"heading":"DNN/MLP와 CNN","cue":"왼쪽 상단·오른쪽 상단 네트워크 개념도를 비교합니다.","script":"딥러닝도 데이터에 따라 구조가 달라집니다. DNN, 특히 MLP는 여러 층을 연결하여 입력과 출력의 복잡한 관계를 학습합니다. CNN은 작은 필터를 이동하며 이미지의 공간적 특징을 찾아냅니다."},
+  {"seconds":17,"heading":"RNN/LSTM과 Transformer","cue":"왼쪽 하단 순환 구조와 오른쪽 하단 Attention 연결을 비교합니다.","script":"RNN은 이전 상태를 전달해 순서를 학습합니다. LSTM은 게이트를 통해 오래전 정보도 유지하도록 보완합니다. Transformer는 순환 구조 대신 Attention으로 토큰 사이의 관련도를 계산합니다."},
+  {"seconds":17,"heading":"모델 선택과 Transformer의 의의","cue":"하단 핵심 문장에서 생성형 AI 장으로 연결합니다.","script":"Transformer는 학습 시 병렬 처리에 유리하여 현대 언어모델의 핵심 기반이 되었습니다. 하지만 모든 문제에 최신 모델이 적합한 것은 아닙니다. 데이터 특성과 계산 비용을 고려해야 합니다."}
+ ],
+ extraNotes:"보충: MLP의 완전 연결, CNN의 지역 연결 및 가중치 공유, LSTM의 게이트, Transformer의 Attention을 대비합니다. Transformer는 긴 문맥에서 계산량과 메모리가 증가할 수 있고, 자기회귀 생성 시 토큰 생성 자체는 순차적입니다."
 },
 {
- title:"생성형 AI의 핵심 기술",part:2,seconds:60,theme:"",refs:["attention","gan","diffusion"],
+ title:"생성형 AI의 핵심 기술",part:2,seconds:50,theme:"",refs:["attention","gan","diffusion"],
  html:header("03 · Generative Models","인공지능은 어떻게 새로운 것을 만들어 내는가?","생성 방식이 다르면 학습 목표와 샘플링 과정도 달라진다.")+wrap(`<div class="grid3" style="flex:1"><article class="box gen-card"><div class="art"><div class="tokenline"><span class="token">AI</span><span class="token">learns</span><span class="token selected">?</span></div><span class="micro">다음 토큰 확률 분포</span></div><h2>Autoregressive LLM</h2><span class="tag">Transformer 기반</span><p>이전 문맥을 조건으로 다음 토큰의 확률을 예측하고 순차적으로 생성</p><span class="pill">텍스트 · 코드</span></article><article class="box gen-card"><div class="art"><div class="gan-row"><b>Noise z</b><span>→</span><b>G</b><span>→</span><b>Fake</b></div><div class="gan-row"><b>Real</b><span>→</span><b class="gan-d">D</b><span>← Fake</span></div><span class="micro">G와 D의 경쟁적 학습</span></div><h2>GAN</h2><span class="tag">Generative Adversarial Network</span><p>생성자 G는 실제와 유사한 데이터를 만들고, 판별자 D는 실제와 가짜를 구분</p><span class="pill">이미지 합성 · 증강</span></article><article class="box gen-card"><div class="art"><div class="diff-row"><canvas class="diffusion" data-noise="1" aria-label="많은 노이즈"></canvas>${arrow}<canvas class="diffusion" data-noise=".45" aria-label="일부 노이즈 제거"></canvas>${arrow}<canvas class="diffusion" data-noise="0" aria-label="생성 결과"></canvas></div><span class="micro">노이즈에서 데이터로 (개념도)</span></div><h2>Diffusion Model</h2><span class="tag">Denoising · Sampling</span><p>정방향 노이즈 추가 과정을 학습하고 역방향으로 노이즈를 제거하여 생성</p><span class="pill">이미지 · 영상</span></article></div>`+takeaway("Transformer는 아키텍처이며 GAN과 Diffusion은 생성 방법이다. Diffusion 또한 Transformer를 활용할 수 있다.")),
- notes:"대형 언어모델은 보통 이전 문맥을 보고 다음 토큰을 예측해 순차적으로 문장을 생성합니다. GAN은 생성자와 판별자가 경쟁하며 실제와 유사한 데이터를 만드는 방식입니다. Diffusion은 데이터에 노이즈를 추가하는 과정과 그 반대 방향의 제거를 학습하여 이미지나 영상을 생성합니다. 이 셋은 완전히 같은 수준의 분류는 아닙니다. Transformer는 네트워크 아키텍처이고, GAN과 Diffusion은 생성 및 학습 방식입니다. 실제로 확산 모델의 내부 네트워크에 Transformer가 사용되기도 합니다."
+ notes:[
+  {"seconds":15,"heading":"자기회귀 언어모델","cue":"첫 번째 토큰 예시를 가리킵니다.","script":"생성형 AI의 세 가지 대표 방식을 살펴보겠습니다. 자기회귀 언어모델은 앞 문맥에서 다음 토큰의 확률을 구하고, 선택한 토큰을 추가하면서 문장이나 코드를 생성합니다."},
+  {"seconds":16,"heading":"GAN · 생성자와 판별자","cue":"중앙에서 Noise → G → Fake, Real과 Fake가 D로 들어가는 흐름을 짚습니다.","script":"GAN은 두 신경망을 경쟁적으로 학습시킵니다. 생성자는 무작위 입력에서 실제와 비슷한 데이터를 만들고, 판별자는 실제와 가짜를 구별합니다. 이 경쟁을 통해 생성자를 개선합니다."},
+  {"seconds":19,"heading":"Diffusion · 노이즈 제거","cue":"오른쪽의 노이즈 → 중간 그림 → 결과를 가리킵니다.","script":"Diffusion은 데이터에 노이즈를 추가한 과정의 역방향을 학습합니다. 무작위 노이즈를 단계적으로 제거해 이미지를 생성합니다. Transformer는 네트워크 구조이고 GAN과 Diffusion은 생성 방식이라는 차이도 기억해 주세요."}
+ ],
+ extraNotes:"보충: GAN은 판별 신호를 이용해 생성자를 개선하고, Diffusion은 노이즈 제거 네트워크를 학습합니다. 확산 모델 내부에 Transformer를 활용할 수 있으므로 이 세 항목은 완전히 동일한 분류 수준은 아닙니다."
 },
 {
- title:"LLM은 어떻게 답변을 생성하는가?",part:2,seconds:90,theme:"",refs:["attention"],
+ title:"LLM은 어떻게 답변을 생성하는가?",part:2,seconds:65,theme:"",refs:["attention"],
  html:header("03 · Large Language Models","LLM의 핵심: 다음 토큰 예측과 Attention","토큰을 벡터로 바꾸고 문맥의 관련도를 학습하여 다음 토큰의 확률을 계산한다.")+wrap(`<div class="llm-layout"><article class="box llm-demo"><h2>Next Token Prediction</h2><div class="prompt-line">AI learns from <strong id="chosenToken">___</strong></div><span class="micro">다음 토큰 확률 · 설명을 위한 가상 수치</span><div class="token-rows">${[["data",62],["examples",23],["experience",10],["humans",5]].map(a=>`<button class="prob" data-token="${a[0]}" aria-pressed="false"><b>${a[0]}</b><span class="bar-track"><i style="width:${a[1]}%"></i></span><span>${a[1]}%</span></button>`).join("")}</div>${flow(node("Token"),node("Embedding"),node("Attention"),node("Softmax"))}<span class="micro">토큰 후보를 클릭해 생성 예제를 체험해 보세요. 실제 모델 추론은 아닙니다.</span></article><article class="box attn-demo"><h2>Scaled Dot-Product Attention</h2><div class="formula">Attention(Q,K,V) = softmax( QK<sup>T</sup> / √d<sub>k</sub> ) V</div><table class="attn-table" aria-label="가상의 인과적 어텐션 가중치 행렬"><thead><tr><th>Q / K</th><th>AI</th><th>learns</th><th>from</th><th>data</th></tr></thead><tbody>${[[100,0,0,0],[30,70,0,0],[15,20,65,0],[30,15,15,40]].map((r,i)=>`<tr><th>${["AI","learns","from","data"][i]}</th>${r.map(v=>`<td style="background:rgba(42,105,220,${v===0?.035:.09+v/125});color:${v>=70?"white":"#153c75"}">${v===0?"—":v+"%"}</td>`).join("")}</tr>`).join("")}</tbody></table><div class="qkv"><div><b>Q</b>찾는 정보</div><div><b>K</b>관련도 계산 기준</div><div><b>V</b>전달할 정보</div></div><span class="micro">예시 행렬: 자기회귀 모델의 causal mask로 미래 토큰은 참조하지 않음</span></article></div>`+takeaway("생성은 확률적 선택의 반복이다. 자연스럽게 보이는 답변이 항상 사실이라는 의미는 아니다.")),
- notes:"LLM은 글자를 그대로 처리하지 않고 토큰 단위로 분리한 다음 임베딩 벡터로 변환합니다. 각 Transformer 층은 문맥상 중요한 토큰에 더 큰 가중치를 부여할 수 있습니다. Q는 현재 조회하는 표현, K는 비교할 표현, V는 가중합으로 전달할 정보입니다. Q와 K의 내적을 키 차원의 제곱근으로 나누고 softmax로 정규화하여 V를 가중합합니다. 자기회귀 언어모델은 미래 토큰을 보지 않도록 마스크를 적용합니다. 이후 출력층과 softmax를 통해 다음 토큰의 확률 분포를 구하고 토큰을 선택합니다. 예제 버튼을 눌러 보겠습니다. 수치는 이해를 위한 가상 값이며 실제 모델 토큰화와 정확히 일치하지 않습니다. 생성 모델은 사실 데이터베이스를 그대로 조회하는 시스템이 아니므로 환각이 발생할 수 있습니다."
+ notes:[
+  {"seconds":20,"heading":"다음 토큰 예측","cue":"왼쪽 예시에서 data 후보를 클릭하고 62%가 가상 확률임을 알립니다.","script":"LLM은 문장을 토큰으로 나누고 임베딩 벡터로 바꿉니다. 예를 들어 ‘AI learns from’ 다음의 토큰 확률을 계산합니다. 화면에서는 data가 62퍼센트로 가장 높습니다. 이 수치는 학습 원리를 위한 가상의 예시입니다."},
+  {"seconds":25,"heading":"Attention의 작동 원리","cue":"오른쪽 Q·K·V와 행렬을 가리킵니다. 수식은 의미 중심으로 설명합니다.","script":"문맥을 반영하는 핵심은 Attention입니다. Q는 현재 찾는 정보, K는 각 토큰과의 관련도를 계산할 기준, V는 전달할 정보입니다. Q와 K의 관련도를 구해 가중치를 정하고, 그 가중치로 V를 결합합니다. 자기회귀 모델은 아직 생성하지 않은 미래 토큰은 참조하지 못하도록 제한합니다."},
+  {"seconds":20,"heading":"생성의 반복과 한계","cue":"왼쪽 토큰 선택 결과와 하단 핵심 문장을 함께 짚습니다.","script":"문맥 표현을 이용해 다음 토큰 확률을 계산하고 토큰을 선택합니다. 선택한 토큰을 문맥에 추가하고 반복하면 긴 답변이 생성됩니다. 다만 확률적으로 자연스러운 답변이 사실을 보장하지는 않습니다. 생성 결과는 검증해야 합니다."}
+ ],
+ extraNotes:"보충: Attention 수식에서 QKᵀ는 관련도, √dₖ는 스케일 보정, softmax는 가중치 정규화, V는 가중합 대상입니다. 표는 인과적 마스킹을 설명하는 가상 행렬입니다. 가장 높은 확률의 후보를 반드시 선택하는 것은 아니며 샘플링 전략에 따라 출력이 달라질 수 있습니다."
 },
 {
- title:"LLM의 한계와 확장 기술",part:2,seconds:90,theme:"",refs:["rag","lora","reason","performance"],
+ title:"LLM의 한계와 확장 기술",part:2,seconds:55,theme:"",refs:["rag","lora","reason","performance"],
  html:header("03 · Beyond the Base LLM","정확성·전문화·추론력을 어떻게 높이는가?","기존 모델을 둘러싼 지식, 학습, 추론 방식의 개선")+wrap(`<div class="extension-grid"><article class="box"><h2>RAG</h2><span class="tag">Retrieval-Augmented Generation</span><div class="method-diagram"><div class="loop"><span class="mini">질문</span><span>→</span><span class="mini">문서 검색</span></div><span class="down">↓ 관련 문서</span><span class="mini darkmini">LLM + Context → 답변</span></div><p>외부 지식 검색 후 근거를 프롬프트에 결합하여 최신 정보와 출처 활용</p><p class="caption">주의: 검색 품질에 의존하며 근거 확인 필요</p></article><article class="box"><h2>Fine-tuning</h2><span class="tag">SFT · LoRA</span><div class="method-diagram"><span class="mini">사전학습 모델</span><span class="down">↓ 도메인 데이터 학습</span><span class="mini darkmini">특화 모델</span></div><p>모델 파라미터 또는 어댑터를 조정해 특정 업무와 응답 양식에 특화</p><p class="caption">주의: 데이터 품질과 과적합 평가 필요</p></article><article class="box"><h2>Reasoning AI</h2><span class="tag">Test-time Compute</span><div class="method-diagram"><span class="mini">문제</span><span class="down">↓ 후보 탐색</span><div class="tree"><span class="mini">A</span><span class="mini darkmini">B ✓</span><span class="mini">C</span></div><span class="micro">검증 및 선택</span></div><p>추론 시 더 많은 계산으로 풀이 후보를 탐색하고 도구·검증기를 활용</p><p class="caption">주의: 추가 비용과 지연, 오류 가능성 존재</p></article></div>`+takeaway("지식 최신화는 RAG, 업무 특화는 Fine-tuning, 복잡한 문제 해결은 추론 전략 — 필요에 따라 조합한다.")),
- notes:"LLM을 더 크게 만드는 것만이 해결책은 아닙니다. RAG는 관련 문서를 검색해 모델의 입력 문맥에 추가하는 방법입니다. 파라미터가 그대로인 상태에서도 최신 정보나 사내 문서를 활용할 수 있지만 검색이 틀리거나 모델이 근거를 잘못 해석할 수 있습니다. 파인튜닝은 특정 작업에 맞게 모델의 파라미터를 조정합니다. LoRA처럼 적은 수의 학습 가능한 파라미터를 활용할 수도 있습니다. Reasoning AI는 추론 시간에 계산 자원을 추가하여 후보를 탐색하고 검증하는 방향입니다. 계산을 더 사용한다고 항상 정확해지는 것은 아닙니다. 중요한 점은 문제에 따라 지식, 특화, 추론 방식을 적절히 결합하는 것입니다."
+ notes:[
+  {"seconds":18,"heading":"RAG · 외부 지식 연결","cue":"왼쪽 질문 → 문서 검색 → LLM 흐름을 가리킵니다.","script":"첫째, RAG입니다. 최신 학칙을 질문하면 관련 문서를 검색해 모델의 입력에 제공합니다. 모델을 다시 학습시키지 않고도 외부 지식을 활용할 수 있지만, 검색된 문서와 응답의 근거는 확인해야 합니다."},
+  {"seconds":18,"heading":"Fine-tuning · 업무 특화","cue":"가운데 사전학습 모델에서 특화 모델로 이동하는 도형을 짚습니다.","script":"둘째, 파인튜닝입니다. 사전학습 모델에 특정 업무의 데이터를 추가 학습시켜 해당 분야나 응답 형식에 특화합니다. LoRA는 모델 전체 대신 적은 수의 추가 파라미터를 학습하는 효율적인 방법입니다."},
+  {"seconds":19,"heading":"Reasoning AI · 추론 전략","cue":"오른쪽 후보 A·B·C와 검증·선택, 하단 요약을 짚습니다.","script":"셋째, 추론 시 계산을 늘려 후보 풀이를 탐색하고 검증하는 방식입니다. 더 많은 계산이 항상 정답을 보장하지는 않습니다. 지식 보완, 업무 특화, 복잡한 추론을 목적에 맞게 조합해야 합니다."}
+ ],
+ extraNotes:"보충: RAG는 문서 자체를 입력 문맥에 넣으며 기본 모델 가중치를 갱신하지 않아도 됩니다. Fine-tuning은 파라미터 또는 어댑터를 조정합니다. Reasoning AI의 추가 탐색·검증은 추론 자원, 지연, 비용과의 균형이 필요합니다."
 },
 {
- title:"Multimodal AI",part:3,seconds:60,theme:"dark",refs:["performance","attention"],
+ title:"Multimodal AI",part:3,seconds:35,theme:"dark",refs:["performance","attention"],
  html:header("04 · Multimodal AI","언어를 넘어 보고, 듣고, 이해하는 AI","다양한 정보 유형을 학습해 하나의 모델이나 시스템에서 연결한다.")+wrap(`<div class="multimodal-layout"><div class="multi-pipeline"><div class="stream"><div class="stream-node"><b>Aa</b> 텍스트</div><div class="stream-node"><b>▧</b> 이미지</div><div class="stream-node"><b>♫</b> 음성</div><div class="stream-node"><b>▷</b> 영상</div></div>${arrow}<div class="fusion"><span class="tag" style="color:#ccecff">Representation Learning</span><h2>Multimodal<br>Model</h2><p>모달리티별 인코더<br>· 공유 표현 ·<br>Fusion / Attention</p></div></div><article class="multi-example"><span class="pill" style="align-self:flex-start">교육용 예시</span><div class="example-img"><div class="scene" role="img" aria-label="호수, 산, 나무가 있는 설명용 일러스트"><div class="sun"></div><div class="mountain"></div><div class="mountain two"></div><div class="lake"></div><div class="tree"></div></div></div><div class="example-response"><b>사용자:</b> 이 이미지의 장면을 설명해 줘.<br><b>AI:</b> 산과 호수, 나무가 보이는 풍경입니다.</div><span class="micro">이미지 특징 + 자연어 요청 → 자연어 응답</span></article></div>`+takeaway("텍스트뿐 아니라 이미지·음성·영상 정보를 연결하는 능력이 복합 문제 해결의 기반이 된다.")),
- notes:"멀티모달 AI는 언어만 다루는 모델에서 텍스트와 영상, 음성 등 여러 형태의 정보를 함께 처리하는 방향으로 발전합니다. 이미지 인코더가 시각적 특징을 표현하고 오디오 인코더가 음성 정보를 표현할 수 있습니다. 이러한 표현을 언어 모델과 연결하거나 공유 공간에서 정렬하여 여러 정보를 통합합니다. 예를 들어 사진을 보고 질문에 답하거나 시각적 정보를 언어로 설명할 수 있습니다. 다양한 모달리티의 상호작용은 로봇의 시각 인식과 행동 제어에도 연결됩니다. 다만 여러 종류의 입력을 받는다고 모두 정확하게 이해하는 것은 아닙니다."
+ notes:[
+  {"seconds":18,"heading":"멀티모달의 구조","cue":"왼쪽 텍스트·이미지·음성·영상 입력과 통합 모델을 짚습니다.","script":"멀티모달 AI는 텍스트뿐 아니라 이미지, 음성, 영상처럼 서로 다른 형태의 정보를 함께 처리합니다. 각 정보의 특징을 벡터로 표현하고 서로 연결하여 복합적인 문제를 다룰 수 있습니다."},
+  {"seconds":17,"heading":"사용 예시와 한계","cue":"오른쪽 풍경과 질의응답을 가리킵니다.","script":"예를 들어 사진을 보여 주고 장면을 설명해 달라고 하면, 모델은 시각 정보와 언어 요청을 결합해 답변합니다. 이 능력은 로봇의 환경 이해에도 연결되지만, 모달리티별 인식 오류는 검증해야 합니다."}
+ ],
+ extraNotes:"보충: 모든 멀티모달 모델이 모든 유형의 입력·출력을 지원하는 것은 아닙니다. 별도 인코더, 공유 표현, 교차 Attention 등 다양한 결합 방식이 사용됩니다. 화면의 풍경과 응답은 교육용 예시입니다."
 },
 {
- title:"Agentic AI",part:3,seconds:60,theme:"dark",refs:["performance"],
+ title:"Agentic AI",part:3,seconds:55,theme:"dark",refs:["performance"],
  html:header("04 · Agentic AI","답변하는 AI에서 실행하는 AI로","목표를 계획·실행·검증하는 반복 구조로 확장된 AI 시스템")+wrap(`<div class="agent-layout"><div class="agent-flow"><div class="goal">사용자 목표 · “수업용 데이터 분석 보고서를 만들어 줘.”</div><div style="text-align:center;color:#77d6ed;font-size:25px;line-height:1">↓</div>${flow(node("Plan","분석 단계 수립"),node("Act","코드·도구 실행",true),node("Evaluate","결과 검증"))}<div class="feedback">← 결과가 불충분하면 수정·재계획 ↵</div><div class="agent-tools"><span class="pill">LLM · Reasoning</span><span class="pill">Memory</span><span class="pill">Tool Calling · MCP</span><span class="pill">Human Approval</span></div><div class="micro" style="text-align:center">도구 권한과 사람의 확인 절차를 포함하는 시스템 설계</div></div><div class="benchmark"><span class="tag">OSWorld · 2025</span><div class="metric">66.3%</div><h2>AI 에이전트<br>작업 성공률</h2><div><div class="comp"><span>Agent</span><span>66.3%</span></div><div class="bar-track"><i style="width:66.3%"></i></div></div><div><div class="comp"><span>Human baseline</span><span>72.35%</span></div><div class="bar-track"><i style="width:72.35%;background:#8299b8"></i></div></div><p>특정 컴퓨터 작업 벤치마크 결과이며 모든 실제 업무의 성공률을 의미하지 않음.</p><p class="caption">출처: 2026 AI Index Report, Technical Performance</p></div></div>`+takeaway("자율 실행 능력은 향상되었지만, 실패·오류·권한 남용을 통제하는 검증과 감독이 필요하다.")),
- notes:"일반적인 생성형 AI가 요청을 바탕으로 답변을 생성한다면, 에이전트형 AI는 목표 달성을 위해 계획을 세우고 도구를 실행하고 결과를 평가하며 필요하면 재계획합니다. 도구 예로 검색, 코드 실행, 데이터베이스가 있습니다. MCP는 모델과 외부 도구를 연결하는 표준화된 방식 중 하나입니다. 2026 AI Index가 집계한 OSWorld 컴퓨터 작업 평가에서 2025년 AI 에이전트의 성공률은 66.3%였습니다. 사람 기준은 72.35%입니다. 이는 특정 평가 환경의 결과이며, AI가 모든 실제 업무를 자율적으로 완수한다는 뜻이 아닙니다. 특히 외부에 영향을 주는 일에는 사용자 확인과 최소 권한이 중요합니다."
+ notes:[
+  {"seconds":24,"heading":"목표 → 계획 → 실행 → 검증","cue":"왼쪽 보고서 목표에서 Plan·Act·Evaluate와 피드백 화살표를 따라 설명합니다.","script":"일반 생성형 AI가 질문에 답변한다면, 에이전트 AI는 목표를 달성하기 위해 여러 단계를 실행합니다. 데이터 분석 보고서를 요청하면 계획을 세우고, 코드를 실행하고, 결과를 검증합니다. 부족하면 다시 계획을 세웁니다. 검색이나 코드 실행 등 외부 도구 연결에는 MCP 같은 방식도 활용됩니다."},
+  {"seconds":16,"heading":"벤치마크의 의미","cue":"오른쪽 OSWorld의 에이전트 66.3%와 사람 72.35%를 짚습니다.","script":"오른쪽은 OSWorld 컴퓨터 작업 평가입니다. 슬라이드의 2025년 AI 에이전트 성공률은 66.3퍼센트, 사람 기준은 72.35퍼센트입니다. 특정 평가 환경의 수치이지 모든 업무의 성공률은 아닙니다."},
+  {"seconds":15,"heading":"자율성과 사람의 감독","cue":"도구 권한·Human Approval과 하단 핵심 문장을 연결합니다.","script":"에이전트의 핵심은 실제 작업 수행입니다. 하지만 잘못된 실행도 가능하므로 필요한 권한만 부여하고, 외부에 영향을 주는 중요한 작업은 사람이 승인하고 결과를 확인해야 합니다."}
+ ],
+ extraNotes:"보충: OSWorld는 컴퓨터 작업 벤치마크로 특정 조건에서의 성공률을 비교한 기존 슬라이드 인용 수치입니다. MCP는 모델과 외부 도구·데이터를 표준화해 연결하는 방식 중 하나입니다. 권한 설계와 사용자 승인, 실행 후 검증은 자율성과 별개로 중요합니다."
 },
 {
- title:"Physical AI",part:3,seconds:60,theme:"dark",refs:["vla","performance"],
+ title:"Physical AI",part:3,seconds:45,theme:"dark",refs:["vla","performance"],
  html:header("04 · Physical AI","디지털 세계에서 물리적 세계로","실제 환경을 인식하고 판단하며 안전하게 행동하는 AI")+wrap(`<div class="physical-layout"><div class="robot-photo" role="img" aria-label="빨간 큐브를 집어 옮기는 로봇 팔의 예시 이미지"><div class="photo-cap">“빨간 큐브를 파란 상자에 넣어 줘.”<div class="micro">AI 생성 예시 이미지 · 실제 연구 제품 사진 아님</div></div></div><div class="physical-flow">${flow(node("Perception","카메라·센서"),node("Planning","상태·목표 판단",true),node("Action","제어 명령"))}<div class="feedback-loop">← 환경의 새로운 관측값과 행동 결과를 반복적으로 반영</div><div class="box short-box"><h2>Vision-Language-Action (VLA)</h2><p>시각 관측과 자연어 명령을 조건으로 행동 또는 제어 명령을 생성하는 모델.</p></div><div class="box short-box"><h2>World Model · Sim-to-Real</h2><p>환경의 변화 예측 및 가상 환경에서 학습한 정책을 실제 시스템으로 이전하는 연구.</p></div></div></div>`+takeaway("물리적 행동에는 센서·제어·안전 검증이 필수이며, 비정형 환경에서의 일반화는 아직 도전 과제다.")),
- notes:"Physical AI는 AI가 화면 속 결과에 머무르지 않고 센서와 제어 시스템을 통해 실제 환경에서 행동하는 방향입니다. VLA 모델은 예를 들어 카메라 이미지와 '빨간 큐브를 상자에 넣어라'는 언어 명령을 입력받아 로봇이 수행할 행동을 생성합니다. OpenVLA는 이러한 연구의 대표적인 공개 사례입니다. 월드 모델은 행동에 따른 환경 변화를 예측하고, 시뮬레이션에서 실제로 이전하는 Sim-to-Real 기술은 현실 데이터 수집 비용과 위험을 줄이는 데 도움을 줍니다. 그러나 로봇은 실물에 직접 영향을 주므로 오작동과 안전 문제, 새로운 환경에서 일반화하는 능력을 반드시 평가해야 합니다."
+ notes:[
+  {"seconds":19,"heading":"물리적 환경에서의 인식·판단·행동","cue":"로봇 팔 예시와 Perception → Planning → Action, 피드백을 가리킵니다.","script":"피지컬 AI는 실제 환경에서 행동하는 AI입니다. 예를 들어 카메라로 빨간 큐브와 파란 상자를 인식하고, 이동을 계획한 뒤 로봇 팔을 제어합니다. 행동 후 센서로 환경을 관찰하여 다음 행동에 반영합니다."},
+  {"seconds":14,"heading":"VLA와 World Model·Sim-to-Real","cue":"오른쪽 두 개 기술 설명 상자를 차례대로 짚습니다.","script":"VLA는 시각 정보와 자연어 명령으로 행동을 생성하는 모델입니다. 월드 모델은 행동에 따른 환경 변화를 예측하며, Sim-to-Real은 가상 환경에서 학습한 정책을 현실 시스템으로 옮기는 접근입니다."},
+  {"seconds":12,"heading":"안전과 일반화","cue":"하단 핵심 문장을 강조합니다.","script":"물리적 행동은 실제 사람과 물체에 영향을 미칩니다. 따라서 예상치 못한 환경에서도 안전하게 작동하는지, 제어와 센서가 충분히 신뢰할 만한지 검증하는 것이 필수입니다."}
+ ],
+ extraNotes:"보충: VLA는 Vision-Language-Action의 약어입니다. OpenVLA는 기존 참고문헌의 공개 연구 사례입니다. 실제 시스템은 동작 한계, 충돌 방지, 센서 오차와 비정형 환경을 고려해야 합니다. 사진은 실제 연구 제품이 아닌 AI 생성 예시입니다."
 },
 {
- title:"효율적이고 신뢰할 수 있는 AI",part:3,seconds:60,theme:"dark",refs:["moe","nist","index"],
+ title:"효율적이고 신뢰할 수 있는 AI",part:3,seconds:45,theme:"dark",refs:["moe","nist","index"],
  html:header("04 · Efficient & Trustworthy AI","더 큰 모델보다, 더 적합하고 신뢰할 수 있는 AI","2026년의 경쟁은 성능뿐 아니라 비용·지연·신뢰성과 실제 활용으로 확장되고 있다.")+wrap(`<div class="eff-layout"><article class="box"><h2>Efficient AI</h2><span class="tag">적은 자원으로 더 적합한 성능</span><div class="listrow"><b>SLM</b><span>작은 언어모델을 목적에 맞게 활용</span></div><div class="listrow"><b>MoE</b><span>입력별 일부 전문가를 활성화하여 계산 효율 개선</span></div><div class="listrow"><b>Quantization</b><span>낮은 비트 정밀도로 메모리·연산 부담 완화</span></div><div class="listrow"><b>Edge AI</b><span>기기에서 직접 실행하여 지연과 외부 전송을 줄임</span></div></article><article class="box"><h2>Trustworthy AI</h2><span class="tag">검증 가능한 책임 있는 시스템</span><div class="trust-grid"><article><h3>XAI</h3><p>예측 근거와 모델 판단을 설명</p></article><article><h3>Robustness</h3><p>입력 변화와 예외 상황에서 성능 평가</p></article><article><h3>Security</h3><p>개인정보·데이터·도구 권한 보호</p></article><article><h3>Governance</h3><p>편향, 책임, 감독 체계 관리</p></article></div></article></div>`+takeaway("AI 시스템의 가치는 정확도 하나가 아니라 효과성·자원 효율성·안전성·신뢰성의 균형으로 결정된다.")),
- notes:"최근에는 더 큰 모델을 사용하는 대신 문제에 맞는 작은 모델이나 효율적인 모델을 활용하는 방향도 주목받고 있습니다. 작은 언어모델은 특정 용도에 충분할 수 있습니다. MoE는 일부 전문가 네트워크만 활성화하고, 양자화는 정밀도를 낮춰 메모리와 연산량을 줄이는 방식입니다. Edge AI는 클라우드 대신 기기 자체에서 추론하는 접근입니다. 각각 모델 품질과 비용을 함께 평가해야 합니다. 기술적으로 우수한 모델도 설명 가능성, 강건성, 개인정보와 보안, 편향과 책임 문제를 해결해야 실제 서비스가 될 수 있습니다. 따라서 성능이 높다는 이유만으로 신뢰할 만한 AI라고 판단해서는 안 됩니다."
+ notes:[
+  {"seconds":22,"heading":"Efficient AI · 자원 효율","cue":"왼쪽 SLM, MoE, Quantization, Edge AI를 위에서 아래로 가리킵니다.","script":"AI 발전은 무조건 모델을 크게 만드는 것만은 아닙니다. SLM은 작은 모델을 적합한 업무에 활용하고, MoE는 입력에 따라 일부 전문가만 활성화합니다. 양자화는 정밀도를 낮춰 메모리 부담을 줄이고, Edge AI는 기기에서 직접 추론합니다."},
+  {"seconds":23,"heading":"Trustworthy AI · 신뢰성과 책임","cue":"오른쪽 XAI, Robustness, Security, Governance와 하단 정리를 짚습니다.","script":"효율만큼 중요한 것이 신뢰입니다. 설명 가능한 AI는 판단 근거를 이해하게 하고, 강건성은 입력 변화에도 잘 동작하는지 평가합니다. 보안은 데이터와 권한을 보호하고, 거버넌스는 편향과 책임을 관리합니다. 정확도뿐 아니라 비용, 안전, 신뢰성을 함께 고려해야 합니다."}
+ ],
+ extraNotes:"보충: 양자화가 항상 동일 성능을 보장하지 않으며 MoE도 라우팅과 메모리 비용을 고려합니다. Edge AI는 외부 전송을 줄일 수 있지만 개인정보·보안이 자동으로 보장되는 것은 아닙니다. XAI는 설명을 제공하되 그 설명의 신뢰성도 검증해야 합니다."
 },
 {
- title:"우리는 AI를 어떻게 받아들이고 활용해야 하는가?",part:4,seconds:60,theme:"dark conclusion",refs:["nist","index"],
+ title:"우리는 AI를 어떻게 받아들이고 활용해야 하는가?",part:4,seconds:50,theme:"dark conclusion",refs:["nist","index"],
  html:header("05 · Human & AI","우리는 AI를 어떻게 받아들이고<br>활용해야 하는가?","두려워하지도, 맹신하지도 말고 인간의 주도성을 지키며 활용하자.")+wrap(`<div class="pillars">${[
  ["#63daef","Understand","이해","AI의 원리와 가능성, 한계를 정확히 이해한다."],["#58dbba","Utilize","활용","문제에 적합한 AI를 선택하고 주도적으로 활용한다."],["#b4a1ff","Evaluate","판단","AI의 결과를 비판적으로 검증하고 책임 있게 판단한다."],["#ffd377","Create","창조","인간의 전문성과 AI를 결합해 새로운 가치를 설계한다."]
  ].map(a=>`<article class="pillar" style="--pillar:${a[0]}"><div class="pillar-top"></div><div class="en">${a[1]}</div><h2>${a[2]}</h2><p>${a[3]}</p></article>`).join("")}</div><div class="closing"><div class="question">인공지능이 무엇을 할 수 있는가를 넘어,</div><h2>우리는 인공지능을 통해 <strong>무엇을 할 수 있는가?</strong></h2><div class="en">Beyond using AI, become a designer of new possibilities.</div></div>`),
- notes:"지금까지 인공지능의 원리와 기술, 그리고 최근의 발전 방향을 살펴보았습니다. 그렇다면 이러한 변화 속에서 우리는 AI를 어떻게 받아들이고 활용해야 할까요? 저는 AI를 두려워하지도 맹신하지도 말아야 한다고 생각합니다. 원리와 한계를 이해하고, 적절한 문제에 주도적으로 활용하며, 생성된 결과를 검증하고 책임 있게 판단해야 합니다. 특히 여러분 같은 AI·SW 전공 학생은 단순한 사용자가 아니라 새로운 기술과 서비스의 설계자가 되어야 합니다. 결국 중요한 것은 AI가 무엇을 할 수 있는가에서 한 걸음 더 나아가, 우리가 AI를 통해 무엇을 할 수 있는가입니다. 여러분의 지식과 창의력을 AI와 결합해 새로운 가치를 만들어 가기 바랍니다."
+ notes:[
+  {"seconds":14,"heading":"전체 강의 정리","cue":"결론 제목을 보여 주고 학생들에게 잠시 시선을 돌립니다.","script":"지금까지 AI가 규칙 실행에서 학습과 생성, 그리고 목표에 맞게 행동하는 기술로 확장된 과정을 살펴보았습니다. 그렇다면 이런 변화 속에서 우리는 AI를 어떻게 받아들여야 할까요?"},
+  {"seconds":22,"heading":"이해 · 활용 · 판단 · 창조","cue":"네 개 핵심 키워드를 순서대로 가리킵니다.","script":"저는 AI를 두려워하지도, 맹신하지도 말아야 한다고 생각합니다. 원리와 한계를 이해하고, 문제에 맞게 주도적으로 활용해야 합니다. 결과를 검증하고 책임 있게 판단하며, 자신의 전문성과 창의력을 AI와 결합해 새로운 가치를 창조해야 합니다."},
+  {"seconds":14,"heading":"마무리 메시지","cue":"마지막 질문을 가리킨 뒤 한 박자 쉬고 인사합니다.","script":"결국 중요한 것은 AI가 무엇을 할 수 있는가를 넘어, 우리가 AI를 통해 무엇을 할 수 있는가입니다. 여러분이 단순한 사용자가 아니라 새로운 가능성을 설계하는 사람이 되기를 바랍니다. 감사합니다."}
+ ],
+ extraNotes:"보충: 교수님의 교육 철학인 ‘어려운 것을 쉽게 이해하고 활용하는 것’과 연결해 마무리할 수 있습니다. 마지막 질문 뒤 잠시 쉬어 메시지를 강조하고 시간을 넘기지 않도록 합니다."
 }];
