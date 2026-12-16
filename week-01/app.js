@@ -65,7 +65,7 @@ function render(i,updateHash=true,entryEra=0){
  const custom=index<=1;
  slide.innerHTML=s.html+(custom?"":`<footer class="slide-foot"><button data-current-refs aria-label="이 슬라이드의 출처">${s.refs.length?"참고: "+refLabel(s.refs):""}</button><span>${pad(index+1)} / ${pad(slides.length)} · <time id="slideTimer" role="timer" aria-label="슬라이드 남은 시간" aria-live="off" datetime="PT${s.seconds}S">${formatTime(s.seconds)}</time></span></footer>`);
  $("#counter").textContent=pad(index+1)+" / "+pad(slides.length);
- $("#reviewStatus").textContent=index<=2?"검토본 · 수정 적용":"검토본 · 초기 버전";
+ $("#reviewStatus").textContent="검토본 · 수정 적용";
  $("#prev").disabled=index===0;$("#next").disabled=index===slides.length-1;$("#progress").style.width=(index+1)/slides.length*100+"%";
  $("#prev").title="이전 슬라이드";$("#next").title="다음 슬라이드";
  $(".progress-track").setAttribute("aria-valuenow",index+1);
@@ -86,11 +86,44 @@ function render(i,updateHash=true,entryEra=0){
    $$(".era-row").forEach((row,j)=>row.addEventListener("click",()=>setEra(j)));
  }
  if(index===2)setTaxonomy(entryEra,entryEra===0,false);
+ resetLater();
  startSlideClock(s.seconds);
  slide.querySelector("[data-current-refs]")?.addEventListener("click",()=>showPanel("slideSources"));
  if(panel.open&&panelMode==="notes"){populatePanel("notes");panel.scrollTop=0;}
 }
+let laterStep=0,laterAnimations=[];
+const laterSelectors={5:[".arch[data-unused]",".arch:nth-child(2)",".arch:nth-child(3)",".arch:nth-child(4)"],6:[".gen-card:nth-child(3)"],10:[".agent-flow .goal",".agent-flow .flow .node:nth-of-type(1)",".agent-flow .flow .node:nth-of-type(2)",".agent-flow .flow .node:nth-of-type(3)",".agent-flow .feedback"],11:[".physical-flow .flow",".feedback-loop"],13:[".closing"]};
+function resetLater(){
+ laterAnimations.forEach(x=>x.cancel());laterAnimations=[];laterStep=0;
+ if(index===13){
+  const closing=slide.querySelector(".closing");if(closing)closing.style.visibility="hidden";
+  const canvas=document.createElement("canvas");canvas.id="constellation";canvas.className="constellation-layer closing-stars";canvas.setAttribute("aria-hidden","true");slide.prepend(canvas);
+  cleanupMotion=mountConstellation(slide);
+  $("#next").disabled=false;$("#next").title="마무리 메시지 표시";
+ }
+ if([5,6,10,11].includes(index))$("#next").title="개념도 효과 시작";
+}
+function laterNext(){
+ const groups={5:[[".arch:nth-child(2)"],[".arch:nth-child(3)"],[".arch:nth-child(4)"]],6:[[".gen-card:nth-child(3)"]],10:[[".agent-flow .goal",".agent-flow .flow .node",".agent-flow .feedback"]],11:[[".physical-flow .flow .node",".feedback-loop"]],13:[[".closing"]]}[index];
+ if(!groups||laterStep>=groups.length)return false;
+ const current=groups[laterStep++];laterAnimations.forEach(x=>x.cancel());laterAnimations=[];
+ if(index===13){const el=slide.querySelector(".closing");el.style.visibility="visible";laterAnimations.push(el.animate([{opacity:0},{opacity:1}],{duration:950,fill:"both"}));$("#next").disabled=true;return true;}
+ const els=current.flatMap(q=>Array.from(slide.querySelectorAll(q)));
+ els.forEach((el,i)=>{laterAnimations.push(el.animate([{boxShadow:"0 0 0 0 rgba(42,112,225,0)"},{boxShadow:"0 0 0 4px rgba(42,112,225,.65),0 0 22px rgba(42,112,225,.35)"},{boxShadow:"0 0 0 0 rgba(42,112,225,0)"}],{duration:850,delay:i*650}));});
+ if(index===5){
+ const cv=els[0]?.querySelector("canvas");if(cv){const start=performance.now(),kind=cv.dataset.type,slideIndex=index,step=laterStep;
+ function tick(now){if(index!==slideIndex||laterStep!==step||!cv.isConnected)return;const t=Math.min(1,(now-start)/2600);drawArch(cv);const ctx=cv.getContext("2d");ctx.save();ctx.strokeStyle="#ed9b24";ctx.fillStyle="#ed9b24";ctx.lineWidth=2.5;ctx.shadowColor="#f3b44d";ctx.shadowBlur=7;
+ if(kind==="cnn"){const k=Math.min(8,Math.floor(t*9));ctx.strokeRect(10+(k%3)*12,37+Math.floor(k/3)*12,35,35);}
+ if(kind==="rnn"){const x=30+124*t;ctx.beginPath();ctx.arc(x,77,4,0,Math.PI*2);ctx.fill();}
+ if(kind==="transformer"){const xs=[27,72,117,162],k=Math.min(3,Math.floor(t*4));for(let j=0;j<=k;j++){ctx.beginPath();ctx.moveTo(xs[k],47);ctx.lineTo(xs[j],105);ctx.stroke();}}
+ ctx.restore();if(t<1)requestAnimationFrame(tick);}
+ requestAnimationFrame(tick);}
+ }
+ if(index===6){const cv=slide.querySelector(".gen-card:nth-child(3) canvas:last-of-type");if(cv){const start=performance.now();function tick(now){if(index!==6||!cv.isConnected)return;const t=Math.min(1,(now-start)/2700);cv.dataset.noise=String(1-t);drawDiff(cv);if(t<1)requestAnimationFrame(tick);}requestAnimationFrame(tick);}}
+ $("#next").title=laterStep<groups.length?"다음 개념도 효과":"다음 슬라이드";return true;
+}
 function change(n){
+ if(n>0&&laterNext())return;
  if(index===1){
    if(n>0&&principleMotion?.startPending())return;
    if(n>0&&era<4){setEra(era+1);return;}

@@ -36,3 +36,17 @@ dialog{color:#e7effd;background:#15233a;border:1px solid #455f81;border-radius:1
 .slide [data-taxonomy-step].taxonomy-enter{animation:taxonomy-layer-in 1050ms cubic-bezier(.35,.15,.35,1) both}
 @keyframes taxonomy-layer-in{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.slide [data-taxonomy-step].taxonomy-enter{animation:none}}
+
+/* Consistent light teaching pages and quiet closing constellation. */
+.slide:not(.dark) .stream .stream-node,.slide:not(.dark) .multi-example,.slide:not(.dark) .agent-flow{background:#f3f7fd;border-color:#cbd9eb;color:#17365e}
+.slide:not(.dark) .stream-node b{color:#2864b6}
+.slide:not(.dark) .multi-example .example-img{background:#e3edf8}
+.slide:not(.dark) .example-response{color:#17365e}
+.slide:not(.dark) .agent-flow .goal{background:#e1edff;border-color:#a5bde2;color:#17365e}
+.slide:not(.dark) .agent-flow .feedback,.slide:not(.dark) .feedback-loop{color:#24558a;border-color:#91b1d6}
+.slide:not(.dark) .trust-grid article{background:#edf4fc;border-color:#cbd9eb}
+.slide:not(.dark) .trust-grid h3{color:#24558a}
+.slide:not(.dark) .trust-grid p{color:#354e6c}
+.slide.conclusion{background:radial-gradient(ellipse at 70% 25%,#142e55 0%,#08162e 65%,#050d20 100%)}
+.slide.conclusion .closing-stars{position:absolute;inset:0;width:100%;height:100%;opacity:.32;pointer-events:none;z-index:0}
+.slide.conclusion> :not(.closing-stars){position:relative;z-index:1}
