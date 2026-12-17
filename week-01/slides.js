@@ -141,32 +141,35 @@ const slides=[
  extraNotes:"보충: LLM은 입력 문장을 토큰으로 나누어 벡터로 표현하고, 문맥을 반영하여 다음 토큰의 확률을 계산한다. Transformer의 Attention은 Q와 K의 관련도를 바탕으로 V의 가중합을 계산해 문맥을 반영하는 데 도움을 준다. 대표 수식은 Attention(Q,K,V)=softmax(QKᵀ/√dₖ)V이다. 자기회귀 모델은 선택한 토큰을 문맥에 추가하며 생성한다. 질문의 구체화는 원하는 출력에 영향을 줄 수 있으나 정확성을 보장하지는 않는다. 화면의 두 답변은 실제 모델 실행 결과가 아니라 설명용 비교 예시이다."
 },
 {
- title:"LLM의 한계와 보완 방법",part:2,seconds:55,theme:"",refs:["rag","lora","reason"],
- html:header("03 · Beyond the Base LLM","LLM의 한계, 어떻게 보완할까?","부족한 정보, 반복 업무, 복잡한 문제 해결에 맞는 기술을 선택한다.")+wrap(`<div class="extension-grid practical-extension">
- <article class="box extension-card">
- <h2>RAG <span class="tag">검색 증강 생성</span></h2><div class="ext-need">최신 정보나 내부 문서가 필요할 때</div>
- <div class="ext-example"><h3>활용 예시</h3><p>“이번 학기 휴학 신청 기간은?”</p></div>
- <div class="ext-process"><div class="ext-node"><b>학사 공지 검색</b><small>대학의 최신 공식 문서</small></div><span class="ext-arrow">↓</span><div class="ext-node ext-selected"><b>관련 문서 + LLM</b><small>찾은 정보를 입력으로 제공</small></div><span class="ext-arrow">↓</span><div class="ext-out">신청 기간 및 공지 출처 안내</div></div>
- <p class="ext-summary">외부 지식을 연결해 답변 보완</p><p class="ext-check">확인: 검색 자료의 최신성과 출처</p>
+ title:"LLM의 한계와 효과적인 활용 방법",part:2,seconds:55,theme:"",refs:["rag","lora","reason","nist"],
+ html:header("03 · Beyond the Base LLM","LLM의 한계, 어떻게 해결할까?","사용 중 발생하는 문제에 따라 적절한 보완 방법을 선택하고 결과를 검증한다")+wrap(`<div class="grid2" style="flex:1;grid-auto-rows:1fr;gap:16px">
+ <article class="box" style="display:flex;flex-direction:column;justify-content:center;gap:9px;border-top:4px solid #326ddf">
+ <h2>최신 정보나 내부 지식이 부족할 때</h2>
+ <p style="margin:0;color:#2459b0;font-weight:750;font-size:23px">외부 자료 검색 및 연결 (RAG)</p>
+ <p style="margin:0">예: 휴학 신청 기간을 대학의 공식 공지에서 찾아 답변</p>
  </article>
- <article class="box extension-card">
- <h2>Fine-tuning <span class="tag">추가 학습</span></h2><div class="ext-need">특정 업무의 응답 방식을 익힐 때</div>
- <div class="ext-example"><h3>활용 예시</h3><p>“학생 문의에 대학 지정 양식으로 답변해 줘.”</p></div>
- <div class="ext-process"><div class="ext-node"><b>상담 질문·답변 사례</b><small>업무에 맞는 우수한 예시 데이터</small></div><span class="ext-arrow">↓</span><div class="ext-node ext-selected"><b>기존 모델 추가 학습</b><small>업무 방식에 맞게 가중치 조정</small></div><span class="ext-arrow">↓</span><div class="ext-out">일관된 상담 답변 양식</div></div>
- <p class="ext-summary">반복 업무에 맞는 모델 특화</p><p class="ext-check">확인: 학습 데이터와 답변 품질</p>
+ <article class="box" style="display:flex;flex-direction:column;justify-content:center;gap:9px;border-top:4px solid #7556c6">
+ <h2>특정 업무에 익숙하지 않을 때</h2>
+ <p style="margin:0;color:#6552ae;font-weight:750;font-size:23px">프롬프트 설계 / 추가 학습 (Fine-tuning)</p>
+ <p style="margin:0">예: 상담 사례와 지정 양식으로 업무에 맞게 응답</p>
  </article>
- <article class="box extension-card">
- <h2>Reasoning <span class="tag">추론 전략</span></h2><div class="ext-need">여러 조건을 함께 해결해야 할 때</div>
- <div class="ext-example"><h3>활용 예시</h3><p>“수업이 겹치지 않게 18학점 시간표를 구성해 줘.”</p></div>
- <div class="ext-process"><div class="ext-node"><b>조건 파악</b><small>수업 시간, 학점, 선수과목</small></div><span class="ext-arrow">↓</span><div class="ext-node ext-selected"><b>후보 탐색 및 검토</b><small>조건에 맞는 조합 비교</small></div><span class="ext-arrow">↓</span><div class="ext-out">조건을 고려한 시간표 제안</div></div>
- <p class="ext-summary">복잡한 문제의 해결 과정 강화</p><p class="ext-check">확인: 조건 충족 여부와 결과 검증</p>
- </article></div>`+takeaway("필요한 정보는 RAG, 반복 업무 특화는 Fine-tuning, 복잡한 문제는 Reasoning으로 보완한다.")),
+ <article class="box" style="display:flex;flex-direction:column;justify-content:center;gap:9px;border-top:4px solid #14877d">
+ <h2>복잡한 문제에서 오류가 발생할 때</h2>
+ <p style="margin:0;color:#14776f;font-weight:750;font-size:23px">추론 강화 (Reasoning) / 도구 활용</p>
+ <p style="margin:0">예: 시간표의 학점과 수업 시간 제약 조건 확인</p>
+ </article>
+ <article class="box" style="display:flex;flex-direction:column;justify-content:center;gap:9px;border-top:4px solid #b77926">
+ <h2>사실과 다른 답변을 생성할 때</h2>
+ <p style="margin:0;color:#985d19;font-weight:750;font-size:23px">출처 확인 및 결과 검증 (Hallucination 대응)</p>
+ <p style="margin:0">예: AI가 제시한 논문의 제목과 DOI를 원문과 대조</p>
+ </article></div>`+takeaway("RAG, Fine-tuning, Reasoning은 서로 다른 보완 방법이며 함께 활용할 수 있다. 최종 결과는 사람이 검증한다.")),
  notes:[
-  {"seconds":18,"heading":"RAG · 필요한 자료 연결","cue":"왼쪽 휴학 기간 질문에서 공식 학사 공지와 출처 안내까지 짚습니다.","script":"최신 휴학 신청 기간이 궁금할 때 RAG는 공식 학사 공지를 검색해 답변의 근거로 제공합니다. 모델을 다시 학습시키지 않으므로 기본 가중치를 바꾸지 않습니다. 공지 원문은 직접 확인해야 합니다."},
-  {"seconds":18,"heading":"Fine-tuning · 반복 업무의 특화","cue":"가운데 상담 질문과 모범 답변에 기반한 추가 학습을 가리킵니다.","script":"Fine-tuning은 좋은 상담 질문과 답변 사례를 이용해 기존 모델을 추가 학습시킵니다. 모델이나 어댑터의 가중치를 조정해 업무 방식에 특화합니다. 간단한 일회성 업무는 프롬프트부터 활용합니다."},
-  {"seconds":19,"heading":"Reasoning · 복잡한 조건 검토","cue":"오른쪽 시간표 예시와 조건 탐색을 가리킨 뒤 하단을 정리합니다.","script":"시간표 구성처럼 여러 조건이 있는 문제는 추론 전략이 후보 조합을 탐색하고 검토하는 데 도움이 됩니다. 결과는 검증해야 합니다. RAG는 지식 연결, Fine-tuning은 업무 특화, Reasoning은 복잡한 문제 해결에 활용합니다."}
+  {"seconds":13,"heading":"최신 정보 부족: RAG","cue":"왼쪽 위에서 문제와 보완 방법을 차례로 가리킵니다.","script":"LLM은 학습하지 않은 최신 정보나 내부 문서에 대한 지식이 부족할 수 있습니다. RAG는 필요한 공식 자료를 검색해 모델의 입력에 제공하므로 기본 가중치를 변경할 필요가 없습니다."},
+  {"seconds":13,"heading":"업무 특화: 프롬프트와 Fine-tuning","cue":"오른쪽 위를 가리키며 두 방법을 구분합니다.","script":"특정 업무에는 먼저 프롬프트로 목적과 양식을 알려 줍니다. 반복적으로 특화된 응답이 필요하면 우수한 사례로 Fine-tuning을 수행하여 모델이나 어댑터의 파라미터를 조정할 수 있습니다."},
+  {"seconds":14,"heading":"복잡한 문제: Reasoning과 도구","cue":"왼쪽 아래 시간표 사례를 짚습니다.","script":"여러 조건이 있는 시간표 문제는 추론을 통해 후보를 검토하고, 계산이나 제약 확인 도구를 결합하면 도움이 됩니다. 추론을 강화해도 정답이 보장되는 것은 아닙니다."},
+  {"seconds":15,"heading":"환각과 결과 검증","cue":"오른쪽 아래 논문 예시와 하단 문장을 짚고 다음 장으로 이동합니다.","script":"LLM은 그럴듯하지만 사실과 다른 답변을 만들기도 합니다. 논문 제목과 DOI는 직접 확인해야 합니다. 세 기술은 다른 모델의 분류가 아니라 목적에 따른 보완 방법입니다. 필요에 따라 함께 활용하고 결과를 검증합니다."}
  ],
- extraNotes:"보충: RAG는 검색된 문서를 입력 문맥에 넣으므로 기본 모델을 추가 학습하지 않고 외부 지식을 활용할 수 있다. Fine-tuning은 모델 파라미터 또는 LoRA 같은 어댑터의 파라미터를 조정해 특화한다. 최신 사실을 수시로 갱신하는 용도로는 RAG가 적합할 수 있다. Reasoning은 모델과 방법에 따라 추론 시간의 추가 계산, 후보 탐색, 도구 또는 검증기를 활용할 수 있으며 비용과 지연이 늘어날 수 있다. 3가지 활용 사례는 설명용이며 실제 시스템의 실행 결과가 아니다. 중요한 학사 정보와 제약 조건은 반드시 공식 자료로 검증한다."
+ extraNotes:"보충: RAG(Retrieval-Augmented Generation)는 검색 결과를 추론 시 문맥에 제공하는 시스템 구성 방법이다. 검색기 등을 별도로 학습할 수도 있지만 기본 LLM의 가중치 변경은 필수적이지 않다. Fine-tuning은 사전학습 모델이나 LoRA 같은 어댑터를 추가 학습하여 파라미터를 조정하는 방법이다. 단순한 업무 조건은 프롬프트부터 적용하고, 반복적인 업무 특화가 필요할 때 추가 학습을 고려한다. Reasoning은 추론 능력 및 전략에 해당하며 모델 학습으로 강화하거나 추론 시 추가 계산, 후보 탐색, 외부 도구 또는 검증기를 활용할 수 있다. 이 세 방법은 서로 배타적인 생성형 AI 종류가 아니며 하나의 시스템에서 결합할 수 있다. Hallucination(환각)은 부정확하거나 근거 없는 내용이 생성되는 현상이다. RAG나 추론 강화도 오류를 완전히 제거하지 못한다. 최신 학사 정보는 공식 공지, 논문 인용은 원문과 DOI, 시간표는 실제 제약 조건으로 검증한다. 사례는 교육용 설명이다."
 },
 {
  title:"이미지 생성과 멀티모달 AI 활용",part:3,seconds:50,theme:"",refs:["gan","diffusion","attention"],
